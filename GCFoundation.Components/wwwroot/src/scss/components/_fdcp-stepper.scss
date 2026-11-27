@@ -7,14 +7,21 @@ $progress-line-thickness: 4px;
 $progress-line-innactive-color: $fdcp-incomplte-color;
 
 .fdcp-stepper {
-    display: flex;
-    justify-content: space-between;
     width: 100%;
-    position: relative;
     margin-top: 2rem;
     margin-bottom: 2rem;
 
+    .fdcp-stepper__list {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
     .fdcp-step {
+        margin: 0;
         position: relative;
         display: flex;
         flex-direction: column;

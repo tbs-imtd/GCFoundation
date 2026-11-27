@@ -57,19 +57,26 @@ namespace GCFoundation.Components.TagHelpers.FDCP
             var html = new StringBuilder();
 
             html.AppendLine(CultureInfo.InvariantCulture, $"<gcds-heading tag='{HeadingTag}'>{HeadingTitle}</gcds-heading>");
-            html.AppendLine("<div class='fdcp-stepper'>");
+            html.AppendLine(CultureInfo.InvariantCulture, $"<nav class='fdcp-stepper' aria-label='{HtmlEncoder.Default.Encode(Stepper.Progress_Label)}'>");
+            html.AppendLine("<ol class='fdcp-stepper__list'>");
 
-            foreach (var step in Steps)
+            // Position and total are counted over visible steps so hidden steps never produce "Step 4 of 3".
+            var visibleSteps = Steps.Where(s => !s.IsHidden && !string.IsNullOrWhiteSpace(s.Label)).ToList();
+
+            for (var index = 0; index < visibleSteps.Count; index++)
             {
-                if (step.IsHidden || string.IsNullOrWhiteSpace(step.Label))
-                    continue;
+                var step = visibleSteps[index];
+                var status = step.GetStatusByCurrentStep(CurrentStep);
+                var currentAttribute = status == StepperStepStatus.active ? " aria-current='step'" : string.Empty;
 
-                html.AppendLine(CultureInfo.InvariantCulture, $"<div class='fdcp-step {step.GetStatusByCurrentStep(CurrentStep)}'>");
+                html.AppendLine(CultureInfo.InvariantCulture, $"<li class='fdcp-step {status}'{currentAttribute}>");
 
                 // Circle.
                 html.AppendLine(CultureInfo.InvariantCulture, $"<div class='fdcp-step-circle'>{step.GetDisplayHtml(CurrentStep)}</div>");
 
-                // Label.
+                // Label, prefixed with the step position for screen readers (e.g. "Step 1 of 3: Intro").
+                var position = string.Format(CultureInfo.CurrentCulture, Stepper.StepPosition, index + 1, visibleSteps.Count);
+                var labelContent = $"<span class='visibility-sr-only'>{position}</span> {step.Label}";
                 string labelHtml;
                 if (step.IsLink && !string.IsNullOrEmpty(step.LinkUrl))
                 {
@@ -77,11 +84,11 @@ namespace GCFoundation.Components.TagHelpers.FDCP
                         CultureInfo.InvariantCulture,
                         "<gcds-link href='{0}'>{1}</gcds-link>",
                         step.LinkUrl,
-                        step.Label);
+                        labelContent);
                 }
                 else
                 {
-                    labelHtml = step.Label;
+                    labelHtml = labelContent;
                 }
                 html.AppendLine(CultureInfo.InvariantCulture, $"<div class='fdcp-step-label'>{labelHtml}</div>");
 
@@ -93,10 +100,11 @@ namespace GCFoundation.Components.TagHelpers.FDCP
                         html.AppendLine(badgeHtml);
                 }
 
-                html.AppendLine("</div>"); // <div class='fdcp-step'>
+                html.AppendLine("</li>");
             }
 
-            html.AppendLine("</div>");
+            html.AppendLine("</ol>");
+            html.AppendLine("</nav>");
             output.Content.SetHtmlContent(html.ToString());
         }
 

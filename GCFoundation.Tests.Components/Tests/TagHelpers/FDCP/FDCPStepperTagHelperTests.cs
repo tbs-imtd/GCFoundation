@@ -2,6 +2,7 @@ using GCFoundation.Components.Enums;
 using GCFoundation.Components.Models;
 using GCFoundation.Components.TagHelpers.FDCP;
 using Microsoft.AspNetCore.Razor.TagHelpers;
+using System.Globalization;
 
 namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
 {
@@ -39,8 +40,10 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
             Assert.Equal("div", _output.TagName);
             var content = _output.Content.GetContent();
             Assert.Contains("<gcds-heading tag='h2'>Current step</gcds-heading>", content);
-            Assert.Contains("<div class='fdcp-stepper'>", content);
-            Assert.Contains("</div>", content);
+            Assert.Contains("<nav class='fdcp-stepper' aria-label='Progress'>", content);
+            Assert.Contains("<ol class='fdcp-stepper__list'>", content);
+            Assert.Contains("</ol>", content);
+            Assert.Contains("</nav>", content);
         }
 
         [Fact]
@@ -68,9 +71,9 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
             Assert.Contains("class='fdcp-step completed'", content);
             Assert.Contains("class='fdcp-step active'", content);
             Assert.Contains("class='fdcp-step incomplete'", content);
-            Assert.Contains("<div class='fdcp-step-label'>Step 1</div>", content);
-            Assert.Contains("<div class='fdcp-step-label'>Step 2</div>", content);
-            Assert.Contains("<div class='fdcp-step-label'>Step 3</div>", content);
+            Assert.Contains("<div class='fdcp-step-label'><span class='visibility-sr-only'>Step 1 of 3:</span> Step 1</div>", content);
+            Assert.Contains("<div class='fdcp-step-label'><span class='visibility-sr-only'>Step 2 of 3:</span> Step 2</div>", content);
+            Assert.Contains("<div class='fdcp-step-label'><span class='visibility-sr-only'>Step 3 of 3:</span> Step 3</div>", content);
         }
 
         [Fact]
@@ -119,9 +122,9 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
             // Arrange
             var steps = new[]
             {
-                new StepperStep { StepNumber = 1, Label = "Step 1" },
-                new StepperStep { StepNumber = 2, Label = "Step 2", IsHidden = true },
-                new StepperStep { StepNumber = 3, Label = "Step 3" }
+                new StepperStep { StepNumber = 1, Label = "Intro" },
+                new StepperStep { StepNumber = 2, Label = "Info", IsHidden = true },
+                new StepperStep { StepNumber = 3, Label = "Details" }
             };
 
             var tagHelper = new FDCPStepperTagHelper
@@ -135,9 +138,144 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
 
             // Assert
             var content = _output.Content.GetContent();
-            Assert.Contains("Step 1", content);
-            Assert.DoesNotContain("Step 2", content);
-            Assert.Contains("Step 3", content);
+            Assert.Contains("Intro", content);
+            Assert.DoesNotContain("Info", content);
+            Assert.Contains("Details", content);
+        }
+
+        [Fact]
+        public void Process_WithHiddenStep_CountsPositionOverVisibleSteps()
+        {
+            // Arrange
+            var steps = new[]
+            {
+                new StepperStep { StepNumber = 1, Label = "Intro" },
+                new StepperStep { StepNumber = 2, Label = "Info", IsHidden = true },
+                new StepperStep { StepNumber = 3, Label = "Details" }
+            };
+
+            var tagHelper = new FDCPStepperTagHelper
+            {
+                CurrentStep = 3,
+                Steps = steps
+            };
+
+            // Act
+            tagHelper.Process(_context, _output);
+
+            // Assert
+            var content = _output.Content.GetContent();
+            Assert.Contains("<span class='visibility-sr-only'>Step 1 of 2:</span> Intro", content);
+            Assert.Contains("<span class='visibility-sr-only'>Step 2 of 2:</span> Details", content);
+        }
+
+        [Fact]
+        public void Process_WithSteps_RendersEachStepAsListItem()
+        {
+            // Arrange
+            var steps = new[]
+            {
+                new StepperStep { StepNumber = 1, Label = "Step 1" },
+                new StepperStep { StepNumber = 2, Label = "Step 2" }
+            };
+
+            var tagHelper = new FDCPStepperTagHelper
+            {
+                CurrentStep = 1,
+                Steps = steps
+            };
+
+            // Act
+            tagHelper.Process(_context, _output);
+
+            // Assert
+            var content = _output.Content.GetContent();
+            Assert.Equal(2, CountOccurrences(content, "<li class='fdcp-step "));
+            Assert.Equal(2, CountOccurrences(content, "</li>"));
+        }
+
+        [Fact]
+        public void Process_WithSteps_RendersStepPositionForScreenReaders()
+        {
+            // Arrange
+            var steps = new[]
+            {
+                new StepperStep { StepNumber = 1, Label = "Intro" },
+                new StepperStep { StepNumber = 2, Label = "Info" },
+                new StepperStep { StepNumber = 3, Label = "Details" }
+            };
+
+            var tagHelper = new FDCPStepperTagHelper
+            {
+                CurrentStep = 2,
+                Steps = steps
+            };
+
+            // Act
+            tagHelper.Process(_context, _output);
+
+            // Assert
+            var content = _output.Content.GetContent();
+            Assert.Contains("<span class='visibility-sr-only'>Step 1 of 3:</span> Intro", content);
+            Assert.Contains("<span class='visibility-sr-only'>Step 2 of 3:</span> Info", content);
+            Assert.Contains("<span class='visibility-sr-only'>Step 3 of 3:</span> Details", content);
+        }
+
+        [Fact]
+        public void Process_WithFrenchCulture_RendersLocalizedProgressSemantics()
+        {
+            // Arrange
+            var steps = new[]
+            {
+                new StepperStep { StepNumber = 1, Label = "Intro" },
+                new StepperStep { StepNumber = 2, Label = "Info" },
+                new StepperStep { StepNumber = 3, Label = "Détails" }
+            };
+
+            var tagHelper = new FDCPStepperTagHelper
+            {
+                CurrentStep = 2,
+                Steps = steps
+            };
+
+            // Act
+            using (new CultureScope("fr-CA"))
+            {
+                tagHelper.Process(_context, _output);
+            }
+
+            // Assert
+            var content = _output.Content.GetContent();
+            Assert.Contains("<nav class='fdcp-stepper' aria-label='Progression'>", content);
+            Assert.Contains("<span class='visibility-sr-only'>Étape 1 sur 3 :</span> Intro", content);
+            Assert.Contains("<span class='visibility-sr-only'>Étape 2 sur 3 :</span> Info", content);
+            Assert.Contains("<span class='visibility-sr-only'>Étape 3 sur 3 :</span> Détails", content);
+        }
+
+        [Fact]
+        public void Process_MarksOnlyActiveStepWithAriaCurrent()
+        {
+            // Arrange
+            var steps = new[]
+            {
+                new StepperStep { StepNumber = 1, Label = "Step 1" },
+                new StepperStep { StepNumber = 2, Label = "Step 2" },
+                new StepperStep { StepNumber = 3, Label = "Step 3" }
+            };
+
+            var tagHelper = new FDCPStepperTagHelper
+            {
+                CurrentStep = 2,
+                Steps = steps
+            };
+
+            // Act
+            tagHelper.Process(_context, _output);
+
+            // Assert
+            var content = _output.Content.GetContent();
+            Assert.Contains("<li class='fdcp-step active' aria-current='step'>", content);
+            Assert.Equal(1, CountOccurrences(content, "aria-current="));
         }
 
         [Fact]
@@ -165,7 +303,7 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
 
             // Assert
             var content = _output.Content.GetContent();
-            Assert.Contains("<gcds-link href='/step1'>Step 1</gcds-link>", content);
+            Assert.Contains("<gcds-link href='/step1'><span class='visibility-sr-only'>Step 1 of 1:</span> Step 1</gcds-link>", content);
         }
 
         [Fact]
@@ -374,6 +512,40 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
             Assert.Contains("fdcp-badge-primary", content);
             Assert.Contains("inverted", content);
             Assert.Contains("<span class='fdcp-badge-content'>In review</span>", content);
+        }
+
+        private static int CountOccurrences(string content, string value)
+        {
+            var count = 0;
+            var index = 0;
+            while ((index = content.IndexOf(value, index, StringComparison.Ordinal)) >= 0)
+            {
+                count++;
+                index += value.Length;
+            }
+
+            return count;
+        }
+
+        private sealed class CultureScope : IDisposable
+        {
+            private readonly CultureInfo previousCulture;
+            private readonly CultureInfo previousUiCulture;
+
+            public CultureScope(string cultureName)
+            {
+                previousCulture = CultureInfo.CurrentCulture;
+                previousUiCulture = CultureInfo.CurrentUICulture;
+                var culture = CultureInfo.GetCultureInfo(cultureName);
+                CultureInfo.CurrentCulture = culture;
+                CultureInfo.CurrentUICulture = culture;
+            }
+
+            public void Dispose()
+            {
+                CultureInfo.CurrentCulture = previousCulture;
+                CultureInfo.CurrentUICulture = previousUiCulture;
+            }
         }
     }
 }
