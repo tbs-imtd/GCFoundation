@@ -126,4 +126,10 @@
   <data name="StepPosition" xml:space="preserve">
     <value>Step {0} of {1}:</value>
   </data>
+  <data name="Status_Completed" xml:space="preserve">
+    <value>completed</value>
+  </data>
+  <data name="Status_Upcoming" xml:space="preserve">
+    <value>upcoming</value>
+  </data>
 </root>

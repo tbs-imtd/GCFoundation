@@ -71,12 +71,15 @@ namespace GCFoundation.Components.TagHelpers.FDCP
 
                 html.AppendLine(CultureInfo.InvariantCulture, $"<li class='fdcp-step {status}'{currentAttribute}>");
 
-                // Circle.
-                html.AppendLine(CultureInfo.InvariantCulture, $"<div class='fdcp-step-circle'>{step.GetDisplayHtml(CurrentStep)}</div>");
+                // Circle. Decorative: the label conveys the position and status.
+                html.AppendLine(CultureInfo.InvariantCulture, $"<div class='fdcp-step-circle' aria-hidden='true'>{step.GetDisplayHtml(CurrentStep)}</div>");
 
-                // Label, prefixed with the step position for screen readers (e.g. "Step 1 of 3: Intro").
+                // Label, with the position and status for screen readers (e.g. "Step 1 of 3: Intro, completed").
+                // The active step has no status text because aria-current='step' already announces it.
                 var position = string.Format(CultureInfo.CurrentCulture, Stepper.StepPosition, index + 1, visibleSteps.Count);
-                var labelContent = $"<span class='visibility-sr-only'>{position}</span> {step.Label}";
+                var statusText = status == StepperStepStatus.completed ? Stepper.Status_Completed : Stepper.Status_Upcoming;
+                var statusHtml = status == StepperStepStatus.active ? string.Empty : $"<span class='visibility-sr-only'>, {statusText}</span>";
+                var labelContent = $"<span class='visibility-sr-only'>{position}</span> {step.Label}{statusHtml}";
                 string labelHtml;
                 if (step.IsLink && !string.IsNullOrEmpty(step.LinkUrl))
                 {

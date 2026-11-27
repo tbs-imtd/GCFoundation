@@ -71,9 +71,9 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
             Assert.Contains("class='fdcp-step completed'", content);
             Assert.Contains("class='fdcp-step active'", content);
             Assert.Contains("class='fdcp-step incomplete'", content);
-            Assert.Contains("<div class='fdcp-step-label'><span class='visibility-sr-only'>Step 1 of 3:</span> Step 1</div>", content);
+            Assert.Contains("<div class='fdcp-step-label'><span class='visibility-sr-only'>Step 1 of 3:</span> Step 1<span class='visibility-sr-only'>, completed</span></div>", content);
             Assert.Contains("<div class='fdcp-step-label'><span class='visibility-sr-only'>Step 2 of 3:</span> Step 2</div>", content);
-            Assert.Contains("<div class='fdcp-step-label'><span class='visibility-sr-only'>Step 3 of 3:</span> Step 3</div>", content);
+            Assert.Contains("<div class='fdcp-step-label'><span class='visibility-sr-only'>Step 3 of 3:</span> Step 3<span class='visibility-sr-only'>, upcoming</span></div>", content);
         }
 
         [Fact]
@@ -250,6 +250,9 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
             Assert.Contains("<span class='visibility-sr-only'>Étape 1 sur 3 :</span> Intro", content);
             Assert.Contains("<span class='visibility-sr-only'>Étape 2 sur 3 :</span> Info", content);
             Assert.Contains("<span class='visibility-sr-only'>Étape 3 sur 3 :</span> Détails", content);
+            Assert.Contains("Intro<span class='visibility-sr-only'>, terminée</span>", content);
+            Assert.Contains("Info</div>", content);
+            Assert.Contains("Détails<span class='visibility-sr-only'>, à venir</span>", content);
         }
 
         [Fact]
@@ -276,6 +279,31 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
             var content = _output.Content.GetContent();
             Assert.Contains("<li class='fdcp-step active' aria-current='step'>", content);
             Assert.Equal(1, CountOccurrences(content, "aria-current="));
+        }
+
+        [Fact]
+        public void Process_WithIcons_HidesStepCircleFromAssistiveTechnologies()
+        {
+            // Arrange
+            var steps = new[]
+            {
+                new StepperStep { StepNumber = 1, Label = "Step 1", DisplayMode = StepperStepDisplayMode.Icon, CompletedIconHtml = "<i class='fa fa-check'></i>" },
+                new StepperStep { StepNumber = 2, Label = "Step 2", DisplayMode = StepperStepDisplayMode.Icon, InProgressIconHtml = "<i class='fa fa-spinner'></i>" }
+            };
+
+            var tagHelper = new FDCPStepperTagHelper
+            {
+                CurrentStep = 2,
+                Steps = steps
+            };
+
+            // Act
+            tagHelper.Process(_context, _output);
+
+            // Assert
+            var content = _output.Content.GetContent();
+            Assert.Contains("<div class='fdcp-step-circle' aria-hidden='true'><i class='fa fa-check'></i></div>", content);
+            Assert.Contains("<div class='fdcp-step-circle' aria-hidden='true'><i class='fa fa-spinner'></i></div>", content);
         }
 
         [Fact]
