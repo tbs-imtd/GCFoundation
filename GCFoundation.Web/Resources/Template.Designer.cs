@@ -1395,6 +1395,15 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Step {0} of {1}: {2}. {3}.
+        /// </summary>
+        public static string Stepper_Demo_PageTitle {
+            get {
+                return ResourceManager.GetString("Stepper_Demo_PageTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Alberta.
         /// </summary>
         public static string Stepper_Demo_Province_Alberta {
@@ -1438,7 +1447,6 @@ namespace GCFoundation.Web.Resources {
                 return ResourceManager.GetString("Stepper_Demo_Province_Quebec", resourceCulture);
             }
         }
-        
         /// <summary>
         ///   Looks up a localized string similar to Intro.
         /// </summary>

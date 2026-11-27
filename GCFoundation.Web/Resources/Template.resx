@@ -416,6 +416,10 @@
   <data name="Stepper_Demo_Step5_Label" xml:space="preserve">
     <value>Submit</value>
   </data>
+  <data name="Stepper_Demo_PageTitle" xml:space="preserve">
+    <value>Step {0} of {1}: {2}. {3}</value>
+    <comment>{0} = current step number, {1} = total steps, {2} = current step label, {3} = page title</comment>
+  </data>
   <data name="Stepper_Demo_Name" xml:space="preserve">
     <value>Demo of the Stepper Page Template</value>
   </data>
