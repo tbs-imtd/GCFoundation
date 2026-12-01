@@ -419,6 +419,10 @@
     <value>Étape {0} sur {1} : {2}. {3}</value>
     <comment>{0} = current step number, {1} = total steps, {2} = current step label, {3} = page title</comment>
   </data>
+  <data name="Stepper_Demo_NavButton_AriaLabel" xml:space="preserve">
+    <value>{0} : {1}</value>
+    <comment>{0} = button text (Previous / Next), {1} = label of the step it leads to</comment>
+  </data>
   <data name="Stepper_Demo_Name" xml:space="preserve">
     <value>Démo du modèle de page avec indicateur d'étapes</value>
   </data>

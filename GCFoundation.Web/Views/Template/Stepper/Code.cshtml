@@ -7,6 +7,10 @@
 <fdcp-code code-language="cshtml">@@using GCFoundation.Components.Resources
 @@using GCFoundation.Web.Resources
 @@model GCFoundation.Web.Models.Template.TemplateStepperFormViewModel
+@@{
+    var previousStep = Model.Steps.FirstOrDefault(s =&gt; s.StepNumber == Model.CurrentStep - 1);
+    var nextStep = Model.Steps.FirstOrDefault(s =&gt; s.StepNumber == Model.CurrentStep + 1);
+}
 
 &lt;gcds-heading tag="h1"&gt;@Template.Stepper_Demo_Name&lt;/gcds-heading&gt;
 &lt;fdcp-stepper current-step="@@Model.CurrentStep" steps="@@Model.Steps" focus-active-step="@@Model.StepChanged"&gt;&lt;/fdcp-stepper&gt;
@@ -23,8 +27,8 @@
     &lt;fdcp-checkboxes for="@@Model.ContactOptions" items="@@Model.ContactOptionsList" /&gt;
 
     &lt;div class="mt-200"&gt;
-        &lt;gcds-button type="submit" name="nav" value="prev" button-role="secondary"&gt;@Localization.Previous&lt;/gcds-button&gt;
-        &lt;gcds-button type="submit" name="nav" value="next"&gt;@Localization.Next&lt;/gcds-button&gt;
+        &lt;gcds-button type="submit" name="nav" value="prev" button-role="secondary" aria-label="@@(previousStep is null ? null : string.Format(Template.Stepper_Demo_NavButton_AriaLabel, Localization.Previous, previousStep.Label))"&gt;@Localization.Previous&lt;/gcds-button&gt;
+        &lt;gcds-button type="submit" name="nav" value="next" aria-label="@@(nextStep is null ? null : string.Format(Template.Stepper_Demo_NavButton_AriaLabel, Localization.Next, nextStep.Label))"&gt;@Localization.Next&lt;/gcds-button&gt;
         &lt;gcds-button type="reset" button-role="secondary"&gt;@Localization.Reset&lt;/gcds-button&gt;
     &lt;/div&gt;
 &lt;/fdcp-form&gt;</fdcp-code>

@@ -1395,6 +1395,15 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0}: {1}.
+        /// </summary>
+        public static string Stepper_Demo_NavButton_AriaLabel {
+            get {
+                return ResourceManager.GetString("Stepper_Demo_NavButton_AriaLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Step {0} of {1}: {2}. {3}.
         /// </summary>
         public static string Stepper_Demo_PageTitle {
