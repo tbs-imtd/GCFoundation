@@ -323,7 +323,16 @@ namespace GCFoundation.Web.Controllers
                 model.CurrentStep++;
 
             model.CurrentStep = Math.Clamp(model.CurrentStep, 1, model.Steps.Count);
-            model.StepChanged = model.CurrentStep != previousStep;
+
+            // While errors are shown, focus goes to the error summary rather than the active step.
+            model.StepChanged = model.CurrentStep != previousStep && ModelState.IsValid;
+
+            // Server errors are added to the model so fdcp-form lists them in its error summary.
+            foreach (var (field, entry) in ModelState)
+            {
+                foreach (var error in entry.Errors)
+                    model.AddError(field, error.ErrorMessage);
+            }
 
             // The posted value would otherwise take precedence over the updated one when rendering the hidden field.
             ModelState.Remove(nameof(model.CurrentStep));

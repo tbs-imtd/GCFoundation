@@ -11,11 +11,6 @@
 &lt;gcds-heading tag="h1"&gt;@Template.Stepper_Demo_Name&lt;/gcds-heading&gt;
 &lt;fdcp-stepper current-step="@@Model.CurrentStep" steps="@@Model.Steps" focus-active-step="@@Model.StepChanged"&gt;&lt;/fdcp-stepper&gt;
 
-@@if (!ViewData.ModelState.IsValid)
-{
-    &lt;fdcp-error-summary for="@@Model" /&gt;
-}
-
 &lt;fdcp-form method="post" action="@Url.Action("StepperDemo", "Template")" for="@@Model"&gt;
     @@Html.AntiForgeryToken()
     @@Html.HiddenFor(m =&gt; m.CurrentStep)

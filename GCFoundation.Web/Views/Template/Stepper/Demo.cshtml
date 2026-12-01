@@ -5,11 +5,6 @@
 <gcds-heading tag="h1">@Template.Stepper_Demo_Name</gcds-heading>
 <fdcp-stepper current-step="@Model.CurrentStep" steps="@Model.Steps" focus-active-step="@Model.StepChanged"></fdcp-stepper>
 
-@if (!ViewData.ModelState.IsValid)
-{
-    <fdcp-error-summary for="@Model" />
-}
-
 <fdcp-form method="post" action="@Url.Action("StepperDemo", "Template")" for="@Model">
     @Html.AntiForgeryToken()
     @Html.HiddenFor(m => m.CurrentStep)
