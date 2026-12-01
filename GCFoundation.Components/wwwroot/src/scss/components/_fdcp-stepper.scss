@@ -76,7 +76,12 @@ $progress-line-innactive-color: $fdcp-incomplte-color;
         &.completed::after, &.active::after {
             background: $fdcp-progress-color;
         }
-        // Active step
+        // Active step. It only receives focus from script so screen readers announce it after navigation;
+        // it is not interactive, so no focus outline is shown.
+        &.active:focus {
+            outline: none;
+        }
+
         &.active .fdcp-step-circle {
             border: $fdcp-cicle-inactive-border;
             color: $fdcp-progress-color;

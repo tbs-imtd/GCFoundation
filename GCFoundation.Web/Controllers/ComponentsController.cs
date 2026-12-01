@@ -713,6 +713,7 @@ namespace GCFoundation.Web.Controllers
             vm.Properties = new List<ComponentPropertyViewModel>()
             {
                 new ComponentPropertyViewModel() { Name = "current-step", DataType = "int", DefaultValue = "1", Description = Resources.Components.Stepper_Properties_CurrentStep },
+                new ComponentPropertyViewModel() { Name = "focus-active-step", DataType = "bool", DefaultValue = "false", Description = Resources.Components.Stepper_Properties_FocusActiveStep },
                 new ComponentPropertyViewModel() { Name = "steps", DataType = "IEnumerable<StepperStep>", Description = Resources.Components.Stepper_Properties_Steps },
                 new ComponentPropertyViewModel() { Name = "StepperStep.StepNumber", DataType = "int", Description = Resources.Components.Stepper_Properties_StepperStep_StepNumber },
                 new ComponentPropertyViewModel() { Name = "StepperStep.Label", DataType = "string", Description = Resources.Components.Stepper_Properties_StepperStep_Label },

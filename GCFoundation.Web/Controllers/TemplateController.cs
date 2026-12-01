@@ -314,6 +314,8 @@ namespace GCFoundation.Web.Controllers
         {
             ArgumentNullException.ThrowIfNull(model);
 
+            var previousStep = Math.Clamp(model.CurrentStep, 1, model.Steps.Count);
+
             // Next only advances when the form is valid; validation errors are surfaced via the error summary in the view.
             if (nav == "prev")
                 model.CurrentStep--;
@@ -321,6 +323,7 @@ namespace GCFoundation.Web.Controllers
                 model.CurrentStep++;
 
             model.CurrentStep = Math.Clamp(model.CurrentStep, 1, model.Steps.Count);
+            model.StepChanged = model.CurrentStep != previousStep;
 
             // The posted value would otherwise take precedence over the updated one when rendering the hidden field.
             ModelState.Remove(nameof(model.CurrentStep));

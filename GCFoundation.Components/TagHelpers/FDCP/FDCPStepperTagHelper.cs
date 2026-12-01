@@ -28,6 +28,14 @@ namespace GCFoundation.Components.TagHelpers.FDCP
         public int CurrentStep { get; set; } = 1;
 
         /// <summary>
+        /// Gets or sets whether focus moves to the active step when the page loads, so screen readers announce the new step.
+        /// Set it only when the user just moved to a different step (e.g. after a successful Next or Previous),
+        /// not on the first visit or when validation errors need attention.
+        /// Default is <c>false</c>.
+        /// </summary>
+        public bool FocusActiveStep { get; set; }
+
+        /// <summary>
         /// The HTML heading tag to be used (e.g., h1, h2, etc.) in the stepper's heading.
         /// Default is <see cref="HeadingTag.h2"/>.
         /// </summary>
@@ -57,7 +65,8 @@ namespace GCFoundation.Components.TagHelpers.FDCP
             var html = new StringBuilder();
 
             html.AppendLine(CultureInfo.InvariantCulture, $"<gcds-heading tag='{HeadingTag}'>{HeadingTitle}</gcds-heading>");
-            html.AppendLine(CultureInfo.InvariantCulture, $"<nav class='fdcp-stepper' aria-label='{HtmlEncoder.Default.Encode(Stepper.Progress_Label)}'>");
+            var focusAttribute = FocusActiveStep ? " data-fdcp-stepper-focus" : string.Empty;
+            html.AppendLine(CultureInfo.InvariantCulture, $"<nav class='fdcp-stepper' aria-label='{HtmlEncoder.Default.Encode(Stepper.Progress_Label)}'{focusAttribute}>");
             html.AppendLine("<ol class='fdcp-stepper__list'>");
 
             // Position and total are counted over visible steps so hidden steps never produce "Step 4 of 3".
@@ -67,7 +76,8 @@ namespace GCFoundation.Components.TagHelpers.FDCP
             {
                 var step = visibleSteps[index];
                 var status = step.GetStatusByCurrentStep(CurrentStep);
-                var currentAttribute = status == StepperStepStatus.active ? " aria-current='step'" : string.Empty;
+                // The active step can receive focus from script without becoming a Tab stop.
+                var currentAttribute = status == StepperStepStatus.active ? " aria-current='step' tabindex='-1'" : string.Empty;
 
                 html.AppendLine(CultureInfo.InvariantCulture, $"<li class='fdcp-step {status}'{currentAttribute}>");
 

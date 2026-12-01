@@ -1,5 +1,6 @@
 using GCFoundation.Components.Enums;
 using GCFoundation.Components.Models;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.ComponentModel.DataAnnotations;
 
@@ -20,6 +21,12 @@ namespace GCFoundation.Web.Models.Template
         /// Gets or sets the number of the step the user is on.
         /// </summary>
         public int CurrentStep { get; set; } = 1;
+
+        /// <summary>
+        /// Gets or sets whether the user just moved to a different step, so focus moves to the active step.
+        /// </summary>
+        [BindNever]
+        public bool StepChanged { get; set; }
 
         /// <summary>
         /// Gets or sets the user's first name.

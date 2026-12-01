@@ -277,8 +277,67 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
 
             // Assert
             var content = _output.Content.GetContent();
-            Assert.Contains("<li class='fdcp-step active' aria-current='step'>", content);
+            Assert.Contains("<li class='fdcp-step active' aria-current='step' tabindex='-1'>", content);
             Assert.Equal(1, CountOccurrences(content, "aria-current="));
+        }
+
+        [Fact]
+        public void Process_MakesOnlyActiveStepFocusableWithoutAddingATabStop()
+        {
+            // Arrange
+            var steps = new[]
+            {
+                new StepperStep { StepNumber = 1, Label = "Step 1" },
+                new StepperStep { StepNumber = 2, Label = "Step 2" },
+                new StepperStep { StepNumber = 3, Label = "Step 3" }
+            };
+
+            var tagHelper = new FDCPStepperTagHelper
+            {
+                CurrentStep = 2,
+                Steps = steps
+            };
+
+            // Act
+            tagHelper.Process(_context, _output);
+
+            // Assert
+            var content = _output.Content.GetContent();
+            Assert.Equal(1, CountOccurrences(content, "tabindex="));
+            Assert.DoesNotContain("tabindex='0'", content);
+        }
+
+        [Fact]
+        public void Process_ByDefault_DoesNotRequestFocusOnActiveStep()
+        {
+            // Arrange
+            var tagHelper = new FDCPStepperTagHelper
+            {
+                Steps = [new StepperStep { StepNumber = 1, Label = "Step 1" }]
+            };
+
+            // Act
+            tagHelper.Process(_context, _output);
+
+            // Assert
+            Assert.DoesNotContain("data-fdcp-stepper-focus", _output.Content.GetContent());
+        }
+
+        [Fact]
+        public void Process_WithFocusActiveStep_RequestsFocusOnActiveStep()
+        {
+            // Arrange
+            var tagHelper = new FDCPStepperTagHelper
+            {
+                FocusActiveStep = true,
+                Steps = [new StepperStep { StepNumber = 1, Label = "Step 1" }]
+            };
+
+            // Act
+            tagHelper.Process(_context, _output);
+
+            // Assert
+            Assert.Contains("<nav class='fdcp-stepper' aria-label='Progress' data-fdcp-stepper-focus>", _output.Content.GetContent());
         }
 
         [Fact]

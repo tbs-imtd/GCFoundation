@@ -5509,6 +5509,15 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Moves focus to the active step when the page loads, so screen readers announce the new step. Set it to true only when the user just moved to a different step (e.g. after a successful Next or Previous), not on the first visit or when validation errors need attention.
+        /// </summary>
+        public static string Stepper_Properties_FocusActiveStep {
+            get {
+                return ResourceManager.GetString("Stepper_Properties_FocusActiveStep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Optional. HTML for the completed state icon.
         /// </summary>
         public static string Stepper_Properties_StepperStep_CompletedIconHtml {

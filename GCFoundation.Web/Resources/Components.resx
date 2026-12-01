@@ -1426,6 +1426,9 @@
   <data name="Stepper_Properties_CurrentStep" xml:space="preserve">
     <value>The current active step number (1-based index)</value>
   </data>
+  <data name="Stepper_Properties_FocusActiveStep" xml:space="preserve">
+    <value>Moves focus to the active step when the page loads, so screen readers announce the new step. Set it to true only when the user just moved to a different step (e.g. after a successful Next or Previous), not on the first visit or when validation errors need attention.</value>
+  </data>
   <data name="Stepper_Properties_Steps" xml:space="preserve">
     <value>Collection of &lt;code&gt;StepperStep&lt;/code&gt; objects defining the stepper configuration</value>
   </data>

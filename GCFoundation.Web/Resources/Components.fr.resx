@@ -1426,6 +1426,9 @@
   <data name="Stepper_Properties_CurrentStep" xml:space="preserve">
     <value>Le numéro de l'étape active (indexation à base 1)</value>
   </data>
+  <data name="Stepper_Properties_FocusActiveStep" xml:space="preserve">
+    <value>Déplace le focus sur l'étape active au chargement de la page, afin que les lecteurs d'écran annoncent la nouvelle étape. Utilisez true seulement lorsque l'utilisateur vient de passer à une autre étape (p. ex. après un Suivant ou un Précédent réussi), et non lors de la première visite ou lorsque des erreurs de validation doivent être signalées.</value>
+  </data>
   <data name="Stepper_Properties_Steps" xml:space="preserve">
     <value>Une collection d'objets de type &lt;code&gt;StepperStep&lt;/code&gt; pour configurer les différentes étapes de l'indicateur d'étapes</value>
   </data>
