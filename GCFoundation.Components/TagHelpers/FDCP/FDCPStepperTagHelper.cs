@@ -43,8 +43,9 @@ namespace GCFoundation.Components.TagHelpers.FDCP
 
         /// <summary>
         /// The main heading text to display in the stepper's heading.
+        /// Defaults to the label of the active step, so heading navigation identifies where the user is in the process.
         /// </summary>
-        public string HeadingTitle { get; set; } = Stepper.Title_Default;
+        public string? HeadingTitle { get; set; }
 
         /// <summary>
         /// Gets or sets the collection of steps for the process.
@@ -64,13 +65,16 @@ namespace GCFoundation.Components.TagHelpers.FDCP
             output.TagName = "div";
             var html = new StringBuilder();
 
-            html.AppendLine(CultureInfo.InvariantCulture, $"<gcds-heading tag='{HeadingTag}'>{HeadingTitle}</gcds-heading>");
+            // Position and total are counted over visible steps so hidden steps never produce "Step 4 of 3".
+            var visibleSteps = Steps.Where(s => !s.IsHidden && !string.IsNullOrWhiteSpace(s.Label)).ToList();
+
+            var activeStep = visibleSteps.FirstOrDefault(s => s.GetStatusByCurrentStep(CurrentStep) == StepperStepStatus.active);
+            var headingTitle = !string.IsNullOrWhiteSpace(HeadingTitle) ? HeadingTitle : activeStep?.Label ?? Stepper.Title_Default;
+
+            html.AppendLine(CultureInfo.InvariantCulture, $"<gcds-heading tag='{HeadingTag}'>{headingTitle}</gcds-heading>");
             var focusAttribute = FocusActiveStep ? " data-fdcp-stepper-focus" : string.Empty;
             html.AppendLine(CultureInfo.InvariantCulture, $"<nav class='fdcp-stepper' aria-label='{HtmlEncoder.Default.Encode(Stepper.Progress_Label)}'{focusAttribute}>");
             html.AppendLine("<ol class='fdcp-stepper__list'>");
-
-            // Position and total are counted over visible steps so hidden steps never produce "Step 4 of 3".
-            var visibleSteps = Steps.Where(s => !s.IsHidden && !string.IsNullOrWhiteSpace(s.Label)).ToList();
 
             for (var index = 0; index < visibleSteps.Count; index++)
             {

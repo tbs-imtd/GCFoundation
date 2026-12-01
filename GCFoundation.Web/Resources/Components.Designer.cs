@@ -5518,6 +5518,15 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The text of the heading displayed above the stepper. When not set, the label of the active step is used, so users navigating by headings know which step they are on.
+        /// </summary>
+        public static string Stepper_Properties_HeadingTitle {
+            get {
+                return ResourceManager.GetString("Stepper_Properties_HeadingTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Optional. HTML for the completed state icon.
         /// </summary>
         public static string Stepper_Properties_StepperStep_CompletedIconHtml {

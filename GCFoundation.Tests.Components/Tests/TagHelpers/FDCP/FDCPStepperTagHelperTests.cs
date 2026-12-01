@@ -424,6 +424,47 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
         }
 
         [Fact]
+        public void Process_WithoutHeadingTitle_UsesActiveStepLabelAsHeading()
+        {
+            // Arrange
+            var steps = new[]
+            {
+                new StepperStep { StepNumber = 1, Label = "Intro" },
+                new StepperStep { StepNumber = 2, Label = "Info" },
+                new StepperStep { StepNumber = 3, Label = "Details" }
+            };
+
+            var tagHelper = new FDCPStepperTagHelper
+            {
+                CurrentStep = 2,
+                Steps = steps
+            };
+
+            // Act
+            tagHelper.Process(_context, _output);
+
+            // Assert
+            Assert.Contains("<gcds-heading tag='h2'>Info</gcds-heading>", _output.Content.GetContent());
+        }
+
+        [Fact]
+        public void Process_WithoutHeadingTitleOrActiveStep_UsesDefaultHeading()
+        {
+            // Arrange
+            var tagHelper = new FDCPStepperTagHelper
+            {
+                CurrentStep = 5,
+                Steps = [new StepperStep { StepNumber = 1, Label = "Intro" }]
+            };
+
+            // Act
+            tagHelper.Process(_context, _output);
+
+            // Assert
+            Assert.Contains("<gcds-heading tag='h2'>Current step</gcds-heading>", _output.Content.GetContent());
+        }
+
+        [Fact]
         public void Process_WithNullStatusBadgeLabel_DoesNotRenderBadge()
         {
             // Arrange
