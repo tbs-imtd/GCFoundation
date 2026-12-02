@@ -150,7 +150,13 @@
     <value>Latest releases</value>
   </data>
   <data name="Index_Releases_Description" xml:space="preserve">
-    <value>Review the latest preview releases, their key changes and installation details.</value>
+    <value>Review the latest releases, their key changes and installation details.</value>
+  </data>
+  <data name="Index_Releases_V1_1_0_Date" xml:space="preserve">
+    <value>December 2, 2026</value>
+  </data>
+  <data name="Index_Releases_V1_1_0_Description" xml:space="preserve">
+    <value>First stable 1.1 release. Adds the Likert scale component, aligns GCDS Tag Helpers with all GC Design System attributes, improves page heading and CRUD template accessibility, and removes the form builder and filtered search components.</value>
   </data>
   <data name="Index_Releases_Preview9_Date" xml:space="preserve">
     <value>November 6, 2026</value>
