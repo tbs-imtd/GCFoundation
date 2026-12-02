@@ -150,7 +150,13 @@
     <value>Dernières versions</value>
   </data>
   <data name="Index_Releases_Description" xml:space="preserve">
-    <value>Consultez les dernières versions préliminaires, leurs principaux changements et les détails d'installation.</value>
+    <value>Consultez les dernières versions, leurs principaux changements et les détails d'installation.</value>
+  </data>
+  <data name="Index_Releases_V1_1_0_Date" xml:space="preserve">
+    <value>2 décembre 2026</value>
+  </data>
+  <data name="Index_Releases_V1_1_0_Description" xml:space="preserve">
+    <value>Première version stable 1.1. Ajoute le composant d'échelle de Likert, aligne les Tag Helpers GCDS sur tous les attributs du Système de design GC, améliore l'accessibilité de l'en-tête de page et du gabarit CRUD, et retire les composants de générateur de formulaires et de recherche filtrée.</value>
   </data>
   <data name="Index_Releases_Preview9_Date" xml:space="preserve">
     <value>6 novembre 2026</value>

@@ -310,7 +310,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Review the latest preview releases, their key changes and installation details..
+        ///   Looks up a localized string similar to Review the latest releases, their key changes and installation details..
         /// </summary>
         public static string Index_Releases_Description {
             get {
@@ -486,6 +486,24 @@ namespace GCFoundation.Web.Resources {
         public static string Index_Releases_Title {
             get {
                 return ResourceManager.GetString("Index_Releases_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to December 2, 2026.
+        /// </summary>
+        public static string Index_Releases_V1_1_0_Date {
+            get {
+                return ResourceManager.GetString("Index_Releases_V1_1_0_Date", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to First stable 1.1 release. Adds the Likert scale component, aligns GCDS Tag Helpers with all GC Design System attributes, improves page heading and CRUD template accessibility, and removes the form builder and filtered search components..
+        /// </summary>
+        public static string Index_Releases_V1_1_0_Description {
+            get {
+                return ResourceManager.GetString("Index_Releases_V1_1_0_Description", resourceCulture);
             }
         }
         
