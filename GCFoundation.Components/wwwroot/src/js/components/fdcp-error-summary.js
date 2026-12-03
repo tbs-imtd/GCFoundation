@@ -32,22 +32,3 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
-
-// A summary with error-links stops listening for client-side errors for good, so it would keep showing the server
-// errors on the next submit. Swap it for a listening summary before the fields validate (capture phase).
-document.addEventListener("submit", function (event) {
-
-    var serverSummary = event.target.querySelector("gcds-error-summary[error-links]");
-    if (!serverSummary) {
-        return;
-    }
-
-    var listeningSummary = document.createElement("gcds-error-summary");
-    Array.prototype.forEach.call(serverSummary.attributes, function (attribute) {
-        if (attribute.name !== "error-links") {
-            listeningSummary.setAttribute(attribute.name, attribute.value);
-        }
-    });
-
-    serverSummary.replaceWith(listeningSummary);
-}, true);
