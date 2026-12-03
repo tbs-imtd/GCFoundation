@@ -1,9 +1,18 @@
 @using GCFoundation.Components.Resources
 @using GCFoundation.Web.Resources
+@using static GCFoundation.Web.Models.Template.TemplateStepperFormViewModel
 @model GCFoundation.Web.Models.Template.TemplateStepperFormViewModel
 @{
     var previousStep = Model.Steps.FirstOrDefault(s => s.StepNumber == Model.CurrentStep - 1);
     var nextStep = Model.Steps.FirstOrDefault(s => s.StepNumber == Model.CurrentStep + 1);
+    var stepView = Model.CurrentStep switch
+    {
+        InfoStep => "Stepper/_StepInfo",
+        DetailsStep => "Stepper/_StepDetails",
+        ReviewStep => "Stepper/_StepReview",
+        SubmitStep => "Stepper/_StepSubmit",
+        _ => "Stepper/_StepIntro"
+    };
 }
 
 <gcds-heading tag="h1">@Template.Stepper_Demo_Name</gcds-heading>
@@ -13,16 +22,52 @@
     @Html.AntiForgeryToken()
     @Html.HiddenFor(m => m.CurrentStep)
 
-    <fdcp-input for="@Model.FirstName" />
-    <fdcp-input for="@Model.LastName" />
+    @* Answers that can't be edited on this step are carried in hidden fields (without ids, which belong to the visible fields). *@
+    @if (Model.CurrentStep != InfoStep)
+    {
+        <input type="hidden" name="@nameof(Model.FirstName)" value="@Model.FirstName" />
+        <input type="hidden" name="@nameof(Model.LastName)" value="@Model.LastName" />
+    }
+    @if (Model.CurrentStep != DetailsStep)
+    {
+        <input type="hidden" name="@nameof(Model.Province)" value="@Model.Province" />
+        foreach (var contactOption in Model.ContactOptions ?? Enumerable.Empty<string>())
+        {
+            <input type="hidden" name="@nameof(Model.ContactOptions)" value="@contactOption" />
+        }
+    }
 
-    <fdcp-select for="@Model.Province" items="@Model.ProvinceList" />
-
-    <fdcp-checkboxes for="@Model.ContactOptions" items="@Model.ContactOptionsList" />
+    <partial name="@stepView" />
 
     <div class="mt-200">
-        <gcds-button type="submit" name="nav" value="prev" button-role="secondary" aria-label="@(previousStep is null ? null : string.Format(Template.Stepper_Demo_NavButton_AriaLabel, Localization.Previous, previousStep.Label))">@Localization.Previous</gcds-button>
-        <gcds-button type="submit" name="nav" value="next" aria-label="@(nextStep is null ? null : string.Format(Template.Stepper_Demo_NavButton_AriaLabel, Localization.Next, nextStep.Label))">@Localization.Next</gcds-button>
-        <gcds-button type="reset" button-role="secondary">@Localization.Reset</gcds-button>
+        @if (previousStep is not null)
+        {
+            <gcds-button type="submit" name="nav" value="prev" button-role="secondary" aria-label="@string.Format(Template.Stepper_Demo_NavButton_AriaLabel, Localization.Previous, previousStep.Label)">@Localization.Previous</gcds-button>
+        }
+        @if (nextStep is not null)
+        {
+            <gcds-button type="submit" name="nav" value="next" aria-label="@string.Format(Template.Stepper_Demo_NavButton_AriaLabel, Localization.Next, nextStep.Label)">@Localization.Next</gcds-button>
+        }
+        else
+        {
+            <gcds-button modal-id="stepper-submit-modal" class="fdcp-modal-open">@Localization.Submit</gcds-button>
+        }
+        @if (GetStepFields(Model.CurrentStep).Count > 0)
+        {
+            <gcds-button type="reset" button-role="secondary">@Localization.Reset</gcds-button>
+        }
     </div>
+
+    @if (nextStep is null)
+    {
+        <fdcp-modal modal-id="stepper-submit-modal" title="@Template.Stepper_Demo_SubmitModal_Title">
+            <div slot="body">
+                <gcds-text>@Template.Stepper_Demo_SubmitModal_Text</gcds-text>
+            </div>
+            <div slot="footer">
+                <gcds-button type="submit" name="nav" value="submit">@Template.Stepper_Demo_SubmitModal_Confirm</gcds-button>
+                <gcds-button button-role="secondary" class="fdcp-modal-close">@Localization.Cancel</gcds-button>
+            </div>
+        </fdcp-modal>
+    }
 </fdcp-form>

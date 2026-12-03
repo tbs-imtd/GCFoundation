@@ -1,0 +1,37 @@
+@using GCFoundation.Web.Resources
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using static GCFoundation.Web.Models.Template.TemplateStepperFormViewModel
+@model GCFoundation.Web.Models.Template.TemplateStepperFormViewModel
+@{
+    var modelType = Model.GetType();
+
+    // Lists every field in step order; values of fields with options (e.g. ProvinceList) are shown as the option text.
+    var answers = Model.Steps
+        .SelectMany(step => GetStepFields(step.StepNumber))
+        .Select(field =>
+        {
+            var value = modelType.GetProperty(field)!.GetValue(Model);
+            IEnumerable<string> values = value switch
+            {
+                string text => new[] { text },
+                IEnumerable<string> list => list,
+                _ => Enumerable.Empty<string>()
+            };
+            var options = modelType.GetProperty($"{field}List")?.GetValue(Model) as IEnumerable<SelectListItem>;
+            var answer = string.Join(", ", values
+                .Where(v => !string.IsNullOrWhiteSpace(v))
+                .Select(v => options?.FirstOrDefault(o => o.Value == v)?.Text ?? v));
+
+            return (Label: Html.DisplayName(field), Answer: string.IsNullOrEmpty(answer) ? Template.Stepper_Demo_Submit_NotProvided : answer);
+        });
+}
+
+<gcds-text>@Template.Stepper_Demo_Submit_Text</gcds-text>
+
+<dl>
+    @foreach (var (label, answer) in answers)
+    {
+        <dt><strong>@label</strong></dt>
+        <dd>@answer</dd>
+    }
+</dl>

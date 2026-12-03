@@ -1,0 +1,6 @@
+@using GCFoundation.Web.Resources
+@model GCFoundation.Web.Models.Template.TemplateStepperFormViewModel
+
+<fdcp-select for="@Model.Province" items="@Model.ProvinceList" default-value="@Template.Stepper_Demo_Province_DefaultValue" />
+
+<fdcp-checkboxes for="@Model.ContactOptions" items="@Model.ContactOptionsList" />

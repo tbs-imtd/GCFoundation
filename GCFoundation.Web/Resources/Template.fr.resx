@@ -419,6 +419,48 @@
     <value>Étape {0} sur {1} : {2}. {3}</value>
     <comment>{0} = current step number, {1} = total steps, {2} = current step label, {3} = page title</comment>
   </data>
+  <data name="Stepper_Code_View_Title" xml:space="preserve">
+    <value>Page de démonstration</value>
+  </data>
+  <data name="Stepper_Code_View_Text" xml:space="preserve">
+    <value>Voici un exemple de page d'étape, ici l'étape Info. Les autres étapes suivent le même modèle avec leur propre contenu.</value>
+  </data>
+  <data name="Stepper_Code_Controller_Title" xml:space="preserve">
+    <value>Contrôleur de démonstration</value>
+  </data>
+  <data name="Stepper_Code_Controller_Text" xml:space="preserve">
+    <value>Le contrôleur passe d'une étape à l'autre, ne passe à l'étape suivante que si le formulaire est valide et place le focus sur l'étape active après Prochain ou Précédent.</value>
+  </data>
+  <data name="Stepper_Code_ViewModel_Title" xml:space="preserve">
+    <value>Modèle de vue de démonstration</value>
+  </data>
+  <data name="Stepper_Code_ViewModel_Text" xml:space="preserve">
+    <value>Voici un exemple de modèle de vue pour une page d'étape, contenant les réponses de l'étape et les étapes de l'indicateur.</value>
+  </data>
+  <data name="Stepper_Demo_Province_DefaultValue" xml:space="preserve">
+    <value>Sélectionnez une option</value>
+  </data>
+  <data name="Stepper_Demo_Intro_Text" xml:space="preserve">
+    <value>Ce court formulaire montre comment un indicateur d'étapes vous guide à travers plusieurs étapes. Entrez votre nom et vos coordonnées, vérifiez vos réponses, puis soumettez-les.</value>
+  </data>
+  <data name="Stepper_Demo_Review_Text" xml:space="preserve">
+    <value>Vérifiez vos réponses. Utilisez Précédent pour les modifier.</value>
+  </data>
+  <data name="Stepper_Demo_Submit_Text" xml:space="preserve">
+    <value>Vous êtes sur le point de soumettre les réponses suivantes.</value>
+  </data>
+  <data name="Stepper_Demo_Submit_NotProvided" xml:space="preserve">
+    <value>Non fourni</value>
+  </data>
+  <data name="Stepper_Demo_SubmitModal_Title" xml:space="preserve">
+    <value>Soumettre vos réponses</value>
+  </data>
+  <data name="Stepper_Demo_SubmitModal_Text" xml:space="preserve">
+    <value>Confirmer vous ramènera à la première page et effacera toutes vos réponses.</value>
+  </data>
+  <data name="Stepper_Demo_SubmitModal_Confirm" xml:space="preserve">
+    <value>Confirmer</value>
+  </data>
   <data name="Stepper_Demo_NavButton_AriaLabel" xml:space="preserve">
     <value>{0} : {1}</value>
     <comment>{0} = button text (Previous / Next), {1} = label of the step it leads to</comment>
@@ -427,7 +469,7 @@
     <value>Démo du modèle de page avec indicateur d'étapes</value>
   </data>
   <data name="Stepper_Code_Intro" xml:space="preserve">
-    <value>&lt;gcds-text&gt;Copiez ce code pour recréer la démo du modèle de page avec indicateur d'étapes.&lt;/gcds-text&gt;</value>
+    <value>&lt;gcds-text&gt;Utilisez le code suivant pour recréer la démo du modèle de page avec indicateur d'étapes, y compris une page d'étape, la logique du contrôleur qui passe d'une étape à l'autre et le modèle de vue.&lt;/gcds-text&gt;</value>
   </data>
   <data name="Stepper_Code_Name" xml:space="preserve">
     <value>Code du modèle de page avec indicateur d'étapes</value>

@@ -1287,7 +1287,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;gcds-text&gt;Copy this code to recreate the demo of the stepper page template.&lt;/gcds-text&gt;.
+        ///   Looks up a localized string similar to &lt;gcds-text&gt;Use the following code to recreate the stepper page template demo, including a step page, the controller logic that moves between steps and the view model.&lt;/gcds-text&gt;.
         /// </summary>
         public static string Stepper_Code_Intro {
             get {
@@ -1391,6 +1391,132 @@ namespace GCFoundation.Web.Resources {
         public static string Stepper_Demo_Name {
             get {
                 return ResourceManager.GetString("Stepper_Demo_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Demo page.
+        /// </summary>
+        public static string Stepper_Code_View_Title {
+            get {
+                return ResourceManager.GetString("Stepper_Code_View_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This is an example of a step page, here the Info step. The other steps follow the same pattern with their own content..
+        /// </summary>
+        public static string Stepper_Code_View_Text {
+            get {
+                return ResourceManager.GetString("Stepper_Code_View_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Demo controller.
+        /// </summary>
+        public static string Stepper_Code_Controller_Title {
+            get {
+                return ResourceManager.GetString("Stepper_Code_Controller_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The controller moves between steps, only goes to the next step when the form is valid, and moves focus to the active step after Next or Previous..
+        /// </summary>
+        public static string Stepper_Code_Controller_Text {
+            get {
+                return ResourceManager.GetString("Stepper_Code_Controller_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Demo view model.
+        /// </summary>
+        public static string Stepper_Code_ViewModel_Title {
+            get {
+                return ResourceManager.GetString("Stepper_Code_ViewModel_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This is an example of a view model for a step page, holding the answers of the step and the steps of the stepper..
+        /// </summary>
+        public static string Stepper_Code_ViewModel_Text {
+            get {
+                return ResourceManager.GetString("Stepper_Code_ViewModel_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select an option.
+        /// </summary>
+        public static string Stepper_Demo_Province_DefaultValue {
+            get {
+                return ResourceManager.GetString("Stepper_Demo_Province_DefaultValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This short form shows how a stepper guides you through several steps. Enter your name and contact details, review your answers, then submit them..
+        /// </summary>
+        public static string Stepper_Demo_Intro_Text {
+            get {
+                return ResourceManager.GetString("Stepper_Demo_Intro_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check your answers. Use Previous to change them..
+        /// </summary>
+        public static string Stepper_Demo_Review_Text {
+            get {
+                return ResourceManager.GetString("Stepper_Demo_Review_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You are about to submit the following answers..
+        /// </summary>
+        public static string Stepper_Demo_Submit_Text {
+            get {
+                return ResourceManager.GetString("Stepper_Demo_Submit_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not provided.
+        /// </summary>
+        public static string Stepper_Demo_Submit_NotProvided {
+            get {
+                return ResourceManager.GetString("Stepper_Demo_Submit_NotProvided", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Submit your answers.
+        /// </summary>
+        public static string Stepper_Demo_SubmitModal_Title {
+            get {
+                return ResourceManager.GetString("Stepper_Demo_SubmitModal_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirming will take you back to the first page and erase all your answers..
+        /// </summary>
+        public static string Stepper_Demo_SubmitModal_Text {
+            get {
+                return ResourceManager.GetString("Stepper_Demo_SubmitModal_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirm.
+        /// </summary>
+        public static string Stepper_Demo_SubmitModal_Confirm {
+            get {
+                return ResourceManager.GetString("Stepper_Demo_SubmitModal_Confirm", resourceCulture);
             }
         }
         

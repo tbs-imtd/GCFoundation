@@ -1,6 +1,5 @@
 using GCFoundation.Components.Enums;
 using GCFoundation.Components.Models;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.ComponentModel.DataAnnotations;
 
@@ -11,6 +10,33 @@ namespace GCFoundation.Web.Models.Template
     /// </summary>
     public sealed class TemplateStepperFormViewModel : BaseViewModel
     {
+        /// <summary>Number of the step introducing the form.</summary>
+        public const int IntroStep = 1;
+
+        /// <summary>Number of the step asking for the user's name.</summary>
+        public const int InfoStep = 2;
+
+        /// <summary>Number of the step asking for the user's province and contact options.</summary>
+        public const int DetailsStep = 3;
+
+        /// <summary>Number of the step showing the answers in disabled fields.</summary>
+        public const int ReviewStep = 4;
+
+        /// <summary>Number of the last step, listing the answers before they are submitted.</summary>
+        public const int SubmitStep = 5;
+
+        /// <summary>
+        /// Gets the names of the fields that can be edited on a step, which are the only ones validated when that step is posted.
+        /// </summary>
+        /// <param name="step">The step number.</param>
+        /// <returns>The editable field names of the step, or none if the step has no editable fields.</returns>
+        public static IReadOnlyList<string> GetStepFields(int step) => step switch
+        {
+            InfoStep => [nameof(FirstName), nameof(LastName)],
+            DetailsStep => [nameof(Province), nameof(ContactOptions)],
+            _ => []
+        };
+
         /// <summary>
         /// Gets or sets the selected contact options.
         /// </summary>
@@ -20,12 +46,11 @@ namespace GCFoundation.Web.Models.Template
         /// <summary>
         /// Gets or sets the number of the step the user is on.
         /// </summary>
-        public int CurrentStep { get; set; } = 1;
+        public int CurrentStep { get; set; } = IntroStep;
 
         /// <summary>
         /// Gets or sets whether the user just moved to a different step, so focus moves to the active step.
         /// </summary>
-        [BindNever]
         public bool StepChanged { get; set; }
 
         /// <summary>
@@ -73,11 +98,11 @@ namespace GCFoundation.Web.Models.Template
         /// </summary>
         public IReadOnlyList<StepperStep> Steps { get; } =
         [
-            new() { StepNumber = 1, Label = Resources.Template.Stepper_Demo_Step1_Label, DisplayMode = StepperStepDisplayMode.Icon, CompletedIconHtml = CompletedIconHtml, InProgressIconHtml = InProgressIconHtml },
-            new() { StepNumber = 2, Label = Resources.Template.Stepper_Demo_Step2_Label, DisplayMode = StepperStepDisplayMode.Icon, CompletedIconHtml = CompletedIconHtml, InProgressIconHtml = InProgressIconHtml },
-            new() { StepNumber = 3, Label = Resources.Template.Stepper_Demo_Step3_Label, DisplayMode = StepperStepDisplayMode.Icon, CompletedIconHtml = CompletedIconHtml, InProgressIconHtml = InProgressIconHtml },
-            new() { StepNumber = 4, Label = Resources.Template.Stepper_Demo_Step4_Label, DisplayMode = StepperStepDisplayMode.Icon, CompletedIconHtml = CompletedIconHtml, InProgressIconHtml = InProgressIconHtml },
-            new() { StepNumber = 5, Label = Resources.Template.Stepper_Demo_Step5_Label, DisplayMode = StepperStepDisplayMode.Icon, CompletedIconHtml = CompletedIconHtml, InProgressIconHtml = InProgressIconHtml }
+            new() { StepNumber = IntroStep, Label = Resources.Template.Stepper_Demo_Step1_Label, DisplayMode = StepperStepDisplayMode.Icon, CompletedIconHtml = CompletedIconHtml, InProgressIconHtml = InProgressIconHtml },
+            new() { StepNumber = InfoStep, Label = Resources.Template.Stepper_Demo_Step2_Label, DisplayMode = StepperStepDisplayMode.Icon, CompletedIconHtml = CompletedIconHtml, InProgressIconHtml = InProgressIconHtml },
+            new() { StepNumber = DetailsStep, Label = Resources.Template.Stepper_Demo_Step3_Label, DisplayMode = StepperStepDisplayMode.Icon, CompletedIconHtml = CompletedIconHtml, InProgressIconHtml = InProgressIconHtml },
+            new() { StepNumber = ReviewStep, Label = Resources.Template.Stepper_Demo_Step4_Label, DisplayMode = StepperStepDisplayMode.Icon, CompletedIconHtml = CompletedIconHtml, InProgressIconHtml = InProgressIconHtml },
+            new() { StepNumber = SubmitStep, Label = Resources.Template.Stepper_Demo_Step5_Label, DisplayMode = StepperStepDisplayMode.Icon, CompletedIconHtml = CompletedIconHtml, InProgressIconHtml = InProgressIconHtml }
         ];
 
         private const string CompletedIconHtml = "<i class='fa fa-check'></i>";

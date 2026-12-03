@@ -306,32 +306,48 @@ namespace GCFoundation.Web.Controllers
         /// Handles postbacks from the Stepper demo form.
         /// </summary>
         /// <param name="model">Bound form model.</param>
-        /// <param name="nav">Navigation intent (prev/next).</param>
-        /// <returns>The demo view.</returns>
+        /// <param name="nav">Navigation intent (prev/next/submit).</param>
+        /// <returns>The demo view, or a fresh demo once the answers are submitted.</returns>
         [HttpPost("stepper/demo")]
         [ValidateAntiForgeryToken]
         public IActionResult StepperDemo(TemplateStepperFormViewModel model, string? nav)
         {
             ArgumentNullException.ThrowIfNull(model);
 
-            var previousStep = Math.Clamp(model.CurrentStep, 1, model.Steps.Count);
-
-            // Next only advances when the form is valid; validation errors are surfaced via the error summary in the view.
-            if (nav == "prev")
-                model.CurrentStep--;
-            else if (nav == "next" && ModelState.IsValid)
-                model.CurrentStep++;
+            // The answers only live in the form's hidden fields, so starting over erases them.
+            if (nav == "submit")
+                return RedirectToAction(nameof(StepperDemo));
 
             model.CurrentStep = Math.Clamp(model.CurrentStep, 1, model.Steps.Count);
 
-            // While errors are shown, focus goes to the error summary rather than the active step.
-            model.StepChanged = model.CurrentStep != previousStep && ModelState.IsValid;
+            // Answers from other steps are carried in hidden fields; only the fields edited on the posted step are validated.
+            var stepFields = TemplateStepperFormViewModel.GetStepFields(model.CurrentStep);
+            foreach (var key in ModelState.Keys.Except(stepFields).ToList())
+                ModelState.Remove(key);
 
-            // Server errors are added to the model so fdcp-form lists them in its error summary.
-            foreach (var (field, entry) in ModelState)
+            // The step only changes when the form is valid; otherwise fdcp-form lists the errors in its error summary, which takes focus.
+            if (!ModelState.IsValid)
             {
-                foreach (var error in entry.Errors)
-                    model.AddError(field, error.ErrorMessage);
+                foreach (var (field, entry) in ModelState)
+                {
+                    foreach (var error in entry.Errors)
+                        model.AddError(field, error.ErrorMessage);
+                }
+
+                SetStepperDemoPageTitle(model);
+
+                return View("stepper/demo", model);
+            }
+
+            if (nav == "prev" && model.CurrentStep > 1)
+            {
+                model.CurrentStep--;
+                model.StepChanged = true;
+            }
+            else if (nav == "next" && model.CurrentStep < model.Steps.Count)
+            {
+                model.CurrentStep++;
+                model.StepChanged = true;
             }
 
             // The posted value would otherwise take precedence over the updated one when rendering the hidden field.

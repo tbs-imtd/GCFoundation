@@ -420,6 +420,48 @@
     <value>Step {0} of {1}: {2}. {3}</value>
     <comment>{0} = current step number, {1} = total steps, {2} = current step label, {3} = page title</comment>
   </data>
+  <data name="Stepper_Code_View_Title" xml:space="preserve">
+    <value>Demo page</value>
+  </data>
+  <data name="Stepper_Code_View_Text" xml:space="preserve">
+    <value>This is an example of a step page, here the Info step. The other steps follow the same pattern with their own content.</value>
+  </data>
+  <data name="Stepper_Code_Controller_Title" xml:space="preserve">
+    <value>Demo controller</value>
+  </data>
+  <data name="Stepper_Code_Controller_Text" xml:space="preserve">
+    <value>The controller moves between steps, only goes to the next step when the form is valid, and moves focus to the active step after Next or Previous.</value>
+  </data>
+  <data name="Stepper_Code_ViewModel_Title" xml:space="preserve">
+    <value>Demo view model</value>
+  </data>
+  <data name="Stepper_Code_ViewModel_Text" xml:space="preserve">
+    <value>This is an example of a view model for a step page, holding the answers of the step and the steps of the stepper.</value>
+  </data>
+  <data name="Stepper_Demo_Province_DefaultValue" xml:space="preserve">
+    <value>Select an option</value>
+  </data>
+  <data name="Stepper_Demo_Intro_Text" xml:space="preserve">
+    <value>This short form shows how a stepper guides you through several steps. Enter your name and contact details, review your answers, then submit them.</value>
+  </data>
+  <data name="Stepper_Demo_Review_Text" xml:space="preserve">
+    <value>Check your answers. Use Previous to change them.</value>
+  </data>
+  <data name="Stepper_Demo_Submit_Text" xml:space="preserve">
+    <value>You are about to submit the following answers.</value>
+  </data>
+  <data name="Stepper_Demo_Submit_NotProvided" xml:space="preserve">
+    <value>Not provided</value>
+  </data>
+  <data name="Stepper_Demo_SubmitModal_Title" xml:space="preserve">
+    <value>Submit your answers</value>
+  </data>
+  <data name="Stepper_Demo_SubmitModal_Text" xml:space="preserve">
+    <value>Confirming will take you back to the first page and erase all your answers.</value>
+  </data>
+  <data name="Stepper_Demo_SubmitModal_Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
   <data name="Stepper_Demo_NavButton_AriaLabel" xml:space="preserve">
     <value>{0}: {1}</value>
     <comment>{0} = button text (Previous / Next), {1} = label of the step it leads to</comment>
@@ -428,7 +470,7 @@
     <value>Demo of the Stepper Page Template</value>
   </data>
   <data name="Stepper_Code_Intro" xml:space="preserve">
-    <value>&lt;gcds-text&gt;Copy this code to recreate the demo of the stepper page template.&lt;/gcds-text&gt;</value>
+    <value>&lt;gcds-text&gt;Use the following code to recreate the stepper page template demo, including a step page, the controller logic that moves between steps and the view model.&lt;/gcds-text&gt;</value>
   </data>
   <data name="Stepper_Code_Name" xml:space="preserve">
     <value>Code of the Stepper Page Template</value>
