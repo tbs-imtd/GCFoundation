@@ -320,12 +320,24 @@ namespace GCFoundation.Web.Controllers
 
             model.CurrentStep = Math.Clamp(model.CurrentStep, 1, model.Steps.Count);
 
+            // Previous doesn't validate, so users can go back without fixing the current step first.
+            if (nav == "prev" && model.CurrentStep > 1)
+            {
+                // The current step's errors and posted values don't apply to the previous step.
+                ModelState.Clear();
+                model.CurrentStep--;
+                model.StepChanged = true;
+                SetStepperDemoPageTitle(model);
+
+                return View("stepper/demo", model);
+            }
+
             // Answers from other steps are carried in hidden fields; only the fields edited on the posted step are validated.
             var stepFields = TemplateStepperFormViewModel.GetStepFields(model.CurrentStep);
             foreach (var key in ModelState.Keys.Except(stepFields).ToList())
                 ModelState.Remove(key);
 
-            // The step only changes when the form is valid; otherwise fdcp-form lists the errors in its error summary, which takes focus.
+            // Next only moves on when the form is valid; otherwise fdcp-form lists the errors in its error summary, which takes focus.
             if (!ModelState.IsValid)
             {
                 foreach (var (field, entry) in ModelState)
@@ -339,12 +351,7 @@ namespace GCFoundation.Web.Controllers
                 return View("stepper/demo", model);
             }
 
-            if (nav == "prev" && model.CurrentStep > 1)
-            {
-                model.CurrentStep--;
-                model.StepChanged = true;
-            }
-            else if (nav == "next" && model.CurrentStep < model.Steps.Count)
+            if (nav == "next" && model.CurrentStep < model.Steps.Count)
             {
                 model.CurrentStep++;
                 model.StepChanged = true;

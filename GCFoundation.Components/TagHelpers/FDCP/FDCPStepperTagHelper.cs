@@ -71,7 +71,7 @@ namespace GCFoundation.Components.TagHelpers.FDCP
             var activeStep = visibleSteps.FirstOrDefault(s => s.GetStatusByCurrentStep(CurrentStep) == StepperStepStatus.active);
             var headingTitle = !string.IsNullOrWhiteSpace(HeadingTitle) ? HeadingTitle : activeStep?.Label ?? Stepper.Title_Default;
 
-            html.AppendLine(CultureInfo.InvariantCulture, $"<gcds-heading tag='{HeadingTag}'>{headingTitle}</gcds-heading>");
+            html.AppendLine(CultureInfo.InvariantCulture, $"<gcds-heading tag='{HeadingTag}'>{HtmlEncoder.Default.Encode(headingTitle)}</gcds-heading>");
             var focusAttribute = FocusActiveStep ? " data-fdcp-stepper-focus" : string.Empty;
             html.AppendLine(CultureInfo.InvariantCulture, $"<nav class='fdcp-stepper' aria-label='{HtmlEncoder.Default.Encode(Stepper.Progress_Label)}'{focusAttribute}>");
             html.AppendLine("<ol class='fdcp-stepper__list'>");
@@ -93,7 +93,7 @@ namespace GCFoundation.Components.TagHelpers.FDCP
                 var position = string.Format(CultureInfo.CurrentCulture, Stepper.StepPosition, index + 1, visibleSteps.Count);
                 var statusText = status == StepperStepStatus.completed ? Stepper.Status_Completed : Stepper.Status_Upcoming;
                 var statusHtml = status == StepperStepStatus.active ? string.Empty : $"<span class='visibility-sr-only'>, {statusText}</span>";
-                var labelContent = $"<span class='visibility-sr-only'>{position}</span> {step.Label}{statusHtml}";
+                var labelContent = $"<span class='visibility-sr-only'>{position}</span> {HtmlEncoder.Default.Encode(step.Label)}{statusHtml}";
                 string labelHtml;
                 if (step.IsLink && !string.IsNullOrEmpty(step.LinkUrl))
                 {

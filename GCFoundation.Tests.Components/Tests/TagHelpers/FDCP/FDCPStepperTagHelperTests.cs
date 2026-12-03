@@ -249,10 +249,10 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
             Assert.Contains("<nav class='fdcp-stepper' aria-label='Progression'>", content);
             Assert.Contains("<span class='visibility-sr-only'>Étape 1 sur 3 :</span> Intro", content);
             Assert.Contains("<span class='visibility-sr-only'>Étape 2 sur 3 :</span> Info", content);
-            Assert.Contains("<span class='visibility-sr-only'>Étape 3 sur 3 :</span> Détails", content);
+            Assert.Contains("<span class='visibility-sr-only'>Étape 3 sur 3 :</span> D&#xE9;tails", content);
             Assert.Contains("Intro<span class='visibility-sr-only'>, terminée</span>", content);
             Assert.Contains("Info</div>", content);
-            Assert.Contains("Détails<span class='visibility-sr-only'>, à venir</span>", content);
+            Assert.Contains("D&#xE9;tails<span class='visibility-sr-only'>, à venir</span>", content);
         }
 
         [Fact]
@@ -462,6 +462,27 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
 
             // Assert
             Assert.Contains("<gcds-heading tag='h2'>Current step</gcds-heading>", _output.Content.GetContent());
+        }
+
+        [Fact]
+        public void Process_WithHtmlInLabelAndHeading_EncodesThem()
+        {
+            // Arrange
+            var tagHelper = new FDCPStepperTagHelper
+            {
+                CurrentStep = 1,
+                HeadingTitle = "<b>Title</b>",
+                Steps = [new StepperStep { StepNumber = 1, Label = "<script>alert(1)</script>" }]
+            };
+
+            // Act
+            tagHelper.Process(_context, _output);
+
+            // Assert
+            var content = _output.Content.GetContent();
+            Assert.Contains("<gcds-heading tag='h2'>&lt;b&gt;Title&lt;/b&gt;</gcds-heading>", content);
+            Assert.Contains("&lt;script&gt;alert(1)&lt;/script&gt;", content);
+            Assert.DoesNotContain("<script>", content);
         }
 
         [Fact]
