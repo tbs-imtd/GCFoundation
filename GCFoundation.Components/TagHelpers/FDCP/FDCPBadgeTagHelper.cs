@@ -7,7 +7,7 @@ namespace GCFoundation.Components.TagHelpers.FDCP
 {
     /// <summary>
     /// A tag helper that renders a customizable badge component using the GC Design System.
-    /// Supports styles, dismissible button, inversion, and start/end content via props or slot elements.
+    /// Supports styles, dismissible button, inversion, and start/end icons via props or slot elements.
     /// </summary>
     /// <example>
     /// <code>

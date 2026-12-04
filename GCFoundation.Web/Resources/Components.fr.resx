@@ -686,7 +686,7 @@
     <value>Début et fin</value>
   </data>
   <data name="Badge_Slot_Text" xml:space="preserve">
-    <value>&lt;gcds-text&gt;Vous pouvez insérer une icône ou un bouton au début ou à la fin en utilisant soit l’attribut &lt;code&gt;slot&lt;/code&gt;, soit les propriétés &lt;code&gt;StartContent&lt;/code&gt; / &lt;code&gt;EndContent&lt;/code&gt;.&lt;/gcds-text&gt;</value>
+    <value>&lt;gcds-text&gt;Vous pouvez insérer une icône ou un bouton au début ou à la fin en utilisant soit l’attribut &lt;code&gt;slot&lt;/code&gt;, soit les propriétés &lt;code&gt;start-icon&lt;/code&gt; / &lt;code&gt;end-icon&lt;/code&gt;.&lt;/gcds-text&gt;</value>
   </data>
   <data name="Badge_Dismissible_Title" xml:space="preserve">
     <value>Badge supprimable</value>
@@ -697,11 +697,11 @@
   <data name="Badge_Properties_Inverted" xml:space="preserve">
     <value>Applique un badge inversé avec bordure.</value>
   </data>
-  <data name="Badge_Properties_StartContent" xml:space="preserve">
-    <value>HTML facultatif à afficher avant le contenu du badge.</value>
+  <data name="Badge_Properties_StartIcon" xml:space="preserve">
+    <value>HTML facultatif pour une icône ou un bouton avant le texte du badge. Ignoré si un élément &lt;code&gt;slot="start-icon"&lt;/code&gt; est fourni.</value>
   </data>
-  <data name="Badge_Properties_EndContent" xml:space="preserve">
-    <value>HTML facultatif à afficher après le contenu du badge.</value>
+  <data name="Badge_Properties_EndIcon" xml:space="preserve">
+    <value>HTML facultatif pour une icône ou un bouton après le texte du badge. Ignoré si un élément &lt;code&gt;slot="end-icon"&lt;/code&gt; est fourni.</value>
   </data>
   <data name="Badge_Properties_TagId" xml:space="preserve">
     <value>Attribut &lt;code&gt;id&lt;/code&gt; facultatif pour l’élément du badge.</value>
@@ -710,7 +710,7 @@
     <value>Utilisez &lt;code&gt;slot="start-icon"&lt;/code&gt; et &lt;code&gt;slot="end-icon"&lt;/code&gt; pour inclure du HTML.</value>
   </data>
   <data name="Badge_Notes_2" xml:space="preserve">
-    <value>Utilisez les icônes du Système de design GC (&lt;code&gt;&amp;lt;gcds-icon&amp;gt;&lt;/code&gt;) pour le contenu de début et de fin. Les icônes sans attribut &lt;code&gt;size&lt;/code&gt; utilisent &lt;code&gt;text-small&lt;/code&gt; par défaut.</value>
+    <value>Utilisez les icônes du Système de design GC (&lt;code&gt;&amp;lt;gcds-icon&amp;gt;&lt;/code&gt;) pour les icônes de début et de fin. Les icônes sans attribut &lt;code&gt;size&lt;/code&gt; utilisent &lt;code&gt;text-small&lt;/code&gt; par défaut.</value>
   </data>
   <data name="Badge_Notes_3" xml:space="preserve">
     <value>Tous les badges sont rendus en tant qu’éléments &lt;span&gt; avec la classe &lt;code&gt;fdcp-badge&lt;/code&gt;.</value>
@@ -2808,7 +2808,7 @@
     <value>Affiche un accordéon avec des sections extensibles et un bouton pour tout ouvrir ou tout fermer.</value>
   </data>
   <data name="Index_TagHelpers_Description_FDCP_Badge" xml:space="preserve">
-    <value>Affiche un badge personnalisable avec styles, bouton de fermeture et contenu de début ou de fin.</value>
+    <value>Affiche un badge personnalisable avec styles, bouton de fermeture et icônes de début ou de fin.</value>
   </data>
   <data name="Index_TagHelpers_Description_FDCP_Card" xml:space="preserve">
     <value>Affiche une carte flexible avec en-tête, corps, pied, images et mises en page inspirées de Bootstrap.</value>
@@ -3048,7 +3048,7 @@
     <value>1.3.1 Information et relations; 2.4.6 En-têtes et étiquettes.</value>
   </data>
   <data name="Badge_Notes_4" xml:space="preserve">
-    <value>Un élément &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; placé dans le contenu de début ou de fin est doté d’un anneau de focus par défaut.</value>
+    <value>Un élément &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; placé dans l’icône de début ou de fin est doté d’un anneau de focus par défaut.</value>
   </data>
   <data name="Badge_Slot_Inverted_Close_Label" xml:space="preserve">
     <value>Retirer le badge info inversé</value>

@@ -371,8 +371,8 @@ namespace GCFoundation.Web.Controllers
             {
                 new ComponentPropertyViewModel() { Name = "style", DataType = "FDCPBadgeStyle", Description = Resources.Components.Badge_Properties_Style },
                 new ComponentPropertyViewModel() { Name = "inverted", DataType = "bool", Description = Resources.Components.Badge_Properties_Inverted },
-                new ComponentPropertyViewModel() { Name = "start-content", DataType = "string", Description = Resources.Components.Badge_Properties_StartContent },
-                new ComponentPropertyViewModel() { Name = "end-content", DataType = "string", Description = Resources.Components.Badge_Properties_EndContent },
+                new ComponentPropertyViewModel() { Name = "start-icon", DataType = "string", Description = Resources.Components.Badge_Properties_StartIcon },
+                new ComponentPropertyViewModel() { Name = "end-icon", DataType = "string", Description = Resources.Components.Badge_Properties_EndIcon },
                 new ComponentPropertyViewModel() { Name = "tag-id", DataType = "string", Description = Resources.Components.Badge_Properties_TagId }
             };
             vm.SampleCodeSections = new List<ComponentSampleCodeSectionViewModel>()

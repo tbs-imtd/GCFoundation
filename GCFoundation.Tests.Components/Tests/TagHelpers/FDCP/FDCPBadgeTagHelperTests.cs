@@ -37,14 +37,14 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
         }
 
         [Fact]
-        public async Task ProcessAsync_WithStartAndEndContent_RendersAllSections()
+        public async Task ProcessAsync_WithStartAndEndIcon_RendersAllSections()
         {
             // Arrange
             var helper = new FDCPBadgeTagHelper
             {
                 Style = BadgeStyle.info,
-                StartContent = "Start",
-                EndContent = "End"
+                StartIcon = "Start",
+                EndIcon = "End"
             };
 
             var context = new TagHelperContext(
@@ -76,8 +76,8 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
             var helper = new FDCPBadgeTagHelper
             {
                 Style = BadgeStyle.warning,
-                StartContent = "PropStart",
-                EndContent = "PropEnd"
+                StartIcon = "PropStart",
+                EndIcon = "PropEnd"
             };
 
             var context = new TagHelperContext(

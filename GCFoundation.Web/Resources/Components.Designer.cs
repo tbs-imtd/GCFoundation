@@ -1600,7 +1600,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use GC Design System icons (&lt;code&gt;&amp;lt;gcds-icon&amp;gt;&lt;/code&gt;) for start and end content. Icons without a &lt;code&gt;size&lt;/code&gt; attribute default to &lt;code&gt;text-small&lt;/code&gt;..
+        ///   Looks up a localized string similar to Use GC Design System icons (&lt;code&gt;&amp;lt;gcds-icon&amp;gt;&lt;/code&gt;) for start and end icons. Icons without a &lt;code&gt;size&lt;/code&gt; attribute default to &lt;code&gt;text-small&lt;/code&gt;..
         /// </summary>
         public static string Badge_Notes_2 {
             get {
@@ -1618,7 +1618,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to A &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; placed in the start or end content comes with a default focus ring..
+        ///   Looks up a localized string similar to A &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; placed in the start or end icon comes with a default focus ring..
         /// </summary>
         public static string Badge_Notes_4 {
             get {
@@ -1636,11 +1636,11 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Optional HTML to append after the badge content..
+        ///   Looks up a localized string similar to Optional HTML for an icon or button after the badge text. Ignored if a &lt;code&gt;slot=&quot;end-icon&quot;&lt;/code&gt; element is provided..
         /// </summary>
-        public static string Badge_Properties_EndContent {
+        public static string Badge_Properties_EndIcon {
             get {
-                return ResourceManager.GetString("Badge_Properties_EndContent", resourceCulture);
+                return ResourceManager.GetString("Badge_Properties_EndIcon", resourceCulture);
             }
         }
         
@@ -1654,11 +1654,11 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Optional HTML to prepend before the badge content..
+        ///   Looks up a localized string similar to Optional HTML for an icon or button before the badge text. Ignored if a &lt;code&gt;slot=&quot;start-icon&quot;&lt;/code&gt; element is provided..
         /// </summary>
-        public static string Badge_Properties_StartContent {
+        public static string Badge_Properties_StartIcon {
             get {
-                return ResourceManager.GetString("Badge_Properties_StartContent", resourceCulture);
+                return ResourceManager.GetString("Badge_Properties_StartIcon", resourceCulture);
             }
         }
         
@@ -1726,7 +1726,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;gcds-text&gt;You can insert an icon or button at the start or end using either the &lt;code&gt;slot&lt;/code&gt; attribute or the &lt;code&gt;StartContent&lt;/code&gt;/&lt;code&gt;EndContent&lt;/code&gt; properties.&lt;/gcds-text&gt;.
+        ///   Looks up a localized string similar to &lt;gcds-text&gt;You can insert an icon or button at the start or end using either the &lt;code&gt;slot&lt;/code&gt; attribute or the &lt;code&gt;start-icon&lt;/code&gt;/&lt;code&gt;end-icon&lt;/code&gt; properties.&lt;/gcds-text&gt;.
         /// </summary>
         public static string Badge_Slot_Text {
             get {
