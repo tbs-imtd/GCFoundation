@@ -5,20 +5,15 @@
     var sections = new[]
     {
         (Title: Components.Badge_Accessibility_Meaning_Title,
-            Items: new[] { Components.Badge_Accessibility_Meaning_1, Components.Badge_Accessibility_Meaning_2, Components.Badge_Accessibility_Meaning_3, Components.Badge_Accessibility_Meaning_4 },
-            Wcag: Components.Badge_Accessibility_Meaning_Wcag),
+            Items: new[] { Components.Badge_Accessibility_Meaning_1, Components.Badge_Accessibility_Meaning_2, Components.Badge_Accessibility_Meaning_3, Components.Badge_Accessibility_Meaning_4 }),
         (Title: Components.Badge_Accessibility_Contrast_Title,
-            Items: new[] { Components.Badge_Accessibility_Contrast_1, Components.Badge_Accessibility_Contrast_2, Components.Badge_Accessibility_Contrast_3, Components.Badge_Accessibility_Contrast_4 },
-            Wcag: Components.Badge_Accessibility_Contrast_Wcag),
+            Items: new[] { Components.Badge_Accessibility_Contrast_1, Components.Badge_Accessibility_Contrast_2, Components.Badge_Accessibility_Contrast_3, Components.Badge_Accessibility_Contrast_4 }),
         (Title: Components.Badge_Accessibility_Zoom_Title,
-            Items: new[] { Components.Badge_Accessibility_Zoom_1, Components.Badge_Accessibility_Zoom_2, Components.Badge_Accessibility_Zoom_3, Components.Badge_Accessibility_Zoom_4, Components.Badge_Accessibility_Zoom_5 },
-            Wcag: Components.Badge_Accessibility_Zoom_Wcag),
+            Items: new[] { Components.Badge_Accessibility_Zoom_1, Components.Badge_Accessibility_Zoom_2, Components.Badge_Accessibility_Zoom_3, Components.Badge_Accessibility_Zoom_4, Components.Badge_Accessibility_Zoom_5 }),
         (Title: Components.Badge_Accessibility_NonInteractive_Title,
-            Items: new[] { Components.Badge_Accessibility_NonInteractive_1, Components.Badge_Accessibility_NonInteractive_2, Components.Badge_Accessibility_NonInteractive_3, Components.Badge_Accessibility_NonInteractive_4 },
-            Wcag: Components.Badge_Accessibility_NonInteractive_Wcag),
+            Items: new[] { Components.Badge_Accessibility_NonInteractive_1, Components.Badge_Accessibility_NonInteractive_2, Components.Badge_Accessibility_NonInteractive_3, Components.Badge_Accessibility_NonInteractive_4 }),
         (Title: Components.Badge_Accessibility_Content_Title,
-            Items: new[] { Components.Badge_Accessibility_Content_1, Components.Badge_Accessibility_Content_2, Components.Badge_Accessibility_Content_3, Components.Badge_Accessibility_Content_4, Components.Badge_Accessibility_Content_5 },
-            Wcag: Components.Badge_Accessibility_Content_Wcag)
+            Items: new[] { Components.Badge_Accessibility_Content_1, Components.Badge_Accessibility_Content_2, Components.Badge_Accessibility_Content_3, Components.Badge_Accessibility_Content_4, Components.Badge_Accessibility_Content_5 })
     };
 }
 
@@ -38,5 +33,4 @@
         <gcds-heading tag="h4">@Components.Badge_ColourMeaning_Title</gcds-heading>
         <partial name="Badge/_ColourMeaning" model="Model" />
     }
-    <gcds-text margin-top="300"><strong>@Components.Badge_Accessibility_Wcag_Label</strong> @guidanceSection.Wcag</gcds-text>
 }

@@ -64,6 +64,14 @@
             height: 1rem;
         }
 
+        // Icon-font glyphs (e.g. Font Awesome) have their own widths and line heights.
+        i {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
         svg {
             fill: currentColor;
         }
@@ -83,6 +91,8 @@
             outline-offset: var(--gcds-border-width-md);
 
             &:focus {
+                background-color: var(--gcds-focus-background);
+                color: var(--gcds-focus-text);
                 outline-color: var(--gcds-focus-border);
                 box-shadow: 0 0 0 var(--gcds-border-width-md) var(--gcds-color-white);
             }

@@ -677,14 +677,35 @@
   <data name="Badge_Inverted_Text" xml:space="preserve">
     <value>&lt;gcds-text&gt;Use the &lt;code&gt;inverted="true"&lt;/code&gt; attribute to render badges with white backgrounds.&lt;/gcds-text&gt;</value>
   </data>
-  <data name="Badge_Slot_Title" xml:space="preserve">
-    <value>Start and End</value>
+  <data name="Badge_Icon_Title" xml:space="preserve">
+    <value>Icon</value>
   </data>
-  <data name="Badge_Slot_Text" xml:space="preserve">
-    <value>&lt;gcds-text&gt;You can insert an icon or button at the start or end using either the &lt;code&gt;slot&lt;/code&gt; attribute or the &lt;code&gt;start-icon&lt;/code&gt;/&lt;code&gt;end-icon&lt;/code&gt; properties.&lt;/gcds-text&gt;</value>
+  <data name="Badge_Icon_Text" xml:space="preserve">
+    <value>&lt;gcds-text&gt;Place an icon before or after the badge text using either the &lt;code&gt;slot="start-icon"&lt;/code&gt;/&lt;code&gt;slot="end-icon"&lt;/code&gt; attribute or the &lt;code&gt;start-icon&lt;/code&gt;/&lt;code&gt;end-icon&lt;/code&gt; properties.&lt;/gcds-text&gt;</value>
   </data>
-  <data name="Badge_Dismissible_Title" xml:space="preserve">
-    <value>Dismissible Badge</value>
+  <data name="Badge_Icon_Tabs_Label" xml:space="preserve">
+    <value>Icon examples</value>
+  </data>
+  <data name="Badge_Icon_Start_Title" xml:space="preserve">
+    <value>Start icon</value>
+  </data>
+  <data name="Badge_Icon_End_Title" xml:space="preserve">
+    <value>End icon</value>
+  </data>
+  <data name="Badge_Icon_Label" xml:space="preserve">
+    <value>Info badge</value>
+  </data>
+  <data name="Badge_Icon_Inverted_Label" xml:space="preserve">
+    <value>Inverted info badge</value>
+  </data>
+  <data name="Badge_Button_Text" xml:space="preserve">
+    <value>&lt;gcds-text&gt;Place a &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; containing an icon in the start or end icon to let users act on the badge, for example to remove it. Give the button an &lt;code&gt;aria-label&lt;/code&gt; that describes the action.&lt;/gcds-text&gt;</value>
+  </data>
+  <data name="Badge_Button_Close_Label" xml:space="preserve">
+    <value>Remove info badge</value>
+  </data>
+  <data name="Badge_Button_Inverted_Close_Label" xml:space="preserve">
+    <value>Remove inverted info badge</value>
   </data>
   <data name="Badge_Properties_Style" xml:space="preserve">
     <value>Badge style (Primary, Success, Danger, Info, etc.)</value>
@@ -705,7 +726,7 @@
     <value>Use &lt;code&gt;slot="start-icon"&lt;/code&gt; and &lt;code&gt;slot="end-icon"&lt;/code&gt; when embedding HTML.</value>
   </data>
   <data name="Badge_Notes_2" xml:space="preserve">
-    <value>Use GC Design System icons (&lt;code&gt;&amp;lt;gcds-icon&amp;gt;&lt;/code&gt;) for start and end icons. Icons without a &lt;code&gt;size&lt;/code&gt; attribute default to &lt;code&gt;text-small&lt;/code&gt;.</value>
+    <value>Use GC Design System icons (&lt;code&gt;&amp;lt;gcds-icon&amp;gt;&lt;/code&gt;) for start and end icons, or other icon types (such as Font Awesome) if necessary. Icons inherit their size from the badge.</value>
   </data>
   <data name="Badge_Notes_3" xml:space="preserve">
     <value>All badges are rendered as &lt;code&gt;&amp;lt;span&amp;gt;&lt;/code&gt; elements with class &lt;code&gt;fdcp-badge&lt;/code&gt;.</value>
@@ -716,14 +737,8 @@
   <data name="Badge_Solid_Anchor" xml:space="preserve">
     <value>solid</value>
   </data>
-  <data name="Badge_Slot_Anchor" xml:space="preserve">
-    <value>start-end</value>
-  </data>
-  <data name="Badge_Slot_Inverted_Label" xml:space="preserve">
-    <value>Inverted info badge</value>
-  </data>
-  <data name="Badge_Slot_Close_Label" xml:space="preserve">
-    <value>Remove Info badge</value>
+  <data name="Badge_Icon_Anchor" xml:space="preserve">
+    <value>icon</value>
   </data>
   <data name="Card_Name" xml:space="preserve">
     <value>Card</value>
@@ -2642,9 +2657,6 @@
   <data name="Badge_Accessibility_Intro" xml:space="preserve">
     <value>The badge component must be accessible to all users, including people who use keyboards, screen readers, magnification, custom text spacing or touch devices.</value>
   </data>
-  <data name="Badge_Accessibility_Wcag_Label" xml:space="preserve">
-    <value>Relevant WCAG 2.1 requirements:</value>
-  </data>
   <data name="Badge_Accessibility_Meaning_Title" xml:space="preserve">
     <value>Meaning and colour</value>
   </data>
@@ -2660,9 +2672,6 @@
   <data name="Badge_Accessibility_Meaning_4" xml:space="preserve">
     <value>If an icon conveys information that is not already available in the text, ensure the implemented component provides an equivalent accessible name or description.</value>
   </data>
-  <data name="Badge_Accessibility_Meaning_Wcag" xml:space="preserve">
-    <value>1.1.1 Non-text Content; 1.4.1 Use of Color; 1.3.1 Info and Relationships.</value>
-  </data>
   <data name="Badge_Accessibility_Contrast_Title" xml:space="preserve">
     <value>Contrast and visual treatment</value>
   </data>
@@ -2677,9 +2686,6 @@
   </data>
   <data name="Badge_Accessibility_Contrast_4" xml:space="preserve">
     <value>Do not assume a colour token is accessible in every context; test it against the actual badge background and text size.</value>
-  </data>
-  <data name="Badge_Accessibility_Contrast_Wcag" xml:space="preserve">
-    <value>1.4.3 Contrast (Minimum); 1.4.11 Non-text Contrast.</value>
   </data>
   <data name="Badge_Accessibility_Zoom_Title" xml:space="preserve">
     <value>Zoom, reflow and text spacing</value>
@@ -2699,9 +2705,6 @@
   <data name="Badge_Accessibility_Zoom_5" xml:space="preserve">
     <value>If the badge appears in a dense layout, make sure it does not force unnecessary horizontal scrolling.</value>
   </data>
-  <data name="Badge_Accessibility_Zoom_Wcag" xml:space="preserve">
-    <value>1.4.4 Resize Text; 1.4.10 Reflow; 1.4.12 Text Spacing.</value>
-  </data>
   <data name="Badge_Accessibility_NonInteractive_Title" xml:space="preserve">
     <value>Non-interactive behaviour</value>
   </data>
@@ -2716,9 +2719,6 @@
   </data>
   <data name="Badge_Accessibility_NonInteractive_4" xml:space="preserve">
     <value>Do not add keyboard focus to a static badge.</value>
-  </data>
-  <data name="Badge_Accessibility_NonInteractive_Wcag" xml:space="preserve">
-    <value>2.1.1 Keyboard; 2.4.3 Focus Order; 2.4.7 Focus Visible.</value>
   </data>
   <data name="Badge_Accessibility_Content_Title" xml:space="preserve">
     <value>Content and placement</value>
@@ -2738,16 +2738,13 @@
   <data name="Badge_Accessibility_Content_5" xml:space="preserve">
     <value>Ensure the relationship between a badge and its associated content is clear in the visual and programmatic reading order.</value>
   </data>
-  <data name="Badge_Accessibility_Content_Wcag" xml:space="preserve">
-    <value>1.3.1 Info and Relationships; 2.4.6 Headings and Labels.</value>
-  </data>
   <data name="Badge_Notes_4" xml:space="preserve">
     <value>A &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; placed in the start or end icon comes with a default focus ring.</value>
   </data>
-  <data name="Badge_Slot_Inverted_Close_Label" xml:space="preserve">
-    <value>Remove inverted info badge</value>
+  <data name="Badge_Icon_Button_Title" xml:space="preserve">
+    <value>With button</value>
   </data>
-  <data name="Badge_Slot_Label" xml:space="preserve">
-    <value>Info badge</value>
+  <data name="Badge_Notes_5" xml:space="preserve">
+    <value>Add &lt;code&gt;aria-hidden="true"&lt;/code&gt; to start and end icons that are purely decorative.</value>
   </data>
 </root>

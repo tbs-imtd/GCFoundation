@@ -682,14 +682,35 @@
   <data name="Badge_Inverted_Text" xml:space="preserve">
     <value>&lt;gcds-text&gt;Utilisez l’attribut &lt;code&gt;inverted="true"&lt;/code&gt; pour afficher des badges avec un fond blanc.&lt;/gcds-text&gt;</value>
   </data>
-  <data name="Badge_Slot_Title" xml:space="preserve">
-    <value>Début et fin</value>
+  <data name="Badge_Icon_Title" xml:space="preserve">
+    <value>Icône</value>
   </data>
-  <data name="Badge_Slot_Text" xml:space="preserve">
-    <value>&lt;gcds-text&gt;Vous pouvez insérer une icône ou un bouton au début ou à la fin en utilisant soit l’attribut &lt;code&gt;slot&lt;/code&gt;, soit les propriétés &lt;code&gt;start-icon&lt;/code&gt; / &lt;code&gt;end-icon&lt;/code&gt;.&lt;/gcds-text&gt;</value>
+  <data name="Badge_Icon_Text" xml:space="preserve">
+    <value>&lt;gcds-text&gt;Placez une icône avant ou après le texte du badge en utilisant soit l’attribut &lt;code&gt;slot="start-icon"&lt;/code&gt; / &lt;code&gt;slot="end-icon"&lt;/code&gt;, soit les propriétés &lt;code&gt;start-icon&lt;/code&gt; / &lt;code&gt;end-icon&lt;/code&gt;.&lt;/gcds-text&gt;</value>
   </data>
-  <data name="Badge_Dismissible_Title" xml:space="preserve">
-    <value>Badge supprimable</value>
+  <data name="Badge_Icon_Tabs_Label" xml:space="preserve">
+    <value>Exemples d’icônes</value>
+  </data>
+  <data name="Badge_Icon_Start_Title" xml:space="preserve">
+    <value>Icône de début</value>
+  </data>
+  <data name="Badge_Icon_End_Title" xml:space="preserve">
+    <value>Icône de fin</value>
+  </data>
+  <data name="Badge_Icon_Label" xml:space="preserve">
+    <value>Badge info</value>
+  </data>
+  <data name="Badge_Icon_Inverted_Label" xml:space="preserve">
+    <value>Badge info inversé</value>
+  </data>
+  <data name="Badge_Button_Text" xml:space="preserve">
+    <value>&lt;gcds-text&gt;Placez un élément &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; contenant une icône dans l’icône de début ou de fin pour permettre aux utilisateurs d’agir sur le badge, par exemple pour le retirer. Donnez au bouton un &lt;code&gt;aria-label&lt;/code&gt; qui décrit l’action.&lt;/gcds-text&gt;</value>
+  </data>
+  <data name="Badge_Button_Close_Label" xml:space="preserve">
+    <value>Retirer le badge info</value>
+  </data>
+  <data name="Badge_Button_Inverted_Close_Label" xml:space="preserve">
+    <value>Retirer le badge info inversé</value>
   </data>
   <data name="Badge_Properties_Style" xml:space="preserve">
     <value>Style du badge (Primaire, Succès, Danger, Info, etc.)</value>
@@ -710,10 +731,10 @@
     <value>Utilisez &lt;code&gt;slot="start-icon"&lt;/code&gt; et &lt;code&gt;slot="end-icon"&lt;/code&gt; pour inclure du HTML.</value>
   </data>
   <data name="Badge_Notes_2" xml:space="preserve">
-    <value>Utilisez les icônes du Système de design GC (&lt;code&gt;&amp;lt;gcds-icon&amp;gt;&lt;/code&gt;) pour les icônes de début et de fin. Les icônes sans attribut &lt;code&gt;size&lt;/code&gt; utilisent &lt;code&gt;text-small&lt;/code&gt; par défaut.</value>
+    <value>Utilisez les icônes du Système de design GC (&lt;code&gt;&amp;lt;gcds-icon&amp;gt;&lt;/code&gt;) pour les icônes de début et de fin, ou d’autres types d’icônes (comme Font Awesome) au besoin. Les icônes héritent leur taille du badge.</value>
   </data>
   <data name="Badge_Notes_3" xml:space="preserve">
-    <value>Tous les badges sont rendus en tant qu’éléments &lt;span&gt; avec la classe &lt;code&gt;fdcp-badge&lt;/code&gt;.</value>
+    <value>Tous les badges sont rendus en tant qu’éléments &lt;code&gt;&amp;lt;span&amp;gt;&lt;/code&gt; avec la classe &lt;code&gt;fdcp-badge&lt;/code&gt;.</value>
   </data>
   <data name="Badge_Inverted_Anchor" xml:space="preserve">
     <value>inversees</value>
@@ -721,14 +742,8 @@
   <data name="Badge_Solid_Anchor" xml:space="preserve">
     <value>plein</value>
   </data>
-  <data name="Badge_Slot_Anchor" xml:space="preserve">
-    <value>debut-fin</value>
-  </data>
-  <data name="Badge_Slot_Inverted_Label" xml:space="preserve">
-    <value>Badge info inversé</value>
-  </data>
-  <data name="Badge_Slot_Close_Label" xml:space="preserve">
-    <value>Retirer le badge info</value>
+  <data name="Badge_Icon_Anchor" xml:space="preserve">
+    <value>icone</value>
   </data>
   <data name="Card_Name" xml:space="preserve">
     <value>Carte</value>
@@ -2948,9 +2963,6 @@
   <data name="Badge_Accessibility_Intro" xml:space="preserve">
     <value>Le composant badge doit être accessible à tous les utilisateurs, y compris les personnes qui utilisent un clavier, un lecteur d’écran, un agrandisseur d’écran, un espacement de texte personnalisé ou un appareil tactile.</value>
   </data>
-  <data name="Badge_Accessibility_Wcag_Label" xml:space="preserve">
-    <value>Exigences WCAG 2.1 pertinentes :</value>
-  </data>
   <data name="Badge_Accessibility_Meaning_Title" xml:space="preserve">
     <value>Sens et couleur</value>
   </data>
@@ -2966,9 +2978,6 @@
   <data name="Badge_Accessibility_Meaning_4" xml:space="preserve">
     <value>Si une icône transmet une information qui ne figure pas déjà dans le texte, assurez-vous que le composant mis en œuvre fournit un nom ou une description accessible équivalent.</value>
   </data>
-  <data name="Badge_Accessibility_Meaning_Wcag" xml:space="preserve">
-    <value>1.1.1 Contenu non textuel; 1.4.1 Utilisation de la couleur; 1.3.1 Information et relations.</value>
-  </data>
   <data name="Badge_Accessibility_Contrast_Title" xml:space="preserve">
     <value>Contraste et traitement visuel</value>
   </data>
@@ -2983,9 +2992,6 @@
   </data>
   <data name="Badge_Accessibility_Contrast_4" xml:space="preserve">
     <value>Ne présumez pas qu’un jeton de couleur est accessible dans tous les contextes; testez-le avec l’arrière-plan et la taille de texte réels du badge.</value>
-  </data>
-  <data name="Badge_Accessibility_Contrast_Wcag" xml:space="preserve">
-    <value>1.4.3 Contraste (minimum); 1.4.11 Contraste du contenu non textuel.</value>
   </data>
   <data name="Badge_Accessibility_Zoom_Title" xml:space="preserve">
     <value>Zoom, redistribution et espacement du texte</value>
@@ -3005,9 +3011,6 @@
   <data name="Badge_Accessibility_Zoom_5" xml:space="preserve">
     <value>Si le badge apparaît dans une mise en page dense, assurez-vous qu’il n’impose pas de défilement horizontal inutile.</value>
   </data>
-  <data name="Badge_Accessibility_Zoom_Wcag" xml:space="preserve">
-    <value>1.4.4 Redimensionnement du texte; 1.4.10 Redistribution; 1.4.12 Espacement du texte.</value>
-  </data>
   <data name="Badge_Accessibility_NonInteractive_Title" xml:space="preserve">
     <value>Comportement non interactif</value>
   </data>
@@ -3022,9 +3025,6 @@
   </data>
   <data name="Badge_Accessibility_NonInteractive_4" xml:space="preserve">
     <value>N’ajoutez pas de focus clavier à un badge statique.</value>
-  </data>
-  <data name="Badge_Accessibility_NonInteractive_Wcag" xml:space="preserve">
-    <value>2.1.1 Clavier; 2.4.3 Parcours du focus; 2.4.7 Visibilité du focus.</value>
   </data>
   <data name="Badge_Accessibility_Content_Title" xml:space="preserve">
     <value>Contenu et emplacement</value>
@@ -3044,16 +3044,13 @@
   <data name="Badge_Accessibility_Content_5" xml:space="preserve">
     <value>Assurez-vous que la relation entre un badge et le contenu associé est claire dans l’ordre de lecture visuel et programmatique.</value>
   </data>
-  <data name="Badge_Accessibility_Content_Wcag" xml:space="preserve">
-    <value>1.3.1 Information et relations; 2.4.6 En-têtes et étiquettes.</value>
-  </data>
   <data name="Badge_Notes_4" xml:space="preserve">
     <value>Un élément &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; placé dans l’icône de début ou de fin est doté d’un anneau de focus par défaut.</value>
   </data>
-  <data name="Badge_Slot_Inverted_Close_Label" xml:space="preserve">
-    <value>Retirer le badge info inversé</value>
+  <data name="Badge_Icon_Button_Title" xml:space="preserve">
+    <value>Avec bouton</value>
   </data>
-  <data name="Badge_Slot_Label" xml:space="preserve">
-    <value>Badge info</value>
+  <data name="Badge_Notes_5" xml:space="preserve">
+    <value>Ajoutez &lt;code&gt;aria-hidden="true"&lt;/code&gt; aux icônes de début et de fin purement décoratives.</value>
   </data>
 </root>

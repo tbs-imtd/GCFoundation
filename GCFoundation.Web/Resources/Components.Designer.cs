@@ -1204,15 +1204,6 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 1.3.1 Info and Relationships; 2.4.6 Headings and Labels..
-        /// </summary>
-        public static string Badge_Accessibility_Content_Wcag {
-            get {
-                return ResourceManager.GetString("Badge_Accessibility_Content_Wcag", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Badge text must meet the WCAG 2.1 AA text-contrast requirement against its background..
         /// </summary>
         public static string Badge_Accessibility_Contrast_1 {
@@ -1254,15 +1245,6 @@ namespace GCFoundation.Web.Resources {
         public static string Badge_Accessibility_Contrast_Title {
             get {
                 return ResourceManager.GetString("Badge_Accessibility_Contrast_Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 1.4.3 Contrast (Minimum); 1.4.11 Non-text Contrast..
-        /// </summary>
-        public static string Badge_Accessibility_Contrast_Wcag {
-            get {
-                return ResourceManager.GetString("Badge_Accessibility_Contrast_Wcag", resourceCulture);
             }
         }
         
@@ -1321,15 +1303,6 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 1.1.1 Non-text Content; 1.4.1 Use of Color; 1.3.1 Info and Relationships..
-        /// </summary>
-        public static string Badge_Accessibility_Meaning_Wcag {
-            get {
-                return ResourceManager.GetString("Badge_Accessibility_Meaning_Wcag", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to A badge is informational by default..
         /// </summary>
         public static string Badge_Accessibility_NonInteractive_1 {
@@ -1371,24 +1344,6 @@ namespace GCFoundation.Web.Resources {
         public static string Badge_Accessibility_NonInteractive_Title {
             get {
                 return ResourceManager.GetString("Badge_Accessibility_NonInteractive_Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 2.1.1 Keyboard; 2.4.3 Focus Order; 2.4.7 Focus Visible..
-        /// </summary>
-        public static string Badge_Accessibility_NonInteractive_Wcag {
-            get {
-                return ResourceManager.GetString("Badge_Accessibility_NonInteractive_Wcag", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Relevant WCAG 2.1 requirements:.
-        /// </summary>
-        public static string Badge_Accessibility_Wcag_Label {
-            get {
-                return ResourceManager.GetString("Badge_Accessibility_Wcag_Label", resourceCulture);
             }
         }
         
@@ -1443,15 +1398,6 @@ namespace GCFoundation.Web.Resources {
         public static string Badge_Accessibility_Zoom_Title {
             get {
                 return ResourceManager.GetString("Badge_Accessibility_Zoom_Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 1.4.4 Resize Text; 1.4.10 Reflow; 1.4.12 Text Spacing..
-        /// </summary>
-        public static string Badge_Accessibility_Zoom_Wcag {
-            get {
-                return ResourceManager.GetString("Badge_Accessibility_Zoom_Wcag", resourceCulture);
             }
         }
         
@@ -1546,11 +1492,11 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Dismissible Badge.
+        ///   Looks up a localized string similar to With button.
         /// </summary>
-        public static string Badge_Dismissible_Title {
+        public static string Badge_Icon_Button_Title {
             get {
-                return ResourceManager.GetString("Badge_Dismissible_Title", resourceCulture);
+                return ResourceManager.GetString("Badge_Icon_Button_Title", resourceCulture);
             }
         }
         
@@ -1600,7 +1546,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use GC Design System icons (&lt;code&gt;&amp;lt;gcds-icon&amp;gt;&lt;/code&gt;) for start and end icons. Icons without a &lt;code&gt;size&lt;/code&gt; attribute default to &lt;code&gt;text-small&lt;/code&gt;..
+        ///   Looks up a localized string similar to Use GC Design System icons (&lt;code&gt;&amp;lt;gcds-icon&amp;gt;&lt;/code&gt;) for start and end icons, or other icon types (such as Font Awesome) if necessary. Icons inherit their size from the badge..
         /// </summary>
         public static string Badge_Notes_2 {
             get {
@@ -1623,6 +1569,15 @@ namespace GCFoundation.Web.Resources {
         public static string Badge_Notes_4 {
             get {
                 return ResourceManager.GetString("Badge_Notes_4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add &lt;code&gt;aria-hidden="true"&lt;/code&gt; to start and end icons that are purely decorative..
+        /// </summary>
+        public static string Badge_Notes_5 {
+            get {
+                return ResourceManager.GetString("Badge_Notes_5", resourceCulture);
             }
         }
         
@@ -1681,65 +1636,101 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to start-end.
+        ///   Looks up a localized string similar to Remove info badge.
         /// </summary>
-        public static string Badge_Slot_Anchor {
+        public static string Badge_Button_Close_Label {
             get {
-                return ResourceManager.GetString("Badge_Slot_Anchor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Remove Info badge.
-        /// </summary>
-        public static string Badge_Slot_Close_Label {
-            get {
-                return ResourceManager.GetString("Badge_Slot_Close_Label", resourceCulture);
+                return ResourceManager.GetString("Badge_Button_Close_Label", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Remove inverted info badge.
         /// </summary>
-        public static string Badge_Slot_Inverted_Close_Label {
+        public static string Badge_Button_Inverted_Close_Label {
             get {
-                return ResourceManager.GetString("Badge_Slot_Inverted_Close_Label", resourceCulture);
+                return ResourceManager.GetString("Badge_Button_Inverted_Close_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &lt;gcds-text&gt;Place a &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; containing an icon in the start or end icon to let users act on the badge, for example to remove it. Give the button an &lt;code&gt;aria-label&lt;/code&gt; that describes the action.&lt;/gcds-text&gt;.
+        /// </summary>
+        public static string Badge_Button_Text {
+            get {
+                return ResourceManager.GetString("Badge_Button_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to icon.
+        /// </summary>
+        public static string Badge_Icon_Anchor {
+            get {
+                return ResourceManager.GetString("Badge_Icon_Anchor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to End icon.
+        /// </summary>
+        public static string Badge_Icon_End_Title {
+            get {
+                return ResourceManager.GetString("Badge_Icon_End_Title", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Inverted info badge.
         /// </summary>
-        public static string Badge_Slot_Inverted_Label {
+        public static string Badge_Icon_Inverted_Label {
             get {
-                return ResourceManager.GetString("Badge_Slot_Inverted_Label", resourceCulture);
+                return ResourceManager.GetString("Badge_Icon_Inverted_Label", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Info badge.
         /// </summary>
-        public static string Badge_Slot_Label {
+        public static string Badge_Icon_Label {
             get {
-                return ResourceManager.GetString("Badge_Slot_Label", resourceCulture);
+                return ResourceManager.GetString("Badge_Icon_Label", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;gcds-text&gt;You can insert an icon or button at the start or end using either the &lt;code&gt;slot&lt;/code&gt; attribute or the &lt;code&gt;start-icon&lt;/code&gt;/&lt;code&gt;end-icon&lt;/code&gt; properties.&lt;/gcds-text&gt;.
+        ///   Looks up a localized string similar to Start icon.
         /// </summary>
-        public static string Badge_Slot_Text {
+        public static string Badge_Icon_Start_Title {
             get {
-                return ResourceManager.GetString("Badge_Slot_Text", resourceCulture);
+                return ResourceManager.GetString("Badge_Icon_Start_Title", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Start and End.
+        ///   Looks up a localized string similar to Icon examples.
         /// </summary>
-        public static string Badge_Slot_Title {
+        public static string Badge_Icon_Tabs_Label {
             get {
-                return ResourceManager.GetString("Badge_Slot_Title", resourceCulture);
+                return ResourceManager.GetString("Badge_Icon_Tabs_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &lt;gcds-text&gt;Place an icon before or after the badge text using either the &lt;code&gt;slot=&quot;start-icon&quot;&lt;/code&gt;/&lt;code&gt;slot=&quot;end-icon&quot;&lt;/code&gt; attribute or the &lt;code&gt;start-icon&lt;/code&gt;/&lt;code&gt;end-icon&lt;/code&gt; properties.&lt;/gcds-text&gt;.
+        /// </summary>
+        public static string Badge_Icon_Text {
+            get {
+                return ResourceManager.GetString("Badge_Icon_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Icon.
+        /// </summary>
+        public static string Badge_Icon_Title {
+            get {
+                return ResourceManager.GetString("Badge_Icon_Title", resourceCulture);
             }
         }
         

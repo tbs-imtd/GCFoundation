@@ -1,0 +1,72 @@
+@using GCFoundation.Components.TagHelpers.FDCP
+@using GCFoundation.Web.Resources
+@model GCFoundation.Web.Models.Components.ComponentSampleCodeSectionViewModel
+
+<fdcp-tabs id="badge-icon-tabs" label="@Components.Badge_Icon_Tabs_Label">
+    <fdcp-tab id="badge-tab-icon-start" title="@Components.Badge_Icon_Start_Title" active="true">
+        <fdcp-badge style="info">
+            <span slot="start-icon"><gcds-icon name="info-circle" aria-hidden="true"></gcds-icon></span>
+            @Components.Badge_Icon_Label
+        </fdcp-badge>
+        <fdcp-badge style="info" inverted="true">
+            <span slot="start-icon"><gcds-icon name="info-circle" aria-hidden="true"></gcds-icon></span>
+            @Components.Badge_Icon_Inverted_Label
+        </fdcp-badge>
+
+        <fdcp-code code-language="html">
+&lt;fdcp-badge style="info"&gt;
+    &lt;span slot="start-icon"&gt;&lt;gcds-icon name="info-circle" aria-hidden="true"&gt;&lt;/gcds-icon&gt;&lt;/span&gt;
+    @Components.Badge_Icon_Label
+&lt;/fdcp-badge&gt;
+&lt;fdcp-badge style="info" inverted="true"&gt;
+    &lt;span slot="start-icon"&gt;&lt;gcds-icon name="info-circle" aria-hidden="true"&gt;&lt;/gcds-icon&gt;&lt;/span&gt;
+    @Components.Badge_Icon_Inverted_Label
+&lt;/fdcp-badge&gt;
+</fdcp-code>
+    </fdcp-tab>
+
+    <fdcp-tab id="badge-tab-icon-end" title="@Components.Badge_Icon_End_Title">
+        <fdcp-badge style="info">
+            @Components.Badge_Icon_Label
+            <span slot="end-icon"><gcds-icon name="info-circle" aria-hidden="true"></gcds-icon></span>
+        </fdcp-badge>
+        <fdcp-badge style="info" inverted="true">
+            @Components.Badge_Icon_Inverted_Label
+            <span slot="end-icon"><gcds-icon name="info-circle" aria-hidden="true"></gcds-icon></span>
+        </fdcp-badge>
+
+        <fdcp-code code-language="html">
+&lt;fdcp-badge style="info"&gt;
+    @Components.Badge_Icon_Label
+    &lt;span slot="end-icon"&gt;&lt;gcds-icon name="info-circle" aria-hidden="true"&gt;&lt;/gcds-icon&gt;&lt;/span&gt;
+&lt;/fdcp-badge&gt;
+&lt;fdcp-badge style="info" inverted="true"&gt;
+    @Components.Badge_Icon_Inverted_Label
+    &lt;span slot="end-icon"&gt;&lt;gcds-icon name="info-circle" aria-hidden="true"&gt;&lt;/gcds-icon&gt;&lt;/span&gt;
+&lt;/fdcp-badge&gt;
+</fdcp-code>
+    </fdcp-tab>
+
+    <fdcp-tab id="badge-tab-icon-button" title="@Components.Badge_Icon_Button_Title">
+        @Html.Raw(Components.Badge_Button_Text)
+        <fdcp-badge style="info">
+            @Components.Badge_Icon_Label
+            <span slot="end-icon"><button type="button" aria-label="@Components.Badge_Button_Close_Label"><gcds-icon name="close"></gcds-icon></button></span>
+        </fdcp-badge>
+        <fdcp-badge style="info" inverted="true">
+            @Components.Badge_Icon_Inverted_Label
+            <span slot="end-icon"><button type="button" aria-label="@Components.Badge_Button_Inverted_Close_Label"><gcds-icon name="close"></gcds-icon></button></span>
+        </fdcp-badge>
+
+        <fdcp-code code-language="html">
+&lt;fdcp-badge style="info"&gt;
+    @Components.Badge_Icon_Label
+    &lt;span slot="end-icon"&gt;&lt;button type="button" aria-label="@Components.Badge_Button_Close_Label"&gt;&lt;gcds-icon name="close"&gt;&lt;/gcds-icon&gt;&lt;/button&gt;&lt;/span&gt;
+&lt;/fdcp-badge&gt;
+&lt;fdcp-badge style="info" inverted="true"&gt;
+    @Components.Badge_Icon_Inverted_Label
+    &lt;span slot="end-icon"&gt;&lt;button type="button" aria-label="@Components.Badge_Button_Inverted_Close_Label"&gt;&lt;gcds-icon name="close"&gt;&lt;/gcds-icon&gt;&lt;/button&gt;&lt;/span&gt;
+&lt;/fdcp-badge&gt;
+</fdcp-code>
+    </fdcp-tab>
+</fdcp-tabs>

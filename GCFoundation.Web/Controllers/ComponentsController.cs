@@ -329,7 +329,8 @@ namespace GCFoundation.Web.Controllers
                 Resources.Components.Badge_Notes_1,
                 Resources.Components.Badge_Notes_2,
                 Resources.Components.Badge_Notes_3,
-                Resources.Components.Badge_Notes_4
+                Resources.Components.Badge_Notes_4,
+                Resources.Components.Badge_Notes_5
             };
             vm.Overview = Resources.Components.Badge_Overview;
             vm.AlsoCalled = Resources.Components.Badge_AlsoCalled;
@@ -379,7 +380,7 @@ namespace GCFoundation.Web.Controllers
             {
                 new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Badge_Solid_Text, Id = Resources.Components.Badge_Solid_Anchor, PartialViewName = "Badge/_Solid", Title = Resources.Components.Badge_Solid_Title },
                 new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Badge_Inverted_Text, Id = Resources.Components.Badge_Inverted_Anchor, PartialViewName = "Badge/_Inverted", Title = Resources.Components.Badge_Inverted_Title },
-                new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Badge_Slot_Text, Id = Resources.Components.Badge_Slot_Anchor, PartialViewName = "Badge/_Slot", Title = Resources.Components.Badge_Slot_Title }
+                new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Badge_Icon_Text, Id = Resources.Components.Badge_Icon_Anchor, PartialViewName = "Badge/_Icon", Title = Resources.Components.Badge_Icon_Title }
             };
             vm.Tag = "<fdcp-badge>";
 
