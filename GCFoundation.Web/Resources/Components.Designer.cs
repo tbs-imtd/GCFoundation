@@ -1591,7 +1591,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use &lt;code&gt;slot=&quot;start-content&quot;&lt;/code&gt; and &lt;code&gt;slot=&quot;end-content&quot;&lt;/code&gt; when embedding HTML..
+        ///   Looks up a localized string similar to Use &lt;code&gt;slot=&quot;start-icon&quot;&lt;/code&gt; and &lt;code&gt;slot=&quot;end-icon&quot;&lt;/code&gt; when embedding HTML..
         /// </summary>
         public static string Badge_Notes_1 {
             get {
@@ -1600,7 +1600,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use GC Design System icons (&lt;code&gt;&amp;lt;gcds-icon size="text-small"&amp;gt;&lt;/code&gt;) for start and end content..
+        ///   Looks up a localized string similar to Use GC Design System icons (&lt;code&gt;&amp;lt;gcds-icon&amp;gt;&lt;/code&gt;) for start and end content. Icons without a &lt;code&gt;size&lt;/code&gt; attribute default to &lt;code&gt;text-small&lt;/code&gt;..
         /// </summary>
         public static string Badge_Notes_2 {
             get {
@@ -1618,7 +1618,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to A &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; placed in the start or end content automatically receives the GC Design System focus ring. No extra class or script is needed..
+        ///   Looks up a localized string similar to A &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; placed in the start or end content comes with a default focus ring..
         /// </summary>
         public static string Badge_Notes_4 {
             get {

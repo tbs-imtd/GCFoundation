@@ -91,9 +91,9 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
                 {
                     return Task.FromResult(
                         new DefaultTagHelperContent().SetHtmlContent(
-                            "<div slot='start-content'>SlotStart</div>" +
+                            "<div slot='start-icon'>SlotStart</div>" +
                             "Middle" +
-                            "<div slot='end-content'>SlotEnd</div>"
+                            "<div slot='end-icon'>SlotEnd</div>"
                         ));
                 });
 
@@ -186,6 +186,28 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
 
             // Assert
             Assert.Equal("test-id", output.Attributes["id"].Value);
+        }
+
+        [Fact]
+        public async Task ProcessAsync_WithCustomClass_PreservesCustomClass()
+        {
+            // Arrange
+            var helper = new FDCPBadgeTagHelper { Style = BadgeStyle.info };
+
+            var context = new TagHelperContext(
+                new TagHelperAttributeList(),
+                new Dictionary<object, object>(),
+                "test-unique-id");
+
+            var output = new TagHelperOutput("fdcp-badge",
+                new TagHelperAttributeList { { "class", "d-none my-badge" } },
+                (_, __) => Task.FromResult(new DefaultTagHelperContent().SetContent("Test")));
+
+            // Act
+            await helper.ProcessAsync(context, output);
+
+            // Assert
+            Assert.Equal("fdcp-badge fdcp-badge-info d-none my-badge", output.Attributes["class"].Value.ToString());
         }
     }
 }

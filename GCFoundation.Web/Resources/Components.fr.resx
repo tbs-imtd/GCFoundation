@@ -707,10 +707,10 @@
     <value>Attribut &lt;code&gt;id&lt;/code&gt; facultatif pour l’élément du badge.</value>
   </data>
   <data name="Badge_Notes_1" xml:space="preserve">
-    <value>Utilisez &lt;code&gt;slot="start-content"&lt;/code&gt; et &lt;code&gt;slot="end-content"&lt;/code&gt; pour inclure du HTML.</value>
+    <value>Utilisez &lt;code&gt;slot="start-icon"&lt;/code&gt; et &lt;code&gt;slot="end-icon"&lt;/code&gt; pour inclure du HTML.</value>
   </data>
   <data name="Badge_Notes_2" xml:space="preserve">
-    <value>Utilisez les icônes du Système de design GC (&lt;code&gt;&amp;lt;gcds-icon size="text-small"&amp;gt;&lt;/code&gt;) pour le contenu de début et de fin.</value>
+    <value>Utilisez les icônes du Système de design GC (&lt;code&gt;&amp;lt;gcds-icon&amp;gt;&lt;/code&gt;) pour le contenu de début et de fin. Les icônes sans attribut &lt;code&gt;size&lt;/code&gt; utilisent &lt;code&gt;text-small&lt;/code&gt; par défaut.</value>
   </data>
   <data name="Badge_Notes_3" xml:space="preserve">
     <value>Tous les badges sont rendus en tant qu’éléments &lt;span&gt; avec la classe &lt;code&gt;fdcp-badge&lt;/code&gt;.</value>
@@ -2928,7 +2928,7 @@
     <value>1.3.1 Information et relations; 2.4.6 En-têtes et étiquettes.</value>
   </data>
   <data name="Badge_Notes_4" xml:space="preserve">
-    <value>Un élément &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; placé dans le contenu de début ou de fin reçoit automatiquement l’anneau de focus du Système de design GC. Aucune classe ni aucun script supplémentaire n’est requis.</value>
+    <value>Un élément &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; placé dans le contenu de début ou de fin est doté d’un anneau de focus par défaut.</value>
   </data>
   <data name="Badge_Slot_Inverted_Close_Label" xml:space="preserve">
     <value>Retirer le badge info inversé</value>

@@ -37,15 +37,15 @@ namespace GCFoundation.Components.TagHelpers.FDCP
 
         /// <summary>
         /// Gets or sets optional HTML content to render before the main badge content.
-        /// Used only if no <c>slot="start-content"</c> is provided.
+        /// Used only if no <c>slot="start-icon"</c> is provided.
         /// </summary>
-        public string? StartContent { get; set; }
+        public string? StartIcon { get; set; }
 
         /// <summary>
         /// Gets or sets optional HTML content to render after the main badge content.
-        /// Used only if no <c>slot="end-content"</c> is provided.
+        /// Used only if no <c>slot="end-icon"</c> is provided.
         /// </summary>
-        public string? EndContent { get; set; }
+        public string? EndIcon { get; set; }
 
         /// <inheritdoc />
         public override async Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
@@ -64,6 +64,12 @@ namespace GCFoundation.Components.TagHelpers.FDCP
             if (Inverted)
                 classes.Append(" inverted");
 
+            if (output.Attributes.TryGetAttribute("class", out var existingClass)
+                && !string.IsNullOrWhiteSpace(existingClass.Value?.ToString()))
+            {
+                classes.Append(' ').Append(existingClass.Value.ToString()!.Trim());
+            }
+
             output.Attributes.SetAttribute("class", classes.ToString());
 
             if (!string.IsNullOrEmpty(TagId))
@@ -72,17 +78,17 @@ namespace GCFoundation.Components.TagHelpers.FDCP
             // Get child content to parse slot elements
             var childContentRaw = (await output.GetChildContentAsync().ConfigureAwait(true)).GetContent();
 
-            var slotStart = ExtractSlotContent(childContentRaw, "start-content");
-            var slotEnd = ExtractSlotContent(childContentRaw, "end-content");
+            var slotStart = ExtractSlotContent(childContentRaw, "start-icon");
+            var slotEnd = ExtractSlotContent(childContentRaw, "end-icon");
             var cleanedContent = RemoveSlotElements(childContentRaw);
 
             var contentBuilder = new StringBuilder();
 
-            if (!string.IsNullOrWhiteSpace(slotStart) || !string.IsNullOrWhiteSpace(StartContent))
+            if (!string.IsNullOrWhiteSpace(slotStart) || !string.IsNullOrWhiteSpace(StartIcon))
             {
                 contentBuilder
                     .Append("<span class='fdcp-badge-start'>")
-                    .Append(!string.IsNullOrWhiteSpace(slotStart) ? slotStart : StartContent)
+                    .Append(!string.IsNullOrWhiteSpace(slotStart) ? slotStart : StartIcon)
                     .Append("</span>");
             }
 
@@ -91,11 +97,11 @@ namespace GCFoundation.Components.TagHelpers.FDCP
                 .Append(cleanedContent.Trim())
                 .Append("</span>");
 
-            if (!string.IsNullOrWhiteSpace(slotEnd) || !string.IsNullOrWhiteSpace(EndContent))
+            if (!string.IsNullOrWhiteSpace(slotEnd) || !string.IsNullOrWhiteSpace(EndIcon))
             {
                 contentBuilder
                     .Append("<span class='fdcp-badge-end'>")
-                    .Append(!string.IsNullOrWhiteSpace(slotEnd) ? slotEnd : EndContent)
+                    .Append(!string.IsNullOrWhiteSpace(slotEnd) ? slotEnd : EndIcon)
                     .Append("</span>");
             }
 
@@ -106,7 +112,7 @@ namespace GCFoundation.Components.TagHelpers.FDCP
         /// Extracts the inner HTML content of an element with the specified slot name.
         /// </summary>
         /// <param name="html">The full HTML content.</param>
-        /// <param name="slotName">The name of the slot to extract (e.g., "start-content").</param>
+        /// <param name="slotName">The name of the slot to extract (e.g., "start-icon").</param>
         /// <returns>The inner content of the slot element, or an empty string.</returns>
         private static string ExtractSlotContent(string html, string slotName)
         {

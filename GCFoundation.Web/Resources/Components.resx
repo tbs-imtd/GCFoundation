@@ -702,10 +702,10 @@
     <value>Optional &lt;code&gt;id&lt;/code&gt; attribute for the badge element.</value>
   </data>
   <data name="Badge_Notes_1" xml:space="preserve">
-    <value>Use &lt;code&gt;slot="start-content"&lt;/code&gt; and &lt;code&gt;slot="end-content"&lt;/code&gt; when embedding HTML.</value>
+    <value>Use &lt;code&gt;slot="start-icon"&lt;/code&gt; and &lt;code&gt;slot="end-icon"&lt;/code&gt; when embedding HTML.</value>
   </data>
   <data name="Badge_Notes_2" xml:space="preserve">
-    <value>Use GC Design System icons (&lt;code&gt;&amp;lt;gcds-icon size="text-small"&amp;gt;&lt;/code&gt;) for start and end content.</value>
+    <value>Use GC Design System icons (&lt;code&gt;&amp;lt;gcds-icon&amp;gt;&lt;/code&gt;) for start and end content. Icons without a &lt;code&gt;size&lt;/code&gt; attribute default to &lt;code&gt;text-small&lt;/code&gt;.</value>
   </data>
   <data name="Badge_Notes_3" xml:space="preserve">
     <value>All badges are rendered as &lt;code&gt;&amp;lt;span&amp;gt;&lt;/code&gt; elements with class &lt;code&gt;fdcp-badge&lt;/code&gt;.</value>
@@ -2622,7 +2622,7 @@
     <value>1.3.1 Info and Relationships; 2.4.6 Headings and Labels.</value>
   </data>
   <data name="Badge_Notes_4" xml:space="preserve">
-    <value>A &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; placed in the start or end content automatically receives the GC Design System focus ring. No extra class or script is needed.</value>
+    <value>A &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; placed in the start or end content comes with a default focus ring.</value>
   </data>
   <data name="Badge_Slot_Inverted_Close_Label" xml:space="preserve">
     <value>Remove inverted info badge</value>
