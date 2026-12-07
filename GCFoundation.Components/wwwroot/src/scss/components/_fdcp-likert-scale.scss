@@ -10,7 +10,7 @@
         padding: 0;
         color: var(--gcds-radio-default-text);
         font: var(--gcds-radio-legend-font-desktop);
-        margin: var(--gcds-radio-legend-margin);
+        margin: 0 0 var(--gcds-spacing-125);
 
         @media only screen and (width < 64em) {
             font: var(--gcds-radio-legend-font-mobile);
@@ -18,7 +18,7 @@
     }
 
     &:not(:has(&__hint)) &__legend {
-        margin-block-end: var(--gcds-spacing-200);
+        margin-block-end: var(--gcds-spacing-250);
     }
 
     &__required {
@@ -33,7 +33,7 @@
         display: block;
         color: var(--gcds-color-grayscale-700);
         font-size: var(--gcds-font-sizes-text-small);
-        font-weight: var(--gcds-font-weights-semibold);
+        font-weight: var(--gcds-font-weights-regular);
         margin-block-end: 1.25rem;
     }
 
@@ -42,7 +42,7 @@
         max-width: var(--gcds-text-character-limit);
         color: var(--gcds-hint-text);
         font: var(--gcds-text-size-body-desktop);
-        margin: var(--gcds-hint-margin);
+        margin: 0 0 var(--gcds-spacing-250);
 
         @media only screen and (width < 64em) {
             font: var(--gcds-text-size-body-mobile);
@@ -53,7 +53,7 @@
         clear: both;
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: var(--gcds-grid-gap-200);
+        gap: var(--gcds-spacing-150);
     }
 
     &__outer {
@@ -163,7 +163,7 @@
 
     &__error {
         display: block;
-        margin: var(--gcds-radio-error-message-margin);
+        margin: 0 0 var(--gcds-spacing-250);
     }
 
     &__error[hidden] {
@@ -241,145 +241,7 @@
     }
 }
 
-@media only screen and (width < 48em) {
-    .fdcp-likert-scale {
-        &__label {
-            position: relative;
-            padding-inline-start: calc(
-                1rem + 1.25rem + var(--gcds-spacing-150)
-            ) !important;
-            margin: 0 !important;
-        }
-
-        &__input,
-        &__label::before {
-            top: 50%;
-            left: 1rem;
-            transform: translateY(-50%);
-        }
-
-        &__label::after {
-            top: 50%;
-            transform: translateY(-50%);
-        }
-    }
-}
-
-@media only screen and (width >= 48em) {
-    .fdcp-likert-scale {
-        &__legend,
-        &__hint {
-            width: var(--gcds-container-size-full);
-            max-width: var(--gcds-container-size-lg);
-        }
-
-        &__grid {
-            align-items: stretch;
-            display: flex;
-            flex-wrap: wrap;
-        }
-
-        &__card {
-            flex: 1 1 0;
-            min-inline-size: min-content;
-        }
-
-        &__label {
-            position: relative;
-            display: flex;
-            flex-wrap: wrap;
-            align-content: flex-start;
-            align-items: flex-start;
-            gap: var(--gcds-spacing-150);
-            height: 100%;
-            min-height: var(--gcds-radio-input-height-and-width);
-            padding: 1rem !important;
-            margin: 0 !important;
-        }
-
-        &__input {
-            top: 1rem;
-            left: 1rem;
-        }
-
-        &__label::before {
-            position: relative;
-            top: auto;
-            left: auto;
-            display: block;
-            flex: 0 0 1.25rem;
-        }
-
-        &__label::after {
-            top: calc(0.3125rem + 1rem);
-            left: calc(0.3125rem + 1rem);
-        }
-
-        &__label-text {
-            display: block;
-            flex: 1 1 0;
-            width: auto;
-            min-width: min-content;
-            max-width: 100%;
-            white-space: normal;
-            overflow-wrap: normal;
-            word-break: normal;
-        }
-
-        &--stacked-labels &__label-text {
-            flex: 0 0 100%;
-            min-width: 0;
-        }
-    }
-}
-
-@media only screen and (width >= 64em) {
-    .fdcp-likert-scale {
-        &__input {
-            z-index: 1;
-            cursor: pointer;
-        }
-
-        &__input:disabled {
-            cursor: not-allowed;
-        }
-
-        &__label::before {
-            flex: 0 0 var(--gcds-radio-input-height-and-width);
-        }
-
-        &__label::after {
-            top: calc(var(--gcds-radio-check-top) + 1rem);
-            left: calc(var(--gcds-radio-check-left) + 1rem);
-        }
-    }
-}
-
-.fdcp-likert-scale--tablet-layout {
-    .fdcp-likert-scale__input,
-    .fdcp-likert-scale__label::before {
-        width: 1.25rem;
-        height: 1.25rem;
-    }
-
-    .fdcp-likert-scale__label::before {
-        flex-basis: 1.25rem;
-    }
-
-    .fdcp-likert-scale__label::after {
-        top: calc(0.3125rem + 1rem);
-        left: calc(0.3125rem + 1rem);
-        width: 0.625rem;
-        height: 0.625rem;
-    }
-}
-
-.fdcp-likert-scale--mobile-layout {
-    .fdcp-likert-scale__grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-    }
-
+.fdcp-likert-scale:not(.fdcp-likert-scale--horizontal) {
     .fdcp-likert-scale__label {
         position: relative;
         display: block;
@@ -400,11 +262,6 @@
         transform: translateY(-50%);
     }
 
-    .fdcp-likert-scale__label::before {
-        position: absolute;
-        flex: none;
-    }
-
     .fdcp-likert-scale__label::after {
         top: 50%;
         left: calc(0.3125rem + 1rem);
@@ -412,11 +269,124 @@
         height: 0.625rem;
         transform: translateY(-50%);
     }
+}
+
+.fdcp-likert-scale--horizontal {
+    .fdcp-likert-scale__legend,
+    .fdcp-likert-scale__hint {
+        width: var(--gcds-container-size-full);
+        max-width: var(--gcds-container-size-lg);
+    }
+
+    .fdcp-likert-scale__grid {
+        align-items: stretch;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .fdcp-likert-scale__card {
+        flex: 1 1 0;
+        min-inline-size: min-content;
+    }
+
+    .fdcp-likert-scale__label {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        align-items: flex-start;
+        gap: var(--gcds-spacing-100);
+        height: 100%;
+        min-height: var(--gcds-radio-input-height-and-width);
+        padding: 1rem !important;
+        margin: 0 !important;
+    }
+
+    .fdcp-likert-scale__input {
+        top: 1rem;
+        left: 1rem;
+    }
+
+    .fdcp-likert-scale__label::before {
+        position: relative;
+        top: auto;
+        left: auto;
+        display: block;
+        flex: 0 0 1.25rem;
+        margin-block-start: 0.25rem;
+    }
+
+    .fdcp-likert-scale__label::after {
+        top: calc(0.3125rem + 1rem + 0.25rem);
+        left: calc(0.3125rem + 1rem);
+    }
 
     .fdcp-likert-scale__label-text {
-        flex: none;
-        width: 100%;
+        display: block;
+        align-self: center;
+        flex: 1 1 0;
+        width: auto;
+        min-width: min-content;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
+    &.fdcp-likert-scale--stacked-labels .fdcp-likert-scale__label-text {
+        flex: 0 0 100%;
         min-width: 0;
+    }
+}
+
+@media only screen and (width >= 64em) {
+    .fdcp-likert-scale__input {
+        z-index: 1;
+        cursor: pointer;
+    }
+
+    .fdcp-likert-scale__input:disabled {
+        cursor: not-allowed;
+    }
+
+    .fdcp-likert-scale--horizontal {
+        .fdcp-likert-scale__label::before {
+            flex: 0 0 var(--gcds-radio-input-height-and-width);
+            margin-block-start: 0;
+        }
+
+        .fdcp-likert-scale__label::after {
+            top: calc(var(--gcds-radio-check-top) + 1rem);
+            left: calc(var(--gcds-radio-check-left) + 1rem);
+        }
+    }
+}
+
+.fdcp-likert-scale--tablet-layout {
+    .fdcp-likert-scale__input,
+    .fdcp-likert-scale__label::before {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    .fdcp-likert-scale__label::before {
+        flex-basis: 1.25rem;
+    }
+
+    .fdcp-likert-scale__label::after {
+        left: calc(0.3125rem + 1rem);
+        width: 0.625rem;
+        height: 0.625rem;
+    }
+
+    @media only screen and (width >= 64em) {
+        .fdcp-likert-scale__label::before {
+            margin-block-start: 0.375rem;
+        }
+
+        .fdcp-likert-scale__label::after {
+            top: calc(0.3125rem + 1rem + 0.375rem);
+        }
     }
 }
 

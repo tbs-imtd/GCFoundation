@@ -43,8 +43,8 @@ class FDCPLikertScale {
             return;
         }
 
-        this.horizontalLayoutMedia = window.matchMedia('(width >= 48em)');
-        this.desktopLayoutMedia = window.matchMedia('(width >= 64em)');
+        this.container = this.element.closest('.fdcp-likert-scale__outer')
+            || this.element;
         this.lastObservedWidth = null;
         this.labelLayoutFrame = null;
 
@@ -68,61 +68,68 @@ class FDCPLikertScale {
             this.lastObservedWidth = width;
             scheduleUpdate();
         });
-        this.labelLayoutObserver.observe(this.element);
-        this.horizontalLayoutMedia.addEventListener('change', scheduleUpdate);
-        this.desktopLayoutMedia.addEventListener('change', scheduleUpdate);
+        this.labelLayoutObserver.observe(this.container);
 
         document.fonts?.ready.then(scheduleUpdate);
         scheduleUpdate();
     }
 
     updateResponsiveLabelLayout() {
+        const horizontalClass = 'fdcp-likert-scale--horizontal';
         const stackedClass = 'fdcp-likert-scale--stacked-labels';
         const tabletClass = 'fdcp-likert-scale--tablet-layout';
-        const mobileClass = 'fdcp-likert-scale--mobile-layout';
         this.element.classList.remove(
+            horizontalClass,
             stackedClass,
-            tabletClass,
-            mobileClass
+            tabletClass
         );
         this.resetCardDimensions();
 
-        if (!this.horizontalLayoutMedia.matches) {
+        const rootFontSize = Number.parseFloat(
+            getComputedStyle(document.documentElement).fontSize
+        ) || 16;
+        const tabletMinWidth = 48 * rootFontSize;
+        const desktopMinWidth = 64 * rootFontSize;
+        const width = this.container.getBoundingClientRect().width;
+        if (!this.grid || width < tabletMinWidth) {
             return;
         }
 
-        const cardsWrap = this.applyHorizontalCardLayout(stackedClass);
-        if (!cardsWrap) {
-            return;
-        }
+        this.element.classList.add(horizontalClass);
 
-        if (this.desktopLayoutMedia.matches) {
-            this.element.classList.add(tabletClass);
-            this.element.classList.remove(stackedClass);
-            this.resetCardDimensions();
-
+        if (width >= desktopMinWidth) {
             if (!this.applyHorizontalCardLayout(stackedClass)) {
                 return;
             }
 
-            this.element.classList.remove(tabletClass, stackedClass);
+            this.element.classList.remove(stackedClass);
+            this.resetCardDimensions();
         }
 
-        this.element.classList.add(mobileClass);
-        this.element.classList.remove(stackedClass);
+        this.element.classList.add(tabletClass);
+        if (!this.applyHorizontalCardLayout(stackedClass)) {
+            return;
+        }
+
+        this.element.classList.remove(
+            horizontalClass,
+            tabletClass,
+            stackedClass
+        );
         this.resetCardDimensions();
     }
 
     applyHorizontalCardLayout(stackedClass) {
         const anyLabelWrapped = this.labelTexts.some(text => {
-            const label = text.closest('.fdcp-likert-scale__label');
-            if (!label) {
+            const input = text
+                .closest('.fdcp-likert-scale__card')
+                ?.querySelector('.fdcp-likert-scale__input');
+            if (!input) {
                 return false;
             }
 
-            const labelTop = label.getBoundingClientRect().top;
             const textTop = text.getBoundingClientRect().top;
-            return textTop - labelTop > 1;
+            return textTop >= input.getBoundingClientRect().bottom - 1;
         });
 
         this.element.classList.toggle(stackedClass, anyLabelWrapped);
