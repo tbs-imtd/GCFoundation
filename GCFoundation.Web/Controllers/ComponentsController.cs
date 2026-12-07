@@ -612,8 +612,29 @@ namespace GCFoundation.Web.Controllers
                 WhenToUse =
                 [
                     Resources.Components.LikertScale_WhenToUse_MultipleQuestions,
-                    Resources.Components.LikertScale_WhenToUse_QuestionCount
+                    Resources.Components.LikertScale_WhenToUse_QuestionCount,
+                    Resources.Components.LikertScale_WhenToUse_SubjectiveStatements,
+                    Resources.Components.LikertScale_WhenToUse_FivePoint,
+                    Resources.Components.LikertScale_WhenToUse_FourPoint,
+                    Resources.Components.LikertScale_WhenToUse_ThreePoint
                 ],
+                WhenNotToUse =
+                [
+                    Resources.Components.LikertScale_WhenNotToUse_FactualAnswer
+                ],
+                SideNavigation = new SideNavigationViewModel
+                {
+                    Items =
+                    [
+                        new NavLink { Href = Resources.Components.Overview_Anchor, Label = Resources.Components.Overview },
+                        new NavLink { Href = Resources.Components.Guidance_WhenToUse_Anchor, Label = Resources.Components.Guidance_WhenToUse },
+                        new NavLink { Href = Resources.Components.Guidance_WhenNotToUse_Anchor, Label = Resources.Components.Guidance_WhenNotToUse },
+                        new NavLink { Href = Resources.Components.LikertScale_Accessibility_Anchor, Label = Resources.Components.LikertScale_Accessibility_Title },
+                        new NavLink { Href = Resources.Components.LikertScale_ModelBinding_Anchor, Label = Resources.Components.LikertScale_ModelBinding_Title },
+                        new NavLink { Href = Resources.Components.LikertScale_ManualEntry_Anchor, Label = Resources.Components.LikertScale_ManualEntry_Title },
+                        new NavLink { Href = Resources.Components.Properties_Anchor, Label = Resources.Components.Properties }
+                    ]
+                },
                 Properties =
                 [
                     new() { Name = "disabled", DataType = "bool", DefaultValue = "false", Description = Resources.Components.LikertScale_Properties_Disabled },

@@ -3415,6 +3415,105 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to accessibility-considerations.
+        /// </summary>
+        public static string LikertScale_Accessibility_Anchor {
+            get {
+                return ResourceManager.GetString("LikertScale_Accessibility_Anchor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &lt;li&gt;Display helper text and error messages near the question.&lt;/li&gt;....
+        /// </summary>
+        public static string LikertScale_Accessibility_Content_Items {
+            get {
+                return ResourceManager.GetString("LikertScale_Accessibility_Content_Items", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Content and placement.
+        /// </summary>
+        public static string LikertScale_Accessibility_Content_Title {
+            get {
+                return ResourceManager.GetString("LikertScale_Accessibility_Content_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &lt;li&gt;Text must meet minimum colour contrast requirements (4.5:1).&lt;/li&gt;....
+        /// </summary>
+        public static string LikertScale_Accessibility_Contrast_Items {
+            get {
+                return ResourceManager.GetString("LikertScale_Accessibility_Contrast_Items", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contrast and visual treatment.
+        /// </summary>
+        public static string LikertScale_Accessibility_Contrast_Title {
+            get {
+                return ResourceManager.GetString("LikertScale_Accessibility_Contrast_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The component must be accessible to all users, including people who use keyboards, screen readers, magnification, custom text spacing or touch devices..
+        /// </summary>
+        public static string LikertScale_Accessibility_Intro {
+            get {
+                return ResourceManager.GetString("LikertScale_Accessibility_Intro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &lt;li&gt;Do not rely on colour alone to indicate selected, unselected, error, or required states.&lt;/li&gt;....
+        /// </summary>
+        public static string LikertScale_Accessibility_Meaning_Items {
+            get {
+                return ResourceManager.GetString("LikertScale_Accessibility_Meaning_Items", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Meaning and colour.
+        /// </summary>
+        public static string LikertScale_Accessibility_Meaning_Title {
+            get {
+                return ResourceManager.GetString("LikertScale_Accessibility_Meaning_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Accessibility considerations.
+        /// </summary>
+        public static string LikertScale_Accessibility_Title {
+            get {
+                return ResourceManager.GetString("LikertScale_Accessibility_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &lt;li&gt;Content must remain usable at 200% zoom.&lt;/li&gt;....
+        /// </summary>
+        public static string LikertScale_Accessibility_Zoom_Items {
+            get {
+                return ResourceManager.GetString("LikertScale_Accessibility_Zoom_Items", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zoom, reflow and text spacing.
+        /// </summary>
+        public static string LikertScale_Accessibility_Zoom_Title {
+            get {
+                return ResourceManager.GetString("LikertScale_Accessibility_Zoom_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Dissatisfied.
         /// </summary>
         public static string LikertScale_Basic_Dissatisfied {
@@ -3532,7 +3631,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use Likert scale for questionnaires that contain many repeated radio-button questions..
+        ///   Looks up a localized string similar to A &lt;strong&gt;Likert scale&lt;/strong&gt; is a rating scale used in surveys, questionnaires, and assessments to measure a person&apos;s level of agreement, satisfaction, frequency, confidence, or perception regarding a statement..
         /// </summary>
         public static string LikertScale_Overview {
             get {
@@ -3631,7 +3730,34 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You have multiple related questions that use the same set of answer choices..
+        ///   Looks up a localized string similar to The question has a &lt;strong&gt;factual answer&lt;/strong&gt;, such as age, department, or number of completed tasks..
+        /// </summary>
+        public static string LikertScale_WhenNotToUse_FactualAnswer {
+            get {
+                return ResourceManager.GetString("LikertScale_WhenNotToUse_FactualAnswer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You want a neutral middle option and a manageable number of choices, use a &lt;strong&gt;5-point scale&lt;/strong&gt;..
+        /// </summary>
+        public static string LikertScale_WhenToUse_FivePoint {
+            get {
+                return ResourceManager.GetString("LikertScale_WhenToUse_FivePoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Respondents should choose a clear positive or negative response without a neutral option, use a &lt;strong&gt;4-point scale&lt;/strong&gt;..
+        /// </summary>
+        public static string LikertScale_WhenToUse_FourPoint {
+            get {
+                return ResourceManager.GetString("LikertScale_WhenToUse_FourPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All questions can share the &lt;strong&gt;same response options&lt;/strong&gt;, such as &lt;em&gt;Strongly disagree&lt;/em&gt; to &lt;em&gt;Strongly agree&lt;/em&gt;..
         /// </summary>
         public static string LikertScale_WhenToUse_MultipleQuestions {
             get {
@@ -3640,11 +3766,29 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You have between 3 and 5 questions..
+        ///   Looks up a localized string similar to There are 5 to 10 questions to rate..
         /// </summary>
         public static string LikertScale_WhenToUse_QuestionCount {
             get {
                 return ResourceManager.GetString("LikertScale_WhenToUse_QuestionCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are subjective statements such as: &quot;The application was easy to navigate.&quot;.
+        /// </summary>
+        public static string LikertScale_WhenToUse_SubjectiveStatements {
+            get {
+                return ResourceManager.GetString("LikertScale_WhenToUse_SubjectiveStatements", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You need a quick, simple response with limited choices, such as Disagree, Neutral, or Agree, use a &lt;strong&gt;3-point scale&lt;/strong&gt;..
+        /// </summary>
+        public static string LikertScale_WhenToUse_ThreePoint {
+            get {
+                return ResourceManager.GetString("LikertScale_WhenToUse_ThreePoint", resourceCulture);
             }
         }
         

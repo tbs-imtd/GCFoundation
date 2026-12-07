@@ -18,6 +18,8 @@
 
         <partial name="_Guidance" model="Model" />
 
+        <partial name="LikertScale/_Accessibility" />
+
         @foreach (var sample in Model.SampleCodeSections)
         {
             <gcds-heading tag="h2" id="@sample.Id">@sample.Title</gcds-heading>

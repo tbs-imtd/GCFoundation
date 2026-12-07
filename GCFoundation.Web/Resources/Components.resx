@@ -550,13 +550,69 @@
     <value>Question 1 of 4</value>
   </data>
   <data name="LikertScale_Overview" xml:space="preserve">
-    <value>Use Likert scale for questionnaires that contain many repeated radio-button questions.</value>
+    <value>A &lt;strong&gt;Likert scale&lt;/strong&gt; is a rating scale used in surveys, questionnaires, and assessments to measure a person's level of agreement, satisfaction, frequency, confidence, or perception regarding a statement.</value>
   </data>
   <data name="LikertScale_WhenToUse_MultipleQuestions" xml:space="preserve">
-    <value>You have multiple related questions that use the same set of answer choices.</value>
+    <value>All questions can share the &lt;strong&gt;same response options&lt;/strong&gt;, such as &lt;em&gt;Strongly disagree&lt;/em&gt; to &lt;em&gt;Strongly agree&lt;/em&gt;.</value>
   </data>
   <data name="LikertScale_WhenToUse_QuestionCount" xml:space="preserve">
-    <value>You have between 3 and 5 questions.</value>
+    <value>There are 5 to 10 questions to rate.</value>
+  </data>
+  <data name="LikertScale_WhenToUse_SubjectiveStatements" xml:space="preserve">
+    <value>There are subjective statements such as: "The application was easy to navigate."</value>
+  </data>
+  <data name="LikertScale_WhenToUse_FivePoint" xml:space="preserve">
+    <value>You want a neutral middle option and a manageable number of choices, use a &lt;strong&gt;5-point scale&lt;/strong&gt;.</value>
+  </data>
+  <data name="LikertScale_WhenToUse_FourPoint" xml:space="preserve">
+    <value>Respondents should choose a clear positive or negative response without a neutral option, use a &lt;strong&gt;4-point scale&lt;/strong&gt;.</value>
+  </data>
+  <data name="LikertScale_WhenToUse_ThreePoint" xml:space="preserve">
+    <value>You need a quick, simple response with limited choices, such as Disagree, Neutral, or Agree, use a &lt;strong&gt;3-point scale&lt;/strong&gt;.</value>
+  </data>
+  <data name="LikertScale_WhenNotToUse_FactualAnswer" xml:space="preserve">
+    <value>The question has a &lt;strong&gt;factual answer&lt;/strong&gt;, such as age, department, or number of completed tasks.</value>
+  </data>
+  <data name="LikertScale_Accessibility_Title" xml:space="preserve">
+    <value>Accessibility considerations</value>
+  </data>
+  <data name="LikertScale_Accessibility_Anchor" xml:space="preserve">
+    <value>accessibility-considerations</value>
+  </data>
+  <data name="LikertScale_Accessibility_Intro" xml:space="preserve">
+    <value>The component must be accessible to all users, including people who use keyboards, screen readers, magnification, custom text spacing or touch devices.</value>
+  </data>
+  <data name="LikertScale_Accessibility_Content_Title" xml:space="preserve">
+    <value>Content and placement</value>
+  </data>
+  <data name="LikertScale_Accessibility_Content_Items" xml:space="preserve">
+    <value>&lt;li&gt;Display helper text and error messages near the question.&lt;/li&gt;
+&lt;li&gt;Clearly identify required questions when applicable.&lt;/li&gt;</value>
+  </data>
+  <data name="LikertScale_Accessibility_Meaning_Title" xml:space="preserve">
+    <value>Meaning and colour</value>
+  </data>
+  <data name="LikertScale_Accessibility_Meaning_Items" xml:space="preserve">
+    <value>&lt;li&gt;Do not rely on colour alone to indicate selected, unselected, error, or required states.&lt;/li&gt;
+&lt;li&gt;Provide visible labels for all scale options.&lt;/li&gt;</value>
+  </data>
+  <data name="LikertScale_Accessibility_Zoom_Title" xml:space="preserve">
+    <value>Zoom, reflow and text spacing</value>
+  </data>
+  <data name="LikertScale_Accessibility_Zoom_Items" xml:space="preserve">
+    <value>&lt;li&gt;Content must remain usable at 200% zoom.&lt;/li&gt;
+&lt;li&gt;Options should reflow without horizontal scrolling where possible.&lt;/li&gt;
+&lt;li&gt;Labels and helper text must remain visible when text spacing is increased.&lt;/li&gt;
+&lt;li&gt;Radio buttons and labels should not overlap or become truncated.&lt;/li&gt;</value>
+  </data>
+  <data name="LikertScale_Accessibility_Contrast_Title" xml:space="preserve">
+    <value>Contrast and visual treatment</value>
+  </data>
+  <data name="LikertScale_Accessibility_Contrast_Items" xml:space="preserve">
+    <value>&lt;li&gt;Text must meet minimum colour contrast requirements (4.5:1).&lt;/li&gt;
+&lt;li&gt;Radio button indicators, borders, and error icons must have sufficient non-text contrast (3:1).&lt;/li&gt;
+&lt;li&gt;Focus indicators must be clearly visible.&lt;/li&gt;
+&lt;li&gt;Error states should be visually distinguishable.&lt;/li&gt;</value>
   </data>
   <data name="LikertScale_Properties_Disabled" xml:space="preserve">
     <value>Disables every radio option when set to true.</value>

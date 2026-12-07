@@ -545,7 +545,7 @@
     <value>Un moyen d'afficher une recherche avec des résultats filtrés</value>
   </data>
   <data name="Index_LikertScale_Title" xml:space="preserve">
-    <value>Boutons radio horizontaux</value>
+    <value>Échelle de Likert</value>
   </data>
   <data name="Index_LikertScale_Description" xml:space="preserve">
     <value>Présentez les options de bouton radio horizontalement dans des cartes adaptatives</value>
@@ -554,13 +554,69 @@
     <value>Question 1 sur 4</value>
   </data>
   <data name="LikertScale_Overview" xml:space="preserve">
-    <value>Utilisez les boutons radio horizontaux pour les questionnaires qui contiennent de nombreuses questions répétées à choix unique.</value>
+    <value>Une &lt;strong&gt;échelle de Likert&lt;/strong&gt; est une échelle d'évaluation utilisée dans les sondages, les questionnaires et les évaluations pour mesurer le niveau d'accord, de satisfaction, de fréquence, de confiance ou de perception d'une personne à l'égard d'un énoncé.</value>
   </data>
   <data name="LikertScale_WhenToUse_MultipleQuestions" xml:space="preserve">
-    <value>Vous avez plusieurs questions connexes qui utilisent le même ensemble de choix de réponse.</value>
+    <value>Toutes les questions peuvent partager les &lt;strong&gt;mêmes options de réponse&lt;/strong&gt;, par exemple de &lt;em&gt;Fortement en désaccord&lt;/em&gt; à &lt;em&gt;Fortement d'accord&lt;/em&gt;.</value>
   </data>
   <data name="LikertScale_WhenToUse_QuestionCount" xml:space="preserve">
-    <value>Vous avez entre 3 et 5 questions.</value>
+    <value>Il y a de 5 à 10 questions à évaluer.</value>
+  </data>
+  <data name="LikertScale_WhenToUse_SubjectiveStatements" xml:space="preserve">
+    <value>Il y a des énoncés subjectifs comme : « L'application était facile à parcourir. »</value>
+  </data>
+  <data name="LikertScale_WhenToUse_FivePoint" xml:space="preserve">
+    <value>Vous voulez une option neutre au centre et un nombre raisonnable de choix : utilisez une &lt;strong&gt;échelle à 5 points&lt;/strong&gt;.</value>
+  </data>
+  <data name="LikertScale_WhenToUse_FourPoint" xml:space="preserve">
+    <value>Les répondants doivent choisir une réponse clairement positive ou négative, sans option neutre : utilisez une &lt;strong&gt;échelle à 4 points&lt;/strong&gt;.</value>
+  </data>
+  <data name="LikertScale_WhenToUse_ThreePoint" xml:space="preserve">
+    <value>Vous avez besoin d'une réponse rapide et simple avec peu de choix, comme En désaccord, Neutre ou D'accord : utilisez une &lt;strong&gt;échelle à 3 points&lt;/strong&gt;.</value>
+  </data>
+  <data name="LikertScale_WhenNotToUse_FactualAnswer" xml:space="preserve">
+    <value>La question a une &lt;strong&gt;réponse factuelle&lt;/strong&gt;, comme l'âge, le ministère ou le nombre de tâches terminées.</value>
+  </data>
+  <data name="LikertScale_Accessibility_Title" xml:space="preserve">
+    <value>Considérations d'accessibilité</value>
+  </data>
+  <data name="LikertScale_Accessibility_Anchor" xml:space="preserve">
+    <value>considerations-accessibilite</value>
+  </data>
+  <data name="LikertScale_Accessibility_Intro" xml:space="preserve">
+    <value>Le composant doit être accessible à tous les utilisateurs, y compris les personnes qui utilisent un clavier, un lecteur d'écran, un logiciel d'agrandissement, un espacement de texte personnalisé ou un appareil tactile.</value>
+  </data>
+  <data name="LikertScale_Accessibility_Content_Title" xml:space="preserve">
+    <value>Contenu et placement</value>
+  </data>
+  <data name="LikertScale_Accessibility_Content_Items" xml:space="preserve">
+    <value>&lt;li&gt;Affichez le texte d'aide et les messages d'erreur près de la question.&lt;/li&gt;
+&lt;li&gt;Indiquez clairement les questions obligatoires, le cas échéant.&lt;/li&gt;</value>
+  </data>
+  <data name="LikertScale_Accessibility_Meaning_Title" xml:space="preserve">
+    <value>Sens et couleur</value>
+  </data>
+  <data name="LikertScale_Accessibility_Meaning_Items" xml:space="preserve">
+    <value>&lt;li&gt;Ne vous fiez pas uniquement à la couleur pour indiquer les états sélectionné, non sélectionné, d'erreur ou obligatoire.&lt;/li&gt;
+&lt;li&gt;Fournissez des étiquettes visibles pour toutes les options de l'échelle.&lt;/li&gt;</value>
+  </data>
+  <data name="LikertScale_Accessibility_Zoom_Title" xml:space="preserve">
+    <value>Zoom, redistribution et espacement du texte</value>
+  </data>
+  <data name="LikertScale_Accessibility_Zoom_Items" xml:space="preserve">
+    <value>&lt;li&gt;Le contenu doit rester utilisable avec un zoom de 200 %.&lt;/li&gt;
+&lt;li&gt;Les options doivent se redistribuer sans défilement horizontal dans la mesure du possible.&lt;/li&gt;
+&lt;li&gt;Les étiquettes et le texte d'aide doivent rester visibles lorsque l'espacement du texte est augmenté.&lt;/li&gt;
+&lt;li&gt;Les boutons radio et les étiquettes ne doivent pas se chevaucher ni être tronqués.&lt;/li&gt;</value>
+  </data>
+  <data name="LikertScale_Accessibility_Contrast_Title" xml:space="preserve">
+    <value>Contraste et traitement visuel</value>
+  </data>
+  <data name="LikertScale_Accessibility_Contrast_Items" xml:space="preserve">
+    <value>&lt;li&gt;Le texte doit respecter les exigences minimales de contraste des couleurs (4,5:1).&lt;/li&gt;
+&lt;li&gt;Les indicateurs des boutons radio, les bordures et les icônes d'erreur doivent avoir un contraste non textuel suffisant (3:1).&lt;/li&gt;
+&lt;li&gt;Les indicateurs de focus doivent être clairement visibles.&lt;/li&gt;
+&lt;li&gt;Les états d'erreur doivent être visuellement distinguables.&lt;/li&gt;</value>
   </data>
   <data name="LikertScale_Properties_Disabled" xml:space="preserve">
     <value>Désactive toutes les options lorsque la valeur est true.</value>
