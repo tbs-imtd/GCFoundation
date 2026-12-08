@@ -2433,7 +2433,7 @@
     <value>Label text. Overrides the model display name.</value>
   </data>
   <data name="Autocomplete_Properties_SelectedText" xml:space="preserve">
-    <value>Text displayed for the current value, so an existing selection is shown without calling the data source.</value>
+    <value>Text displayed for the current value, so an existing selection is shown without calling the data source. Set it whenever there is a value: without it the input shows the value itself.</value>
   </data>
   <data name="Autocomplete_Properties_Hint" xml:space="preserve">
     <value>Hint text displayed below the label.</value>
@@ -2454,7 +2454,7 @@
     <value>Delay in milliseconds between the last keystroke and the data source call.</value>
   </data>
   <data name="Autocomplete_Properties_PageSize" xml:space="preserve">
-    <value>Number of records requested per call. More pages are requested as the user moves through the list.</value>
+    <value>Number of records requested per call, at most 100. More pages are requested as the user moves through the list.</value>
   </data>
   <data name="Autocomplete_Properties_MaxResults" xml:space="preserve">
     <value>Maximum number of records the list loads for one search term.</value>

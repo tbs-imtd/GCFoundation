@@ -59,7 +59,13 @@ namespace GCFoundation.Components.TagHelpers.FDCP
         public int Debounce { get; set; } = 250;
 
         /// <summary>
-        /// Number of records requested per call.
+        /// Largest <see cref="PageSize"/> accepted. Data sources must return <c>take</c> rows unless fewer remain,
+        /// because the script reads a shorter page as the end of the results.
+        /// </summary>
+        public const int MaxPageSize = 100;
+
+        /// <summary>
+        /// Number of records requested per call, from 1 to <see cref="MaxPageSize"/>.
         /// </summary>
         public int PageSize { get; set; } = 50;
 
@@ -157,7 +163,7 @@ namespace GCFoundation.Components.TagHelpers.FDCP
             });
 
             int minLength = Math.Max(1, MinLength);
-            int pageSize = Math.Max(1, PageSize);
+            int pageSize = Math.Clamp(PageSize, 1, MaxPageSize);
             int maxResults = Math.Max(pageSize, MaxResults);
 
             bool inline = Mode == FDCPAutocompleteMode.InlineWithList;
@@ -179,7 +185,9 @@ namespace GCFoundation.Components.TagHelpers.FDCP
             string? errorMessage = ResolveModelStateError(field.Name);
             string requiredSummary = string.Format(CultureInfo.CurrentCulture, GCFoundation.Components.Resources.Validation.Field_Required_Summary ?? string.Empty, field.Label);
             string invalidSummary = string.Format(CultureInfo.CurrentCulture, GCFoundation.Components.Resources.Validation.Autocomplete_InvalidSelection_Summary ?? string.Empty, field.Label);
-            string minLengthText = string.Format(CultureInfo.CurrentCulture, MinLengthText ?? Localization.Autocomplete_MinLength, minLength);
+            // Replace, not string.Format: an override with other braces in it must not throw while the page renders.
+            string minLengthText = (MinLengthText ?? Localization.Autocomplete_MinLength)
+                .Replace("{0}", minLength.ToString(CultureInfo.CurrentCulture), StringComparison.Ordinal);
 
             output.TagName = "div";
             output.TagMode = TagMode.StartTagAndEndTag;

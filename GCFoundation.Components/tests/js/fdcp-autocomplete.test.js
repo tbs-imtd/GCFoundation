@@ -212,7 +212,9 @@ test('normalize: rejects anything that is not a result', () => {
     }
 });
 
-test('normalize: drops malformed items and coerces types', () => {
+const UNAVAILABLE = { value: '', text: '', description: '', disabled: true };
+
+test('normalize: malformed items become disabled rows in place, and types are coerced', () => {
     const result = fdcpAutocompleteNormalizeResult({
         total: 'not a number',
         items: [
@@ -227,8 +229,15 @@ test('normalize: drops malformed items and coerces types', () => {
         ]
     });
 
-    assert.deepEqual(result.items, [{ value: '7', text: '8', description: '' }]);
+    assert.deepEqual(result.items, [...Array(7).fill(UNAVAILABLE), { value: '7', text: '8', description: '' }]);
     assert.equal(result.total, 8);
+});
+
+test('normalize: an over-long value is never cut, because a cut value would submit another record', () => {
+    const result = fdcpAutocompleteNormalizeResult([{ value: 'v'.repeat(501), text: 'Long' }, { value: 'v'.repeat(500), text: 'Fits' }]);
+
+    assert.deepEqual(result.items[0], UNAVAILABLE);
+    assert.equal(result.items[1].value.length, 500);
 });
 
 test('normalize: hostile strings stay plain strings', () => {
@@ -260,7 +269,7 @@ test('normalize: 5,000 Faker records pass through unchanged', () => {
     assert.equal(new Set(result.items.map(item => item.value)).size, 5000);
 });
 
-test('normalize: Faker records mixed with garbage keep only the valid ones, in order', () => {
+test('normalize: Faker records mixed with garbage keep every position, and the valid ones in order', () => {
     const faker = seededFaker();
     const good = fakePeople(500);
     const garbage = () => faker.helpers.arrayElement([
@@ -281,7 +290,67 @@ test('normalize: Faker records mixed with garbage keep only the valid ones, in o
 
     const result = fdcpAutocompleteNormalizeResult({ total: mixed.length, items: mixed }, 5000);
 
-    assert.deepEqual(result.items, good);
+    assert.equal(result.items.length, mixed.length);
+    assert.deepEqual(result.items.filter(item => !item.disabled), good);
+});
+
+/* ---------- Paging ---------- */
+
+/** An instance with no DOM: just the state applyPage and select use, and recorders for what they show. */
+function pagingInstance({ pageSize = 50, maxResults = 1000 } = {}) {
+    const instance = Object.create(FDCPAutocomplete.prototype);
+
+    Object.assign(instance, {
+        items: [], total: 0, term: 'an', pageSize, maxResults, activeIndex: -1, pendingActive: -1,
+        text: { oneResult: '1 result', multipleResults: '{0} results', selected: '{0} selected', noResults: 'None' },
+        input: { value: '' },
+        listbox: { removeAttribute() { } },
+        element: { dispatchEvent() { } },
+        announced: [],
+        showResults() { }, showMessage() { }, suggest: () => null, close() { }, updateClearButton() { }, validate() { },
+        setValue(item) { this.chosen = item; },
+        announce(text) { this.announced.push(text); }
+    });
+
+    return instance;
+}
+
+test('paging: a malformed row keeps its place and does not end the list', () => {
+    const records = fakePeople(50);
+    records[10] = { value: '', text: 'no value' };
+
+    const instance = pagingInstance();
+    instance.applyPage(0, fdcpAutocompleteNormalizeResult({ total: 500, items: records }));
+    instance.applyPage(50, fdcpAutocompleteNormalizeResult({ total: 500, items: fakePeople(100).slice(50) }));
+
+    assert.equal(instance.total, 500);
+    assert.equal(instance.items[10].disabled, true);
+    assert.equal(instance.items[49].value, records[49].value);
+    assert.equal(instance.items[50].value, 'E000051');
+});
+
+test('paging: a page shorter than asked for still ends the list', () => {
+    const instance = pagingInstance();
+    instance.applyPage(0, fdcpAutocompleteNormalizeResult({ total: 500, items: fakePeople(30) }));
+
+    assert.equal(instance.total, 30);
+});
+
+test('select: a disabled row cannot be chosen', () => {
+    const instance = pagingInstance();
+    instance.items = [{ ...UNAVAILABLE }];
+    instance.select(0);
+
+    assert.equal(instance.chosen, undefined);
+    assert.equal(instance.input.value, '');
+});
+
+test('select: "$" patterns in option text are announced as typed', () => {
+    const instance = pagingInstance();
+    instance.items = [{ value: 'E1', text: "Smith $' $& Co", description: '' }];
+    instance.select(0);
+
+    assert.deepEqual(instance.announced, ["Smith $' $& Co selected"]);
 });
 
 test('normalize: payloads inside Faker text are kept as inert strings', () => {

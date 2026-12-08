@@ -49,6 +49,26 @@ namespace GCFoundation.Tests.Components.Tests.Controllers
         }
 
         [Fact]
+        public void Result_WithoutCamelCasePolicy_StillSerializesToTheContract()
+        {
+            // Apps that set PropertyNamingPolicy = null would otherwise send "Total" and "Items", which the script rejects.
+            var pascal = new JsonSerializerOptions { PropertyNamingPolicy = null };
+            var result = new FDCPAutocompleteResult(1, [new FDCPAutocompleteItem("E1", "Zoé Côté", "Director, Finance")]);
+
+            using var json = JsonDocument.Parse(JsonSerializer.Serialize(result, pascal));
+            var item = json.RootElement.GetProperty("items")[0];
+
+            Assert.Equal(1, json.RootElement.GetProperty("total").GetInt32());
+            Assert.Equal("E1", item.GetProperty("value").GetString());
+            Assert.Equal("Zoé Côté", item.GetProperty("text").GetString());
+            Assert.Equal("Director, Finance", item.GetProperty("description").GetString());
+
+            var roundTripped = JsonSerializer.Deserialize<FDCPAutocompleteResult>(json.RootElement.GetRawText(), pascal)!;
+            Assert.Equal(result.Total, roundTripped.Total);
+            Assert.Equal(result.Items, roundTripped.Items);
+        }
+
+        [Fact]
         public void AutocompleteData_FiveThousandGeneratedRecords_SurviveSerializationUnchanged()
         {
             // Faker names include accents, apostrophes and hyphens; none may be lost or altered on the wire.

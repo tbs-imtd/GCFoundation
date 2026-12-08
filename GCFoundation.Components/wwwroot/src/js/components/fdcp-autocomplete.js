@@ -144,6 +144,8 @@ function fdcpAutocompleteScrollTopForIndex({ index, rowHeight, scrollTop, viewpo
 /**
  * Validates and coerces a data source response into `{ items, total }`.
  * Accepts `{ total, items }` or a bare array. Anything else throws.
+ * A row that cannot be shown or submitted becomes a disabled row in the same place, so the rows after it keep the
+ * positions the data source gave them and paging still lines up.
  */
 function fdcpAutocompleteNormalizeResult(raw, maxResults = 1000) {
     const MAX_TEXT_LENGTH = 500;
@@ -170,22 +172,18 @@ function fdcpAutocompleteNormalizeResult(raw, maxResults = 1000) {
 
     for (let index = 0; index < source.length && items.length < maxResults; index += 1) {
         const item = source[index];
+        const usable = item && typeof item === 'object' && isScalar(item.value) && isScalar(item.text)
+            && clean(item.text).trim() !== '' && String(item.value) !== ''
+            // A cut value would submit a different record, so an over-long value makes the row unusable instead.
+            && String(item.value).length <= MAX_TEXT_LENGTH;
 
-        if (!item || typeof item !== 'object' || !isScalar(item.value) || !isScalar(item.text)) {
-            continue;
-        }
-
-        const text = clean(item.text);
-
-        if (text.trim() === '' || String(item.value) === '') {
-            continue;
-        }
-
-        items.push({
-            value: clean(item.value),
-            text,
-            description: isScalar(item.description) ? clean(item.description) : ''
-        });
+        items.push(usable
+            ? {
+                value: String(item.value),
+                text: clean(item.text),
+                description: isScalar(item.description) ? clean(item.description) : ''
+            }
+            : { value: '', text: '', description: '', disabled: true });
     }
 
     return { items, total: Math.min(Math.floor(total), maxResults) };
@@ -529,8 +527,9 @@ class FDCPAutocomplete {
                 // No suggestion once the user is moving through the list with the arrow keys.
                 const suggested = this.activeIndex < 0 ? this.suggest(this.term) : null;
 
+                // Function replacements: a "$&" or "$'" in data source text must not be read as a replacement pattern.
                 this.announce(suggested
-                    ? `${this.resultCountText()}. ${this.text.suggestion.replace('{0}', this.optionLabel(suggested))}`
+                    ? `${this.resultCountText()}. ${this.text.suggestion.replace('{0}', () => this.optionLabel(suggested))}`
                     : this.resultCountText());
             }
         }
@@ -893,7 +892,14 @@ class FDCPAutocomplete {
 
         option.dataset.loaded = 'true';
         option.classList.remove('fdcp-autocomplete__option--loading');
-        option.removeAttribute('aria-disabled');
+        option.classList.toggle('fdcp-autocomplete__option--disabled', Boolean(item.disabled));
+
+        if (item.disabled) {
+            option.setAttribute('aria-disabled', 'true');
+        } else {
+            option.removeAttribute('aria-disabled');
+        }
+
         option.replaceChildren(text);
 
         if (item.description) {
@@ -1066,7 +1072,7 @@ class FDCPAutocomplete {
     select(index) {
         const item = this.items[index];
 
-        if (!item) {
+        if (!item || item.disabled) {
             return;
         }
 
@@ -1077,7 +1083,7 @@ class FDCPAutocomplete {
         this.updateClearButton();
         this.validate();
         // Screen readers do not reliably read a value set by script, so confirm the choice.
-        this.announce(this.text.selected.replace('{0}', item.text));
+        this.announce(this.text.selected.replace('{0}', () => item.text));
     }
 
     setValue(item) {

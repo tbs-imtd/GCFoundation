@@ -9,13 +9,13 @@ const loaderSource = fs.readFileSync(new URL('../../wwwroot/src/js/components/fd
 const builtUrl = file => new URL(`../../wwwroot/js/${file}`, import.meta.url);
 
 /** Just enough of a document for the loader: one script element, a selector match, and a head. */
-function fakePage({ hasAutocomplete, bundleSrc = 'https://example.gc.ca/app/_content/GCFoundation.Components/js/foundation.min.js?v=abc', readyState = 'complete' }) {
+function fakePage({ hasAutocomplete, bundleSrc = 'https://example.gc.ca/app/_content/GCFoundation.Components/js/foundation.min.js?v=abc', readyState = 'complete', nonce = '' }) {
     const appended = [];
     const listeners = {};
     const document = {
         readyState,
         baseURI: 'https://example.gc.ca/app/page',
-        currentScript: { src: bundleSrc },
+        currentScript: { src: bundleSrc, nonce },
         head: { appendChild: element => appended.push(element) },
         querySelector: selector => (selector === '[data-fdcp-autocomplete]' && hasAutocomplete ? {} : null),
         addEventListener: (type, handler) => { listeners[type] = handler; },
@@ -43,6 +43,11 @@ test('lazy loader: loads the autocomplete script when the page has one', () => {
     assert.equal(appended.length, 1);
     assert.equal(appended[0].attributes['data-fdcp-lazy'], 'autocomplete');
     assert.equal(appended[0].async, false);
+});
+
+test('lazy loader: passes on the nonce foundation.min.js carries, and adds none when it has none', () => {
+    assert.equal(fakePage({ hasAutocomplete: true, nonce: 'r4nd0m' }).appended[0].nonce, 'r4nd0m');
+    assert.equal(fakePage({ hasAutocomplete: true }).appended[0].nonce, undefined);
 });
 
 test('lazy loader: loads nothing when the page has no autocomplete', () => {
