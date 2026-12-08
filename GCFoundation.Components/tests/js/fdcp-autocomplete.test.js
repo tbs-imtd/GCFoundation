@@ -336,6 +336,18 @@ test('paging: a page shorter than asked for still ends the list', () => {
     assert.equal(instance.total, 30);
 });
 
+test('paging: when the list gets shorter under the active option, the last row becomes active', () => {
+    const instance = pagingInstance({ maxResults: 10000 });
+    instance.setActive = index => { instance.activeIndex = index; };
+    instance.activeIndex = 9999;
+
+    // A source that refuses to page past 5,000 answers with an empty page and 5,000 as the total.
+    instance.applyPage(9950, fdcpAutocompleteNormalizeResult({ total: 5000, items: [] }, 10000));
+
+    assert.equal(instance.total, 5000);
+    assert.equal(instance.activeIndex, 4999);
+});
+
 test('select: a disabled row cannot be chosen', () => {
     const instance = pagingInstance();
     instance.items = [{ ...UNAVAILABLE }];

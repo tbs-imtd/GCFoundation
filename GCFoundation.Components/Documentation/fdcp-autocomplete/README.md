@@ -136,7 +136,10 @@ public IActionResult Search(string? q, int skip = 0, int take = 50, string? lang
     // Enforce these on the server. The client's settings are only a courtesy.
     if (string.IsNullOrWhiteSpace(q) || q.Trim().Length < 2) return Json(new FDCPAutocompleteResult(0, []));
     take = Math.Clamp(take, 1, 100);
-    skip = Math.Clamp(skip, 0, 1000);
+    skip = Math.Max(0, skip);
+    // Refuse deeper paging rather than clamp it, which would send rows the list already shows.
+    // The component only asks for it when there are more matches, so a total of 1,000 ends the list there.
+    if (skip >= 1000) return Json(new FDCPAutocompleteResult(1000, []));
 
     var (total, people) = _directory.Search(q.Trim(), skip, take);
 

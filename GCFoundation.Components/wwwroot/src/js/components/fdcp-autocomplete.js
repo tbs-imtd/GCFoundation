@@ -517,6 +517,11 @@ class FDCPAutocomplete {
         } else {
             this.showResults();
 
+            // The list got shorter (a short page, or a source that refuses to page deeper) under the active option.
+            if (this.activeIndex >= total) {
+                this.setActive(total - 1);
+            }
+
             // An arrow key pressed while the first page was loading asked for an active option.
             if (skip === 0 && this.pendingActive >= 0) {
                 this.setActive(this.pendingActive);

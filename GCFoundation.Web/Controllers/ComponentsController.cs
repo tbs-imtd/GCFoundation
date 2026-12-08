@@ -868,11 +868,19 @@ namespace GCFoundation.Web.Controllers
             }
 
             int safeTake = Math.Clamp(take, 1, AutocompleteSampleDirectory.MaxPageSize);
-            int safeSkip = Math.Clamp(skip, 0, AutocompleteSampleDirectory.MaxSkip);
+            int safeSkip = Math.Max(0, skip);
 
             IQueryable<AutocompleteSamplePerson> matches = directory.Query().Where(person => person.SearchName.Contains(term));
 
             total = matches.Count();
+
+            // Deeper paging is refused, not clamped: a clamped skip would send rows the list already shows.
+            // Reporting the limit as the total ends the list there.
+            if (safeSkip >= AutocompleteSampleDirectory.MaxSkip)
+            {
+                total = Math.Min(total, AutocompleteSampleDirectory.MaxSkip);
+                return [];
+            }
 
             // With Entity Framework, drop the comparer and give the SearchName column a binary collation instead.
             return [.. matches

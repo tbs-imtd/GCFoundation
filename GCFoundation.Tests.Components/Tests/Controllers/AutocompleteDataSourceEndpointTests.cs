@@ -205,6 +205,31 @@ namespace GCFoundation.Tests.Components.Tests.Controllers
             Assert.Empty(Database(controller, "an", int.MaxValue, 10, "en").Items);
         }
 
+        [Fact]
+        public void Database_PastTheDepthLimit_EndsTheListInsteadOfRepeatingRows()
+        {
+            // More matches than MaxSkip, which the 5,000-row sample directory never has.
+            int count = AutocompleteSampleDirectory.MaxSkip + 100;
+            var rows = Enumerable.Range(0, count)
+                .Select(i => new AutocompleteSamplePerson($"E{i:D6}", $"Person {i:D6}", $"person {i:D6}", "en", "fr"))
+                .ToList();
+            var directory = new Mock<IAutocompleteSampleDirectory>();
+            directory.Setup(d => d.Query()).Returns(() => rows.AsQueryable());
+            using var controller = CreateController();
+
+            var last = Read<FDCPAutocompleteResult>(controller.AutocompleteDatabase(directory.Object, "person", AutocompleteSampleDirectory.MaxSkip - 50, 50, "en"));
+            Assert.Equal(count, last.Total);
+            Assert.Equal(50, last.Items.Count);
+
+            foreach (int skip in new[] { AutocompleteSampleDirectory.MaxSkip, AutocompleteSampleDirectory.MaxSkip + 50, int.MaxValue })
+            {
+                var past = Read<FDCPAutocompleteResult>(controller.AutocompleteDatabase(directory.Object, "person", skip, 50, "en"));
+
+                Assert.Equal(AutocompleteSampleDirectory.MaxSkip, past.Total);
+                Assert.Empty(past.Items);
+            }
+        }
+
         /* ---------- GraphQL (mock) ---------- */
 
         [Fact]

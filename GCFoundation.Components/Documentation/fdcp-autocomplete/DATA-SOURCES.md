@@ -82,13 +82,17 @@ public async Task<IActionResult> Search(
     string term = Normalize(q);                       // lower case, accents removed
     if (term.Length < 2 || term.Length > 100) return Json(new FDCPAutocompleteResult(0, []));
     take = Math.Clamp(take, 1, 100);
-    skip = Math.Clamp(skip, 0, 5000);
+    skip = Math.Max(0, skip);
 
     // SearchName is an indexed column holding the normalized name, so matching does not depend on collation.
     IQueryable<Employee> matches = _db.Employees.Where(e => e.SearchName.Contains(term));
 
     // Passing the token stops the queries when the user has already typed on or closed the list.
     int total = await matches.CountAsync(cancellationToken);   // SELECT COUNT(*)
+
+    // Deeper paging is refused, not clamped: a clamped skip would send rows the list already shows.
+    // Reporting the limit as the total ends the list there.
+    if (skip >= 5000) return Json(new FDCPAutocompleteResult(Math.Min(total, 5000), []));
     var page = await matches                          // SELECT ... ORDER BY ... OFFSET ... FETCH
         .OrderBy(e => e.SearchName).ThenBy(e => e.Id)
         .Skip(skip).Take(take)
@@ -292,6 +296,7 @@ FDCP_EVIDENCE_DIR=../GCFoundation.Components/Documentation/fdcp-autocomplete/evi
 | `Database_GeneratedRows_AreFilteredSortedAndPaged` | Over 5,000 Faker rows, 100 random queries match an independently computed expected result |
 | `Database_TermTooShort_NeverTouchesTheDatabase` | A term under 2 characters returns nothing and the set is never queried |
 | `Database_ClampsPageSizeAndDepth`, `Legacy_ClampsPageAndPageSize` | Oversized `take`, negative `skip` and absurd page numbers are clamped on the server |
+| `Database_PastTheDepthLimit_EndsTheListInsteadOfRepeatingRows` | Over 5,100 matches, a page past 5,000 is empty and reports 5,000 as the total, instead of sending rows already shown |
 | `GraphQL_ReturnsDataEnvelope`, `GraphQL_ReadsVariablesAndPassesThemToTheResolver` | Response shape and variable handling |
 | `GraphQL_MissingOrWrongTypedVariables_FallBackToDefaults` | Wrong-typed variables cannot break the resolver |
 | `GraphQL_UnknownDocument_ReturnsErrorsAndRunsNothing` | Introspection, mutations and empty documents get `errors`, and nothing is executed |
