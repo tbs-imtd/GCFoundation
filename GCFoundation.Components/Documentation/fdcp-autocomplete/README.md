@@ -86,6 +86,7 @@ await window.FDCPLazy.load('autocomplete');
 | `value` | `string` | model value | Current value. |
 | `selected-text` | `string` | the value | Text shown for the current value. Lets an edit form show the saved selection without a lookup. |
 | `placeholder` | `string` | | Placeholder text. |
+| `mode` | `FDCPAutocompleteMode` | `List` | `List` shows suggestions in a list. `InlineWithList` also fills the first result that starts with the typed text into the input. See [Suggestion in the input](#suggestion-in-the-input-inlinewithlist). |
 | `query-param` | `string` | `q` | Query-string name for the search term. |
 | `min-length` | `int` | `2` | Characters required before a lookup. |
 | `debounce` | `int` | `250` | Milliseconds to wait after the last keystroke. |
@@ -94,7 +95,7 @@ await window.FDCPLazy.load('autocomplete');
 | `cache` | `bool` | `true` | Cache pages of results in memory. |
 | `cache-ttl` | `int` | `300` | Seconds a cached page stays valid. |
 | `cache-size` | `int` | `50` | Most pages kept (least recently used is dropped). |
-| `loading-text`, `no-results-text`, `one-result-text`, `multiple-results-text`, `min-length-text`, `load-error-text`, `selected-announcement-text`, `clear-text`, `instructions-text` | `string` | localized | Overrides for built-in English and French text. `multiple-results-text`, `min-length-text` and `selected-announcement-text` take `{0}`. |
+| `loading-text`, `no-results-text`, `one-result-text`, `multiple-results-text`, `min-length-text`, `load-error-text`, `selected-announcement-text`, `suggestion-text`, `clear-text`, `instructions-text` | `string` | localized | Overrides for built-in English and French text. `multiple-results-text`, `min-length-text`, `selected-announcement-text` and `suggestion-text` take `{0}`. `suggestion-text` is only used in `InlineWithList` mode. |
 
 ## Data source contract
 
@@ -163,6 +164,34 @@ document.addEventListener('fdcp-autocomplete:ready', event => {
 Paging, caching, virtualization and stale-response handling still apply.
 
 [DATA-SOURCES.md](DATA-SOURCES.md) has complete, tested samples for a database, GraphQL, an existing API with a different shape, and data already on the page.
+
+## Suggestion in the input (`InlineWithList`)
+
+```cshtml
+<fdcp-autocomplete name="colleague" src="/api/employees" mode="InlineWithList"></fdcp-autocomplete>
+```
+
+The list works as in `List` mode. In addition, when the first page of results arrives, the first result whose text **starts with** what was typed is filled into the input, with the added part selected, and that option becomes active. The input gets `aria-autocomplete="both"`.
+
+| The user | Result |
+|---|---|
+| Presses `Enter` | Picks the suggested result. Only now is a value set. |
+| Types | The new character replaces the suggestion; the next result suggests again. |
+| Presses `Backspace` or `Delete` | Removes the suggestion. Nothing is suggested again until another character is typed. |
+| Presses `↓`, `↑`, `Page Up/Down`, `Ctrl`+`Home/End` | The input goes back to the typed text and the arrow moves through the list. |
+| Presses `Tab` or `Esc`, or focus leaves | The suggestion is removed. Typed text that was not picked is a validation error, as in `List` mode. |
+| Moves the caret into the suggestion, or clicks in it | The text becomes the user's own and stays; it is still not a selection. |
+
+When nothing is filled in:
+
+- **No result starts with the typed text.** Only case is ignored. The typed characters stay in the input, so "cot" is never finished from "Côté" (that would show "coté"), and "tremblay" or "Tremblay, M" never complete "Marie Tremblay". Those results are still in the list.
+- **The input changed while results loaded.** A suggestion is only filled in if the input still holds exactly the searched text, with the caret at the end and focus in the input.
+- **Text is being composed** (IME, dead keys).
+- **The user is already moving through the list** with the arrow keys.
+
+Screen readers do not announce selected text consistently, so the suggestion also goes to the live region with the result count, for example "3 results available. Marie Tremblay, Advisor 11 suggested. Press Enter to accept." The keyboard instructions say how suggestions work.
+
+**Speech input.** Dictation software can mix dictated text with a suggestion. This is why the mode is off by default; prefer `List` where many users dictate.
 
 ## Events
 
@@ -263,15 +292,16 @@ WCAG conformance is claimed for a whole page, not a component. This component is
 | 2.3.3 Animation from Interactions | AAA | No animation or transitions | Stylesheet |
 | 2.4.7, 2.4.12, 2.4.13 Focus visible, not obscured, appearance | AA / AAA | GCDS focus ring; the list opens above when there is no room below, so it never covers the input | e2e |
 | 2.5.5 Target Size (Enhanced) | AAA | Options, input and clear button are at least 44 by 44 CSS px | e2e |
-| 3.2.2, 3.2.5 Change on Request | AAA | Arrowing never selects; nothing submits or navigates by itself | e2e |
+| 3.2.2, 3.2.5 Change on Request | AAA | Arrowing never selects; an inline suggestion is never a value until `Enter`; nothing submits or navigates by itself | e2e |
+| 1.4.6 Contrast (selected text) | AAA | An inline suggestion is shown as selected text, styled #fff on #333 (12.6:1); forced colours keep the system pair | e2e measures the computed `::selection` colours (axe cannot) |
 | 3.3.1, 3.3.3 Error identification and suggestion | A / AA | Inline message naming the fix, plus an error-summary entry naming the field | e2e |
 | 3.3.5 Help | AAA | Hint text and keyboard instructions via `aria-describedby` | Tag helper tests |
 | 3.3.6 Error Prevention (All) | AAA | A selection can always be reviewed, changed or cleared before submit | e2e |
-| 4.1.3 Status Messages | AA | Loading, result counts, no results, the chosen option and errors go to a polite live region | e2e |
+| 4.1.3 Status Messages | AA | Loading, result counts, no results, the chosen option, the inline suggestion and errors go to a polite live region | e2e |
 
-Checked automatically: axe with the `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` and `wcag2aaa` rule sets, in English and French, with the list closed, open with an active option, showing no results, invalid, and with a selection. Zero violations.
+Checked automatically: axe with the `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` and `wcag2aaa` rule sets, in English and French, with the list closed, open with an active option, showing no results, invalid, and with a selection, and in `InlineWithList` mode with a suggestion showing and accepted. Zero violations.
 
-**Not yet done:** a manual pass with NVDA, JAWS and VoiceOver. Automated rules cannot establish AAA, and combobox announcements differ between screen readers. Do this before relying on the component in production.
+**Not yet done:** a manual pass with NVDA, JAWS and VoiceOver, in both modes. Automated rules cannot establish AAA, and combobox announcements differ between screen readers. Do this before relying on the component in production.
 
 ## Localization
 
@@ -302,6 +332,7 @@ Test data comes from Faker: [Bogus](https://github.com/bchavez/Bogus) in C# and 
 ## Known limits
 
 - Single selection only. For multiple selections use `fdcp-searchable-select`.
+- `InlineWithList` only suggests results whose text starts with what was typed, ignoring case only. There is no inline-only mode.
 - Every option has the same height. Text that does not fit on one line is cut with an ellipsis; the full text is still in the accessible name.
 - Assistive technology sees only the rendered rows. Position in the full list comes from `aria-setsize` and `aria-posinset`.
 - The list holds at most `max-results` rows per term; users narrow further by typing.

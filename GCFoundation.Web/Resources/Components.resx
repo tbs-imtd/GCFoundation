@@ -2630,4 +2630,19 @@
   <data name="Autocomplete_Sample_Bound_Hint" xml:space="preserve">
     <value>The person who approves this employee's leave and overtime.</value>
   </data>
+  <data name="Autocomplete_Properties_Mode" xml:space="preserve">
+    <value>How suggestions are shown. &lt;code&gt;List&lt;/code&gt; shows them in a list. &lt;code&gt;InlineWithList&lt;/code&gt; also fills the first result that starts with the typed text into the input, as selected text.</value>
+  </data>
+  <data name="Autocomplete_Inline_Anchor" xml:space="preserve">
+    <value>inline-with-list</value>
+  </data>
+  <data name="Autocomplete_Inline_Title" xml:space="preserve">
+    <value>Suggestion in the input, with the list</value>
+  </data>
+  <data name="Autocomplete_Inline_Text" xml:space="preserve">
+    <value>&lt;gcds-text&gt;The first result that starts with the typed text is filled into the input as selected text. Enter accepts it; typing, Backspace, Tab or Escape discards it. Nothing is submitted until a result is accepted. Results that match elsewhere in the text, or only when accents are ignored, appear in the list without a suggestion.&lt;/gcds-text&gt;</value>
+  </data>
+  <data name="Autocomplete_Sample_Colleague_Label" xml:space="preserve">
+    <value>Colleague</value>
+  </data>
 </root>

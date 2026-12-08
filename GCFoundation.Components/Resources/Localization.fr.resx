@@ -317,4 +317,11 @@
   <data name="Autocomplete_Instructions" xml:space="preserve">
     <value>Saisissez du texte pour lancer la recherche. Utilisez les flèches vers le haut et vers le bas pour parcourir les résultats et la touche Entrée pour sélectionner.</value>
   </data>
+  <data name="Autocomplete_Suggestion" xml:space="preserve">
+    <value>Suggestion : {0}. Appuyez sur Entrée pour accepter.</value>
+    <comment>{0} is the text of the suggestion filled into the input.</comment>
+  </data>
+  <data name="Autocomplete_Instructions_Inline" xml:space="preserve">
+    <value>Saisissez du texte pour lancer la recherche. Le premier résultat qui commence par votre texte peut être proposé dans le champ : appuyez sur Entrée pour l’accepter ou continuez à saisir pour l’ignorer. Utilisez les flèches vers le haut et vers le bas pour parcourir les résultats et la touche Entrée pour sélectionner.</value>
+  </data>
 </root>

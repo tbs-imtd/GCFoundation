@@ -191,6 +191,29 @@ function fdcpAutocompleteNormalizeResult(raw, maxResults = 1000) {
     return { items, total: Math.min(Math.floor(total), maxResults) };
 }
 
+/**
+ * Index of the first item whose text starts with what was typed and goes on past it, or -1.
+ * Only case is ignored. Accents and word order are not, because the typed characters stay in the input:
+ * finishing "cot" from "Côté" would display "coté", text that is in neither the input nor the source.
+ */
+function fdcpAutocompleteInlineMatch(items, typed) {
+    const wanted = String(typed == null ? '' : typed).toLowerCase();
+
+    if (wanted.trim() === '') {
+        return -1;
+    }
+
+    for (let index = 0; index < items.length; index += 1) {
+        const text = items[index] ? items[index].text : '';
+
+        if (text.length > wanted.length && text.slice(0, wanted.length).toLowerCase() === wanted) {
+            return index;
+        }
+    }
+
+    return -1;
+}
+
 class FDCPAutocomplete {
     constructor(element) {
         this.element = element;
@@ -224,6 +247,8 @@ class FDCPAutocomplete {
         this.cacheEnabled = data.cache !== 'false';
         this.lang = element.getAttribute('lang') || document.documentElement.lang || 'en';
         this.isRequired = data.required === 'true';
+        // 'both' also fills the first result that starts with the typed text into the input, as selected text.
+        this.inlineEnabled = data.mode === 'both';
         this.overscan = 5;
 
         this.text = {
@@ -234,6 +259,7 @@ class FDCPAutocomplete {
             minLength: data.minLengthText || '',
             loadError: data.loadErrorText || 'Unable to load results. Please try again.',
             selected: data.selectedAnnouncementText || '{0} selected',
+            suggestion: data.suggestionText || '{0} suggested. Press Enter to accept.',
             required: data.requiredMessage || 'This field is required.',
             requiredSummary: data.requiredSummaryMessage || data.requiredMessage || 'This field is required.',
             invalid: data.invalidMessage || 'Select an option from the list.',
@@ -253,6 +279,10 @@ class FDCPAutocomplete {
         this.term = '';
         this.activeIndex = -1;
         this.pendingActive = -1;
+        /** The suggestion filled into the input: { typed, full }, or null. */
+        this.inline = null;
+        this.lastInputWasDelete = false;
+        this.composing = false;
         this.rowHeight = 0;
         this.sequence = 0;
         this.controller = null;
@@ -279,7 +309,9 @@ class FDCPAutocomplete {
     }
 
     bindEvents() {
-        this.input.addEventListener('input', () => this.handleInput());
+        this.input.addEventListener('input', event => this.handleInput(event));
+        this.input.addEventListener('compositionstart', () => { this.composing = true; });
+        this.input.addEventListener('compositionend', () => { this.composing = false; });
         this.input.addEventListener('keydown', event => this.handleKeydown(event));
 
         // Keep focus in the input while the pointer is used inside the panel.
@@ -366,8 +398,18 @@ class FDCPAutocomplete {
         });
     }
 
-    handleInput() {
+    handleInput(event) {
         const term = this.input.value.trim();
+
+        // Whatever is in the input now is the user's own text: typing replaced or deleted the suggestion.
+        this.forgetSuggestion();
+        // After a deletion nothing is filled in, or the suggestion would come straight back.
+        this.lastInputWasDelete = Boolean(event && typeof event.inputType === 'string' && event.inputType.startsWith('delete'));
+
+        if (this.inlineEnabled) {
+            // The suggestion made an option active. It was for the old text, so Enter must not pick it now.
+            this.clearActive();
+        }
 
         if (this.selectedText !== null && this.input.value !== this.selectedText) {
             this.setValue(null);
@@ -484,7 +526,12 @@ class FDCPAutocomplete {
             }
 
             if (skip === 0) {
-                this.announce(this.resultCountText());
+                // No suggestion once the user is moving through the list with the arrow keys.
+                const suggested = this.activeIndex < 0 ? this.suggest(this.term) : null;
+
+                this.announce(suggested
+                    ? `${this.resultCountText()}. ${this.text.suggestion.replace('{0}', this.optionLabel(suggested))}`
+                    : this.resultCountText());
             }
         }
 
@@ -503,6 +550,90 @@ class FDCPAutocomplete {
             this.controller.abort();
             this.controller = null;
         }
+    }
+
+    /* ---------- Inline suggestion ---------- */
+
+    /**
+     * Fills the first result that starts with the typed text into the input, with the added part selected, and makes
+     * that option active so Enter picks it. Nothing is submitted until then. Returns the item, or null when nothing
+     * was filled in.
+     */
+    suggest(term) {
+        const typed = this.input.value;
+        const caretAtEnd = this.input.selectionStart === typed.length && this.input.selectionEnd === typed.length;
+
+        // The input must still hold exactly what was searched, with the caret at the end: results arrive after the
+        // debounce and the request, and the user may have typed, deleted or moved since.
+        if (!this.inlineEnabled || this.lastInputWasDelete || this.composing || this.selectedText !== null
+            || document.activeElement !== this.input || typed.trim() !== term || !caretAtEnd) {
+            return null;
+        }
+
+        const index = fdcpAutocompleteInlineMatch(this.items, typed);
+
+        if (index < 0) {
+            return null;
+        }
+
+        const item = this.items[index];
+        // The user's characters are kept as typed; only the rest of the item's text is added.
+        const full = typed + item.text.slice(typed.length);
+
+        this.input.value = full;
+        this.input.setSelectionRange(typed.length, full.length);
+        this.inline = { typed, full };
+        this.setActive(index);
+        return item;
+    }
+
+    /** True while the suggestion is still in the input and still selected, so it can be told apart from typed text. */
+    hasSuggestion() {
+        return this.inline !== null
+            && this.input.value === this.inline.full
+            && this.input.selectionStart === this.inline.typed.length
+            && this.input.selectionEnd === this.inline.full.length;
+    }
+
+    /** What the user typed, without a suggestion that is still pending. */
+    typedText() {
+        return this.hasSuggestion() ? this.inline.typed : this.input.value;
+    }
+
+    /**
+     * Takes a pending suggestion back out of the input. If the user moved the caret into it or clicked in the text,
+     * the selection is gone and the text is theirs to edit, so it is left alone.
+     */
+    dropSuggestion() {
+        if (this.hasSuggestion()) {
+            this.input.value = this.inline.typed;
+        }
+
+        this.forgetSuggestion();
+    }
+
+    /** Forgets the suggestion, and its "Press Enter to accept" text, so the live region never offers one that is gone. */
+    forgetSuggestion() {
+        if (this.inline === null) {
+            return;
+        }
+
+        this.inline = null;
+        window.clearTimeout(this.statusTimer);
+
+        if (this.status) {
+            this.status.textContent = '';
+        }
+    }
+
+    clearActive() {
+        if (this.activeIndex < 0) {
+            return;
+        }
+
+        this.activeIndex = -1;
+        this.input.removeAttribute('aria-activedescendant');
+        this.render();
     }
 
     resetResults() {
@@ -549,6 +680,7 @@ class FDCPAutocomplete {
 
     /** Closes the list and cancels lookups in flight, so late results cannot reopen it. */
     dismiss() {
+        this.dropSuggestion();
         window.clearTimeout(this.debounceTimer);
         this.abort();
         this.listbox.removeAttribute('aria-busy');
@@ -825,6 +957,13 @@ class FDCPAutocomplete {
         }
 
         const listOpen = this.isOpen() && !this.listbox.hidden && this.total > 0;
+        const navigates = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'].includes(event.key)
+            || (event.ctrlKey && (event.key === 'Home' || event.key === 'End'));
+
+        if (navigates) {
+            // Moving through the list is a choice to pick from it: the input goes back to the typed text.
+            this.dropSuggestion();
+        }
 
         switch (event.key) {
             case 'ArrowDown':
@@ -887,7 +1026,7 @@ class FDCPAutocomplete {
 
     /** Opens the list for the current text; `activeIndex` of -1 leaves no option active. */
     reopen(activeIndex) {
-        const term = this.input.value.trim();
+        const term = this.typedText().trim();
 
         if (term.length < this.minLength) {
             if (term.length > 0) {
@@ -931,6 +1070,7 @@ class FDCPAutocomplete {
             return;
         }
 
+        this.inline = null;
         this.input.value = item.text;
         this.setValue(item);
         this.close();
@@ -961,6 +1101,7 @@ class FDCPAutocomplete {
     clear() {
         // Move focus before the clear button is hidden, so focus never falls out of the component.
         this.input.focus();
+        this.inline = null;
         window.clearTimeout(this.debounceTimer);
         this.abort();
         this.resetResults();
@@ -976,6 +1117,7 @@ class FDCPAutocomplete {
         this.abort();
         this.resetResults();
         this.close();
+        this.inline = null;
         this.input.value = this.initialText;
         this.valueInput.value = this.initialValue;
         this.selectedText = this.initialValue ? this.initialText : null;
@@ -1077,6 +1219,7 @@ if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         FDCPAutocomplete,
         FDCPAutocompleteCache,
+        fdcpAutocompleteInlineMatch,
         fdcpAutocompleteWindow,
         fdcpAutocompleteScrollTopForIndex,
         fdcpAutocompleteNormalizeResult

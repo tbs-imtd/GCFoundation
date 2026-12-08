@@ -912,6 +912,7 @@ namespace GCFoundation.Web.Controllers
                 new ComponentPropertyViewModel() { Name = "hint", DataType = "string", Description = Resources.Components.Autocomplete_Properties_Hint },
                 new ComponentPropertyViewModel() { Name = "required", DataType = "bool", Description = Resources.Components.Autocomplete_Properties_Required },
                 new ComponentPropertyViewModel() { Name = "placeholder", DataType = "string", Description = Resources.Components.Autocomplete_Properties_Placeholder },
+                new ComponentPropertyViewModel() { Name = "mode", DataType = "FDCPAutocompleteMode", DefaultValue = "List", Description = Resources.Components.Autocomplete_Properties_Mode },
                 new ComponentPropertyViewModel() { Name = "query-param", DataType = "string", DefaultValue = "q", Description = Resources.Components.Autocomplete_Properties_QueryParam },
                 new ComponentPropertyViewModel() { Name = "min-length", DataType = "int", DefaultValue = "2", Description = Resources.Components.Autocomplete_Properties_MinLength },
                 new ComponentPropertyViewModel() { Name = "debounce", DataType = "int", DefaultValue = "250", Description = Resources.Components.Autocomplete_Properties_Debounce },
@@ -920,13 +921,14 @@ namespace GCFoundation.Web.Controllers
                 new ComponentPropertyViewModel() { Name = "cache", DataType = "bool", DefaultValue = "true", Description = Resources.Components.Autocomplete_Properties_Cache },
                 new ComponentPropertyViewModel() { Name = "cache-ttl", DataType = "int", DefaultValue = "300", Description = Resources.Components.Autocomplete_Properties_CacheTtl },
                 new ComponentPropertyViewModel() { Name = "cache-size", DataType = "int", DefaultValue = "50", Description = Resources.Components.Autocomplete_Properties_CacheSize },
-                new ComponentPropertyViewModel() { Name = "loading-text, no-results-text, one-result-text, multiple-results-text, min-length-text, load-error-text, clear-text, instructions-text", DataType = "string", Description = Resources.Components.Autocomplete_Properties_Texts }
+                new ComponentPropertyViewModel() { Name = "loading-text, no-results-text, one-result-text, multiple-results-text, min-length-text, load-error-text, selected-announcement-text, suggestion-text, clear-text, instructions-text", DataType = "string", Description = Resources.Components.Autocomplete_Properties_Texts }
             };
             vm.SampleCodeSections = new List<ComponentSampleCodeSectionViewModel>()
             {
                 new ComponentSampleCodeSectionViewModel() { Id = Resources.Components.Autocomplete_Basic_Anchor, PartialViewName = "Autocomplete/_Basic", Title = Resources.Components.Autocomplete_Basic_Title },
                 new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Autocomplete_Preselected_Text, Id = Resources.Components.Autocomplete_Preselected_Anchor, PartialViewName = "Autocomplete/_Preselected", Title = Resources.Components.Autocomplete_Preselected_Title },
                 new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Autocomplete_Required_Text, Id = Resources.Components.Autocomplete_Required_Anchor, PartialViewName = "Autocomplete/_Required", Title = Resources.Components.Autocomplete_Required_Title },
+                new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Autocomplete_Inline_Text, Id = Resources.Components.Autocomplete_Inline_Anchor, PartialViewName = "Autocomplete/_InlineWithList", Title = Resources.Components.Autocomplete_Inline_Title },
                 new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Autocomplete_Bound_Text, Id = Resources.Components.Autocomplete_Bound_Anchor, PartialViewName = "Autocomplete/_Bound", Title = Resources.Components.Autocomplete_Bound_Title },
                 new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Autocomplete_AllProperties_Text, Id = Resources.Components.Autocomplete_AllProperties_Anchor, PartialViewName = "Autocomplete/_AllProperties", Title = Resources.Components.Autocomplete_AllProperties_Title },
                 new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Autocomplete_LargeDataset_Text, Id = Resources.Components.Autocomplete_LargeDataset_Anchor, PartialViewName = "Autocomplete/_LargeDataset", Title = Resources.Components.Autocomplete_LargeDataset_Title },

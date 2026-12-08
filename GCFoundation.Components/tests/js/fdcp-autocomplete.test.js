@@ -6,6 +6,7 @@ import { PAYLOADS, fakePeople, loadComponent, seededFaker } from './helpers.js';
 const {
     FDCPAutocomplete,
     FDCPAutocompleteCache,
+    fdcpAutocompleteInlineMatch,
     fdcpAutocompleteWindow,
     fdcpAutocompleteScrollTopForIndex,
     fdcpAutocompleteNormalizeResult
@@ -444,3 +445,58 @@ test('data source: a failed response rejects', () =>
     withMockedFetch({ ok: false, status: 500 }, async () => {
         await assert.rejects(FDCPAutocomplete.prototype.fetchFromSource.call(source('/api'), request), /500/);
     }));
+
+/* ---------- Inline suggestion matching ---------- */
+
+const item = text => ({ value: text, text });
+
+test('inline match: first item that starts with the typed text, ignoring case', () => {
+    const items = [item('Omar Roy'), item('Marie Tremblay'), item('Mark Smith')];
+
+    assert.equal(fdcpAutocompleteInlineMatch(items, 'mar'), 1);
+    assert.equal(fdcpAutocompleteInlineMatch(items, 'MARK'), 2);
+    assert.equal(fdcpAutocompleteInlineMatch(items, 'Marie T'), 1);
+});
+
+test('inline match: accents are never ignored, so typed characters are never rewritten', () => {
+    const items = [item('Côté, Zoé'), item('Cote Street')];
+
+    // "cot" + the rest of "Côté, Zoé" would display "coté, Zoé".
+    assert.equal(fdcpAutocompleteInlineMatch(items, 'cot'), 1);
+    assert.equal(fdcpAutocompleteInlineMatch([item('Côté, Zoé')], 'cot'), -1);
+    assert.equal(fdcpAutocompleteInlineMatch([item('Côté, Zoé')], 'cô'), 0);
+    assert.equal(fdcpAutocompleteInlineMatch([item('Œuvre')], 'oe'), -1);
+});
+
+test('inline match: nothing for matches inside the text or in another word order', () => {
+    const items = [item('Marie Tremblay')];
+
+    assert.equal(fdcpAutocompleteInlineMatch(items, 'tremblay'), -1);
+    assert.equal(fdcpAutocompleteInlineMatch(items, 'Tremblay, M'), -1);
+});
+
+test('inline match: nothing to add when the text is already complete, empty or blank', () => {
+    const items = [item('Roy')];
+
+    assert.equal(fdcpAutocompleteInlineMatch(items, 'roy'), -1);
+    assert.equal(fdcpAutocompleteInlineMatch(items, ''), -1);
+    assert.equal(fdcpAutocompleteInlineMatch(items, '   '), -1);
+    assert.equal(fdcpAutocompleteInlineMatch(items, null), -1);
+    assert.equal(fdcpAutocompleteInlineMatch([], 'ro'), -1);
+});
+
+test('inline match: skips rows that have not loaded and keeps the typed text as a prefix of the result', () => {
+    const people = fakePeople(200);
+    const sparse = [undefined, ...people];
+
+    for (const person of people.slice(0, 50)) {
+        const typed = person.text.slice(0, 3).toUpperCase();
+        const index = fdcpAutocompleteInlineMatch(sparse, typed);
+
+        assert.ok(index >= 1, `a match for ${typed}`);
+        // What the input would show: the typed characters, then the rest of the item.
+        const shown = typed + sparse[index].text.slice(typed.length);
+        assert.ok(shown.startsWith(typed));
+        assert.equal(shown.toLowerCase(), sparse[index].text.toLowerCase());
+    }
+});

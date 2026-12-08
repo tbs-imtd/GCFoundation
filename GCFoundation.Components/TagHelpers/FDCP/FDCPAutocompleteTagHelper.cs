@@ -1,3 +1,4 @@
+using GCFoundation.Components.Enums;
 using GCFoundation.Components.Resources;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using System.Globalization;
@@ -36,6 +37,11 @@ namespace GCFoundation.Components.TagHelpers.FDCP
         /// Text displayed for the current value, so an existing selection can be shown without calling the data source.
         /// </summary>
         public string? SelectedText { get; set; }
+
+        /// <summary>
+        /// How suggestions are presented: in a list only, or in a list with the first match also filled into the input.
+        /// </summary>
+        public FDCPAutocompleteMode Mode { get; set; } = FDCPAutocompleteMode.List;
 
         /// <summary>
         /// Name of the query-string parameter that carries the search term.
@@ -118,6 +124,12 @@ namespace GCFoundation.Components.TagHelpers.FDCP
         public string? SelectedAnnouncementText { get; set; }
 
         /// <summary>
+        /// Overrides the localized text announced to screen readers when a suggestion is filled into the input. Use <c>{0}</c> for the suggestion text.
+        /// Only used when <see cref="Mode"/> is <see cref="FDCPAutocompleteMode.InlineWithList"/>.
+        /// </summary>
+        public string? SuggestionText { get; set; }
+
+        /// <summary>
         /// Overrides the localized accessible name of the clear button.
         /// </summary>
         public string? ClearText { get; set; }
@@ -148,6 +160,10 @@ namespace GCFoundation.Components.TagHelpers.FDCP
             int pageSize = Math.Max(1, PageSize);
             int maxResults = Math.Max(pageSize, MaxResults);
 
+            bool inline = Mode == FDCPAutocompleteMode.InlineWithList;
+            // The same token is the aria-autocomplete value and the script's mode.
+            string mode = inline ? "both" : "list";
+
             string componentId = SanitizeId(field.Id);
             string labelId = $"{componentId}_label";
             string inputId = $"{componentId}_input";
@@ -172,6 +188,7 @@ namespace GCFoundation.Components.TagHelpers.FDCP
             output.Attributes.SetAttribute("lang", Lang.ToString());
             output.Attributes.SetAttribute("data-fdcp-autocomplete", string.Empty);
             output.Attributes.SetAttribute("data-src", Src);
+            output.Attributes.SetAttribute("data-mode", mode);
             output.Attributes.SetAttribute("data-query-param", QueryParam);
             output.Attributes.SetAttribute("data-min-length", Invariant(minLength));
             output.Attributes.SetAttribute("data-debounce", Invariant(Math.Max(0, Debounce)));
@@ -188,6 +205,11 @@ namespace GCFoundation.Components.TagHelpers.FDCP
             output.Attributes.SetAttribute("data-min-length-text", minLengthText);
             output.Attributes.SetAttribute("data-load-error-text", LoadErrorText ?? Localization.Autocomplete_LoadError);
             output.Attributes.SetAttribute("data-selected-announcement-text", SelectedAnnouncementText ?? Localization.Autocomplete_Selected);
+            if (inline)
+            {
+                output.Attributes.SetAttribute("data-suggestion-text", SuggestionText ?? Localization.Autocomplete_Suggestion);
+            }
+
             output.Attributes.SetAttribute("data-required-message", GCFoundation.Components.Resources.Validation.Field_Required_Generic);
             output.Attributes.SetAttribute("data-required-summary-message", requiredSummary);
             output.Attributes.SetAttribute("data-invalid-message", GCFoundation.Components.Resources.Validation.Autocomplete_InvalidSelection);
@@ -232,7 +254,7 @@ namespace GCFoundation.Components.TagHelpers.FDCP
                    class=""fdcp-autocomplete__input""
                    id=""{Encode(inputId)}""
                    role=""combobox""
-                   aria-autocomplete=""list""
+                   aria-autocomplete=""{mode}""
                    aria-expanded=""false""
                    aria-controls=""{Encode(listboxId)}""
                    aria-describedby=""{Encode(string.Join(" ", describedBy))}""
@@ -256,7 +278,7 @@ namespace GCFoundation.Components.TagHelpers.FDCP
                    value=""{Encode(selectedValue)}""
                    data-fdcp-autocomplete-value{disabled} />");
 
-            sb.AppendLine(CultureInfo.InvariantCulture, $"<span class=\"fdcp-autocomplete__visually-hidden\" id=\"{Encode(instructionsId)}\">{Encode(InstructionsText ?? Localization.Autocomplete_Instructions)}</span>");
+            sb.AppendLine(CultureInfo.InvariantCulture, $"<span class=\"fdcp-autocomplete__visually-hidden\" id=\"{Encode(instructionsId)}\">{Encode(InstructionsText ?? (inline ? Localization.Autocomplete_Instructions_Inline : Localization.Autocomplete_Instructions))}</span>");
             sb.AppendLine(CultureInfo.InvariantCulture, $"<div class=\"fdcp-autocomplete__visually-hidden\" id=\"{Encode(statusId)}\" aria-live=\"polite\" aria-atomic=\"true\" data-fdcp-autocomplete-status></div>");
 
             output.Content.SetHtmlContent(sb.ToString());
