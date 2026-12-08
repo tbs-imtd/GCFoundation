@@ -368,6 +368,8 @@ FodyWeavers.xsd
 # Playwright E2E artifacts and local env (do not commit test outputs)
 e2e/playwright-report/
 e2e/test-artifacts/
+e2e/playwright-report-nvda/
+e2e/test-artifacts-nvda/
 e2e/test-results/
 e2e/.eslintcache
 e2e/.env
