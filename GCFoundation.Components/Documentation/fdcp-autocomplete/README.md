@@ -60,15 +60,17 @@ Nothing to add to the layout. The script is not in `foundation.min.js`; instead 
 
 - The file is requested from the folder `foundation.min.js` came from, so virtual directories work.
 - Its URL carries a hash of its content (`?v=...`), so browsers fetch it again only after it changes.
-- It is a same-origin script, so the default `script-src 'self'` policy allows it. No nonce or CSP change is needed.
+- It is a same-origin script, so the default `script-src 'self'` policy allows it. Under a nonce-only policy it is given the nonce `foundation.min.js` carries. No CSP change is needed.
 - The styles stay in `foundation.min.css` (about 5 KB), so the field never renders unstyled while the script loads.
 
-Because the script now arrives after `foundation.min.js`, page code must not use `window.FDCPAutocomplete` straight away. Listen for `fdcp-autocomplete:ready` (see [Events](#events)), which works whatever order the scripts load in, or wait for the loader:
+Because the script now arrives after `foundation.min.js`, page code must not use `window.FDCPAutocomplete` straight away. Listen for `fdcp-autocomplete:ready` (see [Events](#events)), or wait for the loader:
 
 ```js
 await window.FDCPLazy.load('autocomplete');
 // window.FDCPAutocomplete is defined from here.
 ```
+
+A listener added after a component is set up misses its event. If your script may run late, check `element.FDCPAutocompleteInstance` first.
 
 `FDCPLazy.load` is also how to bring the script in for markup added to the page later, for example a partial fetched with `fetch()`. Components already on the page when the script arrives are set up automatically; for markup added after that, call `new FDCPAutocomplete(element)` yourself. Calling `load` again returns the same promise; after a network failure it tries again.
 
@@ -84,13 +86,13 @@ await window.FDCPLazy.load('autocomplete');
 | `required` | `bool` | from `[Required]` | Whether a selection is required. |
 | `disabled` | `bool` | `false` | Disables the control; nothing is submitted. |
 | `value` | `string` | model value | Current value. |
-| `selected-text` | `string` | the value | Text shown for the current value. Lets an edit form show the saved selection without a lookup. |
+| `selected-text` | `string` | the value | Text shown for the current value. Lets an edit form show the saved selection without a lookup. Set it whenever there is a value: without it the input shows the value itself, such as an employee ID. |
 | `placeholder` | `string` | | Placeholder text. |
 | `mode` | `FDCPAutocompleteMode` | `List` | `List` shows suggestions in a list. `InlineWithList` also fills the first result that starts with the typed text into the input. See [Suggestion in the input](#suggestion-in-the-input-inlinewithlist). |
 | `query-param` | `string` | `q` | Query-string name for the search term. |
 | `min-length` | `int` | `2` | Characters required before a lookup. |
 | `debounce` | `int` | `250` | Milliseconds to wait after the last keystroke. |
-| `page-size` | `int` | `50` | Records requested per call. |
+| `page-size` | `int` | `50` | Records requested per call, at most 100. |
 | `max-results` | `int` | `1000` | Most records the list will load for one term. |
 | `cache` | `bool` | `true` | Cache pages of results in memory. |
 | `cache-ttl` | `int` | `300` | Seconds a cached page stays valid. |
@@ -121,7 +123,8 @@ Response:
 - `total` is the number of matches across all pages. `items` is the requested page.
 - `description` is optional. Use it to tell apart items with the same text.
 - A bare array `[{...}]` is also accepted and treated as the only page.
-- Items missing `value` or `text` are dropped. Text longer than 500 characters is cut.
+- Return `take` items unless fewer remain. A shorter page is read as the end of the results, so a source that caps `take` below `page-size` cuts the list short.
+- Items missing `value` or `text`, or with a `value` longer than 500 characters, are shown as disabled rows in their place, so later rows keep their positions. Text and descriptions longer than 500 characters are cut.
 
 `GCFoundation.Components.Models` has matching records, so an endpoint can be this short:
 

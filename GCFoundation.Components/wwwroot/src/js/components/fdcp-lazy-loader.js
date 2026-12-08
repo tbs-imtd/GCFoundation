@@ -3,7 +3,8 @@
  *
  * Each entry is built to its own file next to foundation.min.js (see paths.js.lazy in gulpfile.js) instead of
  * being bundled. When the page has an element that matches the selector, the file is added as a normal
- * same-origin script, so the default "script-src 'self'" policy covers it and no nonce is needed.
+ * same-origin script, so the default "script-src 'self'" policy covers it. If foundation.min.js carries a nonce, the
+ * same nonce is copied over, so a nonce-only policy covers it as well.
  * The build replaces each version placeholder with a hash of the file, so browsers fetch it again only when it changes.
  *
  * Scripts that need a component should listen for its ready event (for example "fdcp-autocomplete:ready"),
@@ -53,6 +54,12 @@
                 script.src = scriptUrl(component);
                 script.async = false;
                 script.setAttribute('data-fdcp-lazy', name);
+
+                // Under a nonce-only policy (no 'self'), the nonce foundation.min.js was allowed with lets this file in too.
+                if (bundle && bundle.nonce) {
+                    script.nonce = bundle.nonce;
+                }
+
                 script.addEventListener('load', () => resolve());
                 script.addEventListener('error', () => {
                     // Allow a later call to try again, for example after a network blip.

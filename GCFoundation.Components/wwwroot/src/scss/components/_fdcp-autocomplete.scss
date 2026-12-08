@@ -199,6 +199,11 @@
             color: var(--gcds-text-secondary, #43474e);
             cursor: progress;
         }
+
+        // A record the data source sent without usable text or value: it holds its place but cannot be chosen.
+        &--disabled {
+            cursor: default;
+        }
     }
 
     &__option-text,

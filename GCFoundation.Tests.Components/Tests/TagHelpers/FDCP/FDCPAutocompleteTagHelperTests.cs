@@ -298,6 +298,31 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
             Assert.Equal("1", output.Attributes["data-cache-size"].Value?.ToString());
         }
 
+        [Theory]
+        [InlineData(200)]
+        [InlineData(int.MaxValue)]
+        public async Task ProcessAsync_PageSizeAboveMaximum_IsCapped(int pageSize)
+        {
+            // A source that caps take returns a short page, which the script reads as the end of the results.
+            var output = CreateOutput();
+            var tagHelper = new FDCPAutocompleteTagHelper { Name = "employee", Label = "Employee", Src = "/api", PageSize = pageSize };
+
+            await tagHelper.ProcessAsync(_context, output);
+
+            Assert.Equal(FDCPAutocompleteTagHelper.MaxPageSize.ToString(CultureInfo.InvariantCulture), output.Attributes["data-page-size"].Value?.ToString());
+        }
+
+        [Fact]
+        public async Task ProcessAsync_MinLengthTextWithOtherBraces_DoesNotThrow()
+        {
+            var output = CreateOutput();
+            var tagHelper = new FDCPAutocompleteTagHelper { Name = "employee", Label = "Employee", Src = "/api", MinLengthText = "Type {0} letters {name}" };
+
+            await tagHelper.ProcessAsync(_context, output);
+
+            Assert.Equal("Type 2 letters {name}", output.Attributes["data-min-length-text"].Value?.ToString());
+        }
+
         [Fact]
         public async Task ProcessAsync_English_PassesLocalizedTextToScript()
         {

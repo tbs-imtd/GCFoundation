@@ -2744,7 +2744,7 @@
     <value>Texte de l'étiquette. Remplace le nom d'affichage du modèle.</value>
   </data>
   <data name="Autocomplete_Properties_SelectedText" xml:space="preserve">
-    <value>Texte affiché pour la valeur actuelle, afin de montrer une sélection existante sans interroger la source de données.</value>
+    <value>Texte affiché pour la valeur actuelle, afin de montrer une sélection existante sans interroger la source de données. À fournir dès qu'il y a une valeur : sinon, le champ affiche la valeur elle-même.</value>
   </data>
   <data name="Autocomplete_Properties_Hint" xml:space="preserve">
     <value>Texte d'indice affiché sous l'étiquette.</value>
@@ -2765,7 +2765,7 @@
     <value>Délai en millisecondes entre la dernière frappe et l'appel à la source de données.</value>
   </data>
   <data name="Autocomplete_Properties_PageSize" xml:space="preserve">
-    <value>Nombre d'enregistrements demandés par appel. D'autres pages sont demandées à mesure que l'utilisateur parcourt la liste.</value>
+    <value>Nombre d'enregistrements demandés par appel, au plus 100. D'autres pages sont demandées à mesure que l'utilisateur parcourt la liste.</value>
   </data>
   <data name="Autocomplete_Properties_MaxResults" xml:space="preserve">
     <value>Nombre maximal d'enregistrements chargés dans la liste pour un terme recherché.</value>
