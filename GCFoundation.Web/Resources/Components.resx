@@ -544,7 +544,7 @@
     <value>Likert scale</value>
   </data>
   <data name="Index_LikertScale_Description" xml:space="preserve">
-    <value>Present radio options horizontally in responsive cards</value>
+    <value>Let users rate statements on a shared scale using responsive cards</value>
   </data>
   <data name="LikertScale_Basic_Index" xml:space="preserve">
     <value>Question 1 of 4</value>
@@ -568,57 +568,52 @@
     <value>Respondents should choose a clear positive or negative response without a neutral option, use a &lt;strong&gt;4-point scale&lt;/strong&gt;.</value>
   </data>
   <data name="LikertScale_WhenToUse_ThreePoint" xml:space="preserve">
-    <value>You need a quick, simple response with limited choices, such as Disagree, Neutral, or Agree, use a &lt;strong&gt;3-point scale&lt;/strong&gt;.</value>
+    <value>You need a quick, simple response with limited choices, such as &lt;em&gt;Disagree&lt;/em&gt;, &lt;em&gt;Neutral&lt;/em&gt;, or &lt;em&gt;Agree&lt;/em&gt;, use a &lt;strong&gt;3-point scale&lt;/strong&gt;.</value>
   </data>
   <data name="LikertScale_WhenNotToUse_FactualAnswer" xml:space="preserve">
     <value>The question has a &lt;strong&gt;factual answer&lt;/strong&gt;, such as age, department, or number of completed tasks.</value>
   </data>
-  <data name="LikertScale_Accessibility_Title" xml:space="preserve">
-    <value>Accessibility considerations</value>
+  <data name="LikertScale_Accessibility_Do_1" xml:space="preserve">
+    <value>Provide visible labels for all scale options.</value>
   </data>
-  <data name="LikertScale_Accessibility_Anchor" xml:space="preserve">
-    <value>accessibility-considerations</value>
+  <data name="LikertScale_Accessibility_Do_2" xml:space="preserve">
+    <value>Clearly identify required questions when applicable.</value>
   </data>
-  <data name="LikertScale_Accessibility_Intro" xml:space="preserve">
-    <value>The component must be accessible to all users, including people who use keyboards, screen readers, magnification, custom text spacing or touch devices.</value>
+  <data name="LikertScale_Accessibility_Do_3" xml:space="preserve">
+    <value>Keep content usable at 200% zoom.</value>
   </data>
-  <data name="LikertScale_Accessibility_Content_Title" xml:space="preserve">
-    <value>Content and placement</value>
+  <data name="LikertScale_Accessibility_Do_4" xml:space="preserve">
+    <value>Keep labels and helper text visible when text spacing is increased.</value>
   </data>
-  <data name="LikertScale_Accessibility_Content_Items" xml:space="preserve">
-    <value>&lt;li&gt;Display helper text and error messages near the question.&lt;/li&gt;
-&lt;li&gt;Clearly identify required questions when applicable.&lt;/li&gt;</value>
+  <data name="LikertScale_Accessibility_Do_5" xml:space="preserve">
+    <value>Meet minimum colour contrast requirements for text (4.5:1).</value>
   </data>
-  <data name="LikertScale_Accessibility_Meaning_Title" xml:space="preserve">
-    <value>Meaning and colour</value>
+  <data name="LikertScale_Accessibility_Do_6" xml:space="preserve">
+    <value>Give radio button indicators, borders, and error icons sufficient non-text contrast (3:1).</value>
   </data>
-  <data name="LikertScale_Accessibility_Meaning_Items" xml:space="preserve">
-    <value>&lt;li&gt;Do not rely on colour alone to indicate selected, unselected, error, or required states.&lt;/li&gt;
-&lt;li&gt;Provide visible labels for all scale options.&lt;/li&gt;</value>
+  <data name="LikertScale_Accessibility_Do_7" xml:space="preserve">
+    <value>Keep focus indicators clearly visible.</value>
   </data>
-  <data name="LikertScale_Accessibility_Zoom_Title" xml:space="preserve">
-    <value>Zoom, reflow and text spacing</value>
+  <data name="LikertScale_Accessibility_DoNot_1" xml:space="preserve">
+    <value>Rely on colour alone to indicate selected, unselected, error, or required states.</value>
   </data>
-  <data name="LikertScale_Accessibility_Zoom_Items" xml:space="preserve">
-    <value>&lt;li&gt;Content must remain usable at 200% zoom.&lt;/li&gt;
-&lt;li&gt;Options should reflow without horizontal scrolling where possible.&lt;/li&gt;
-&lt;li&gt;Labels and helper text must remain visible when text spacing is increased.&lt;/li&gt;
-&lt;li&gt;Radio buttons and labels should not overlap or become truncated.&lt;/li&gt;</value>
+  <data name="LikertScale_Accessibility_DoNot_2" xml:space="preserve">
+    <value>Let radio buttons and labels overlap or become truncated.</value>
   </data>
-  <data name="LikertScale_Accessibility_Contrast_Title" xml:space="preserve">
-    <value>Contrast and visual treatment</value>
+  <data name="LikertScale_UxBestPractices_1" xml:space="preserve">
+    <value>Display helper text and error messages near the question.</value>
   </data>
-  <data name="LikertScale_Accessibility_Contrast_Items" xml:space="preserve">
-    <value>&lt;li&gt;Text must meet minimum colour contrast requirements (4.5:1).&lt;/li&gt;
-&lt;li&gt;Radio button indicators, borders, and error icons must have sufficient non-text contrast (3:1).&lt;/li&gt;
-&lt;li&gt;Focus indicators must be clearly visible.&lt;/li&gt;
-&lt;li&gt;Error states should be visually distinguishable.&lt;/li&gt;</value>
+  <data name="LikertScale_UxBestPractices_2" xml:space="preserve">
+    <value>Let options reflow without horizontal scrolling where possible.</value>
+  </data>
+  <data name="LikertScale_UxBestPractices_3" xml:space="preserve">
+    <value>Make error states visually distinguishable.</value>
   </data>
   <data name="LikertScale_Properties_Disabled" xml:space="preserve">
     <value>Disables every radio option when set to true.</value>
   </data>
   <data name="LikertScale_Properties_For" xml:space="preserve">
-    <value>Binds the radio group to a model property and derives its name, value, legend, hint and validation metadata.</value>
+    <value>Binds the radio group to a model property and derives its name, value, legend, hint, and validation metadata.</value>
   </data>
   <data name="LikertScale_Properties_Hint" xml:space="preserve">
     <value>Provides supporting text displayed below the legend. Overrides the model metadata value.</value>
@@ -630,7 +625,7 @@
     <value>Provides optional index text displayed above the legend.</value>
   </data>
   <data name="LikertScale_Properties_Items" xml:space="preserve">
-    <value>Provides the radio options, including their text, values, selected state and disabled state.</value>
+    <value>Provides the radio options, including their text, values, selected state, and disabled state.</value>
   </data>
   <data name="LikertScale_Properties_Legend" xml:space="preserve">
     <value>Sets the radio group legend. Overrides the legend derived from model metadata.</value>
@@ -651,7 +646,7 @@
     <value>model-binding</value>
   </data>
   <data name="LikertScale_ModelBinding_Description" xml:space="preserve">
-    <value>Use model binding to derive the name, legend, hint and validation from model metadata.</value>
+    <value>Use model binding to derive the name, legend, hint, and validation from model metadata.</value>
   </data>
   <data name="LikertScale_ManualEntry_Title" xml:space="preserve">
     <value>Manual entry</value>
@@ -660,7 +655,7 @@
     <value>manual-entry</value>
   </data>
   <data name="LikertScale_ManualEntry_Description" xml:space="preserve">
-    <value>Provide the name, legend and hint directly when the radio group is not bound to a model property.</value>
+    <value>Provide the name, legend, and hint directly when the radio group is not bound to a model property.</value>
   </data>
   <data name="LikertScale_Basic_Legend" xml:space="preserve">
     <value>How satisfied are you with this service?</value>

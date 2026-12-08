@@ -3208,7 +3208,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Present radio options horizontally in responsive cards.
+        ///   Looks up a localized string similar to Let users rate statements on a shared scale using responsive cards.
         /// </summary>
         public static string Index_LikertScale_Description {
             get {
@@ -3415,101 +3415,83 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to accessibility-considerations.
+        ///   Looks up a localized string similar to Provide visible labels for all scale options..
         /// </summary>
-        public static string LikertScale_Accessibility_Anchor {
+        public static string LikertScale_Accessibility_Do_1 {
             get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Anchor", resourceCulture);
+                return ResourceManager.GetString("LikertScale_Accessibility_Do_1", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;li&gt;Display helper text and error messages near the question.&lt;/li&gt;....
+        ///   Looks up a localized string similar to Clearly identify required questions when applicable..
         /// </summary>
-        public static string LikertScale_Accessibility_Content_Items {
+        public static string LikertScale_Accessibility_Do_2 {
             get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Content_Items", resourceCulture);
+                return ResourceManager.GetString("LikertScale_Accessibility_Do_2", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Content and placement.
+        ///   Looks up a localized string similar to Keep content usable at 200% zoom..
         /// </summary>
-        public static string LikertScale_Accessibility_Content_Title {
+        public static string LikertScale_Accessibility_Do_3 {
             get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Content_Title", resourceCulture);
+                return ResourceManager.GetString("LikertScale_Accessibility_Do_3", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;li&gt;Text must meet minimum colour contrast requirements (4.5:1).&lt;/li&gt;....
+        ///   Looks up a localized string similar to Keep labels and helper text visible when text spacing is increased..
         /// </summary>
-        public static string LikertScale_Accessibility_Contrast_Items {
+        public static string LikertScale_Accessibility_Do_4 {
             get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Contrast_Items", resourceCulture);
+                return ResourceManager.GetString("LikertScale_Accessibility_Do_4", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Contrast and visual treatment.
+        ///   Looks up a localized string similar to Meet minimum colour contrast requirements for text (4.5:1)..
         /// </summary>
-        public static string LikertScale_Accessibility_Contrast_Title {
+        public static string LikertScale_Accessibility_Do_5 {
             get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Contrast_Title", resourceCulture);
+                return ResourceManager.GetString("LikertScale_Accessibility_Do_5", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The component must be accessible to all users, including people who use keyboards, screen readers, magnification, custom text spacing or touch devices..
+        ///   Looks up a localized string similar to Give radio button indicators, borders, and error icons sufficient non-text contrast (3:1)..
         /// </summary>
-        public static string LikertScale_Accessibility_Intro {
+        public static string LikertScale_Accessibility_Do_6 {
             get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Intro", resourceCulture);
+                return ResourceManager.GetString("LikertScale_Accessibility_Do_6", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;li&gt;Do not rely on colour alone to indicate selected, unselected, error, or required states.&lt;/li&gt;....
+        ///   Looks up a localized string similar to Keep focus indicators clearly visible..
         /// </summary>
-        public static string LikertScale_Accessibility_Meaning_Items {
+        public static string LikertScale_Accessibility_Do_7 {
             get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Meaning_Items", resourceCulture);
+                return ResourceManager.GetString("LikertScale_Accessibility_Do_7", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Meaning and colour.
+        ///   Looks up a localized string similar to Rely on colour alone to indicate selected, unselected, error, or required states..
         /// </summary>
-        public static string LikertScale_Accessibility_Meaning_Title {
+        public static string LikertScale_Accessibility_DoNot_1 {
             get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Meaning_Title", resourceCulture);
+                return ResourceManager.GetString("LikertScale_Accessibility_DoNot_1", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Accessibility considerations.
+        ///   Looks up a localized string similar to Let radio buttons and labels overlap or become truncated..
         /// </summary>
-        public static string LikertScale_Accessibility_Title {
+        public static string LikertScale_Accessibility_DoNot_2 {
             get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to &lt;li&gt;Content must remain usable at 200% zoom.&lt;/li&gt;....
-        /// </summary>
-        public static string LikertScale_Accessibility_Zoom_Items {
-            get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Zoom_Items", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Zoom, reflow and text spacing.
-        /// </summary>
-        public static string LikertScale_Accessibility_Zoom_Title {
-            get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Zoom_Title", resourceCulture);
+                return ResourceManager.GetString("LikertScale_Accessibility_DoNot_2", resourceCulture);
             }
         }
         
@@ -3586,7 +3568,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Provide the name, legend and hint directly when the radio group is not bound to a model property..
+        ///   Looks up a localized string similar to Provide the name, legend, and hint directly when the radio group is not bound to a model property..
         /// </summary>
         public static string LikertScale_ManualEntry_Description {
             get {
@@ -3613,7 +3595,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use model binding to derive the name, legend, hint and validation from model metadata..
+        ///   Looks up a localized string similar to Use model binding to derive the name, legend, hint, and validation from model metadata..
         /// </summary>
         public static string LikertScale_ModelBinding_Description {
             get {
@@ -3649,7 +3631,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Binds the radio group to a model property and derives its name, value, legend, hint and validation metadata..
+        ///   Looks up a localized string similar to Binds the radio group to a model property and derives its name, value, legend, hint, and validation metadata..
         /// </summary>
         public static string LikertScale_Properties_For {
             get {
@@ -3685,7 +3667,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Provides the radio options, including their text, values, selected state and disabled state..
+        ///   Looks up a localized string similar to Provides the radio options, including their text, values, selected state, and disabled state..
         /// </summary>
         public static string LikertScale_Properties_Items {
             get {
@@ -3726,6 +3708,33 @@ namespace GCFoundation.Web.Resources {
         public static string LikertScale_Properties_Value {
             get {
                 return ResourceManager.GetString("LikertScale_Properties_Value", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Display helper text and error messages near the question..
+        /// </summary>
+        public static string LikertScale_UxBestPractices_1 {
+            get {
+                return ResourceManager.GetString("LikertScale_UxBestPractices_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Let options reflow without horizontal scrolling where possible..
+        /// </summary>
+        public static string LikertScale_UxBestPractices_2 {
+            get {
+                return ResourceManager.GetString("LikertScale_UxBestPractices_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Make error states visually distinguishable..
+        /// </summary>
+        public static string LikertScale_UxBestPractices_3 {
+            get {
+                return ResourceManager.GetString("LikertScale_UxBestPractices_3", resourceCulture);
             }
         }
         
@@ -3784,7 +3793,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You need a quick, simple response with limited choices, such as Disagree, Neutral, or Agree, use a &lt;strong&gt;3-point scale&lt;/strong&gt;..
+        ///   Looks up a localized string similar to You need a quick, simple response with limited choices, such as &lt;em&gt;Disagree&lt;/em&gt;, &lt;em&gt;Neutral&lt;/em&gt;, or &lt;em&gt;Agree&lt;/em&gt;, use a &lt;strong&gt;3-point scale&lt;/strong&gt;..
         /// </summary>
         public static string LikertScale_WhenToUse_ThreePoint {
             get {

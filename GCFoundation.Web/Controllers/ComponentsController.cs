@@ -622,19 +622,27 @@ namespace GCFoundation.Web.Controllers
                 [
                     Resources.Components.LikertScale_WhenNotToUse_FactualAnswer
                 ],
-                SideNavigation = new SideNavigationViewModel
-                {
-                    Items =
-                    [
-                        new NavLink { Href = Resources.Components.Overview_Anchor, Label = Resources.Components.Overview },
-                        new NavLink { Href = Resources.Components.Guidance_WhenToUse_Anchor, Label = Resources.Components.Guidance_WhenToUse },
-                        new NavLink { Href = Resources.Components.Guidance_WhenNotToUse_Anchor, Label = Resources.Components.Guidance_WhenNotToUse },
-                        new NavLink { Href = Resources.Components.LikertScale_Accessibility_Anchor, Label = Resources.Components.LikertScale_Accessibility_Title },
-                        new NavLink { Href = Resources.Components.LikertScale_ModelBinding_Anchor, Label = Resources.Components.LikertScale_ModelBinding_Title },
-                        new NavLink { Href = Resources.Components.LikertScale_ManualEntry_Anchor, Label = Resources.Components.LikertScale_ManualEntry_Title },
-                        new NavLink { Href = Resources.Components.Properties_Anchor, Label = Resources.Components.Properties }
-                    ]
-                },
+                AccessibilityDo =
+                [
+                    Resources.Components.LikertScale_Accessibility_Do_1,
+                    Resources.Components.LikertScale_Accessibility_Do_2,
+                    Resources.Components.LikertScale_Accessibility_Do_3,
+                    Resources.Components.LikertScale_Accessibility_Do_4,
+                    Resources.Components.LikertScale_Accessibility_Do_5,
+                    Resources.Components.LikertScale_Accessibility_Do_6,
+                    Resources.Components.LikertScale_Accessibility_Do_7
+                ],
+                AccessibilityDoNot =
+                [
+                    Resources.Components.LikertScale_Accessibility_DoNot_1,
+                    Resources.Components.LikertScale_Accessibility_DoNot_2
+                ],
+                UxBestPractices =
+                [
+                    Resources.Components.LikertScale_UxBestPractices_1,
+                    Resources.Components.LikertScale_UxBestPractices_2,
+                    Resources.Components.LikertScale_UxBestPractices_3
+                ],
                 Properties =
                 [
                     new() { Name = "disabled", DataType = "bool", DefaultValue = "false", Description = Resources.Components.LikertScale_Properties_Disabled },

@@ -1,4 +1,12 @@
 class FDCPLikertScale {
+    static horizontalClass = 'fdcp-likert-scale--horizontal';
+    static stackedLabelsClass = 'fdcp-likert-scale--stacked-labels';
+    static desktopClass = 'fdcp-likert-scale--desktop-layout';
+
+    // GCDS tablet and desktop breakpoints, in em.
+    static tabletMinWidthEm = 48;
+    static desktopMinWidthEm = 64;
+
     constructor(element) {
         this.element = element;
         if (this.element.dataset.fdcpLikertScaleInitialized === 'true') {
@@ -60,66 +68,90 @@ class FDCPLikertScale {
         };
 
         this.labelLayoutObserver = new ResizeObserver(entries => {
-            const width = entries[0]?.contentRect.width;
-            if (width === this.lastObservedWidth) {
-                return;
+            const containerEntry = entries.find(
+                entry => entry.target === this.container
+            );
+            const containerWidth = containerEntry?.borderBoxSize?.[0]?.inlineSize;
+            const containerResized = containerEntry !== undefined
+                && containerWidth !== this.lastObservedWidth;
+            const labelTextResized = entries.some(
+                entry => entry.target !== this.container
+            );
+
+            if (containerResized) {
+                this.lastObservedWidth = containerWidth;
             }
 
-            this.lastObservedWidth = width;
-            scheduleUpdate();
+            if (containerResized || labelTextResized) {
+                scheduleUpdate();
+            }
         });
         this.labelLayoutObserver.observe(this.container);
+        this.labelTexts.forEach(text => {
+            this.labelLayoutObserver.observe(text);
+        });
+
+        this.breakpointMedia = [
+            FDCPLikertScale.tabletMinWidthEm,
+            FDCPLikertScale.desktopMinWidthEm
+        ].map(minWidth => window.matchMedia(`(width >= ${minWidth}em)`));
+        this.breakpointMedia.forEach(media => {
+            media.addEventListener('change', scheduleUpdate);
+        });
 
         document.fonts?.ready.then(scheduleUpdate);
         scheduleUpdate();
     }
 
     updateResponsiveLabelLayout() {
-        const horizontalClass = 'fdcp-likert-scale--horizontal';
-        const stackedClass = 'fdcp-likert-scale--stacked-labels';
-        const tabletClass = 'fdcp-likert-scale--tablet-layout';
+        const {
+            horizontalClass,
+            stackedLabelsClass,
+            desktopClass,
+            tabletMinWidthEm,
+            desktopMinWidthEm
+        } = FDCPLikertScale;
+
         this.element.classList.remove(
             horizontalClass,
-            stackedClass,
-            tabletClass
+            stackedLabelsClass,
+            desktopClass
         );
         this.resetCardDimensions();
+
+        if (!this.grid) {
+            return;
+        }
 
         const rootFontSize = Number.parseFloat(
             getComputedStyle(document.documentElement).fontSize
         ) || 16;
-        const tabletMinWidth = 48 * rootFontSize;
-        const desktopMinWidth = 64 * rootFontSize;
         const width = this.container.getBoundingClientRect().width;
-        if (!this.grid || width < tabletMinWidth) {
+        if (width < tabletMinWidthEm * rootFontSize) {
             return;
         }
 
         this.element.classList.add(horizontalClass);
 
-        if (width >= desktopMinWidth) {
-            if (!this.applyHorizontalCardLayout(stackedClass)) {
+        if (width >= desktopMinWidthEm * rootFontSize) {
+            this.element.classList.add(desktopClass);
+            if (!this.cardsOverflow()) {
                 return;
             }
 
-            this.element.classList.remove(stackedClass);
+            this.element.classList.remove(desktopClass, stackedLabelsClass);
             this.resetCardDimensions();
         }
 
-        this.element.classList.add(tabletClass);
-        if (!this.applyHorizontalCardLayout(stackedClass)) {
+        if (!this.cardsOverflow()) {
             return;
         }
 
-        this.element.classList.remove(
-            horizontalClass,
-            tabletClass,
-            stackedClass
-        );
+        this.element.classList.remove(horizontalClass, stackedLabelsClass);
         this.resetCardDimensions();
     }
 
-    applyHorizontalCardLayout(stackedClass) {
+    cardsOverflow() {
         const anyLabelWrapped = this.labelTexts.some(text => {
             const input = text
                 .closest('.fdcp-likert-scale__card')
@@ -132,7 +164,10 @@ class FDCPLikertScale {
             return textTop >= input.getBoundingClientRect().bottom - 1;
         });
 
-        this.element.classList.toggle(stackedClass, anyLabelWrapped);
+        this.element.classList.toggle(
+            FDCPLikertScale.stackedLabelsClass,
+            anyLabelWrapped
+        );
         return this.matchCardDimensions();
     }
 
