@@ -155,6 +155,16 @@ namespace GCFoundation.Tests.Components.Tests.Services
         }
 
         [Fact]
+        public void Search_PastTheDepthLimit_ReturnsAnEmptyPageWithTheRealTotal()
+        {
+            // "an" has fewer matches than MaxSkip, so the total stays the real one.
+            var result = Directory.Search("an", int.MaxValue, 10, "en");
+
+            Assert.Empty(result.Items);
+            Assert.Equal(Directory.Search("an", 0, 10, "en").Total, result.Total);
+        }
+
+        [Fact]
         public void Search_NegativeSkip_IsTreatedAsZero()
         {
             Assert.Equal(Directory.Search("an", 0, 10, "en").Items, Directory.Search("an", -50, 10, "en").Items);

@@ -27,7 +27,10 @@ namespace GCFoundation.Web.Services
         /// <summary>The largest page a caller can request.</summary>
         public const int MaxPageSize = 100;
 
-        /// <summary>The deepest offset a caller can page to.</summary>
+        /// <summary>
+        /// The deepest offset a caller can page to. A deeper request gets an empty page with this as the total, which ends
+        /// the list there; clamping the offset instead would send rows the list already shows.
+        /// </summary>
         public const int MaxSkip = 5000;
 
         /// <summary>Terms longer than this are rejected.</summary>
@@ -134,7 +137,7 @@ namespace GCFoundation.Web.Services
             }
 
             int safeTake = Math.Clamp(take, 1, MaxPageSize);
-            int safeSkip = Math.Clamp(skip, 0, MaxSkip);
+            int safeSkip = Math.Max(0, skip);
             bool french = IsFrench(lang);
             var items = new List<FDCPAutocompleteItem>(safeTake);
             int total = 0;
@@ -154,7 +157,9 @@ namespace GCFoundation.Web.Services
                 total++;
             }
 
-            return new FDCPAutocompleteResult(total, items);
+            return safeSkip >= MaxSkip
+                ? new FDCPAutocompleteResult(Math.Min(total, MaxSkip), [])
+                : new FDCPAutocompleteResult(total, items);
         }
 
         /// <inheritdoc/>
