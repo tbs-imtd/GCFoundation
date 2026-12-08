@@ -357,6 +357,55 @@ test('select: a disabled row cannot be chosen', () => {
     assert.equal(instance.input.value, '');
 });
 
+/** Just enough of an element for fillOption, so the test needs no DOM library. */
+function fakeElement() {
+    const classes = new Set();
+    const attributes = new Map();
+
+    return {
+        dataset: {}, children: [], textContent: '', className: '',
+        classList: {
+            add: name => classes.add(name),
+            remove: name => classes.delete(name),
+            toggle: (name, on) => (on ? classes.add(name) : classes.delete(name)),
+            contains: name => classes.has(name)
+        },
+        setAttribute: (name, value) => attributes.set(name, value),
+        removeAttribute: name => attributes.delete(name),
+        getAttribute: name => (attributes.has(name) ? attributes.get(name) : null),
+        appendChild(child) { this.children.push(child); },
+        replaceChildren(...children) { this.children = children; }
+    };
+}
+
+test('fillOption: a disabled row is labelled, and a real item loaded into it clears the label and the state', () => {
+    const original = globalThis.document;
+    globalThis.document = { createElement: fakeElement };
+
+    try {
+        const instance = Object.create(FDCPAutocomplete.prototype);
+        instance.text = { unavailable: 'Result unavailable' };
+        const option = fakeElement();
+
+        instance.fillOption(option, { ...UNAVAILABLE });
+        assert.equal(option.children[0].textContent, 'Result unavailable');
+        assert.equal(option.getAttribute('aria-disabled'), 'true');
+        assert.ok(option.classList.contains('fdcp-autocomplete__option--disabled'));
+
+        instance.fillOption(option, { value: 'E1', text: 'Zoé Côté', description: 'Director' });
+        assert.equal(option.children[0].textContent, 'Zoé Côté');
+        assert.equal(option.children[1].textContent, 'Director');
+        assert.equal(option.getAttribute('aria-disabled'), null);
+        assert.ok(!option.classList.contains('fdcp-autocomplete__option--disabled'));
+    } finally {
+        globalThis.document = original;
+    }
+});
+
+test('inline match: a disabled row is never suggested', () => {
+    assert.equal(fdcpAutocompleteInlineMatch([{ ...UNAVAILABLE }, { value: 'E1', text: 'Anne Roy' }], 'an'), 1);
+});
+
 test('select: "$" patterns in option text are announced as typed', () => {
     const instance = pagingInstance();
     instance.items = [{ value: 'E1', text: "Smith $' $& Co", description: '' }];

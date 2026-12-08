@@ -125,6 +125,11 @@ namespace GCFoundation.Components.TagHelpers.FDCP
         public string? LoadErrorText { get; set; }
 
         /// <summary>
+        /// Overrides the localized text shown in a row the data source sent without a usable value or text.
+        /// </summary>
+        public string? UnavailableText { get; set; }
+
+        /// <summary>
         /// Overrides the localized text announced to screen readers when an option is chosen. Use <c>{0}</c> for the option text.
         /// </summary>
         public string? SelectedAnnouncementText { get; set; }
@@ -212,6 +217,7 @@ namespace GCFoundation.Components.TagHelpers.FDCP
             output.Attributes.SetAttribute("data-multiple-results-text", MultipleResultsText ?? Localization.Autocomplete_MultipleResults);
             output.Attributes.SetAttribute("data-min-length-text", minLengthText);
             output.Attributes.SetAttribute("data-load-error-text", LoadErrorText ?? Localization.Autocomplete_LoadError);
+            output.Attributes.SetAttribute("data-unavailable-text", UnavailableText ?? Localization.Autocomplete_Unavailable);
             output.Attributes.SetAttribute("data-selected-announcement-text", SelectedAnnouncementText ?? Localization.Autocomplete_Selected);
             if (inline)
             {

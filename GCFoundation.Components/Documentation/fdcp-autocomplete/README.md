@@ -97,7 +97,7 @@ A listener added after a component is set up misses its event. If your script ma
 | `cache` | `bool` | `true` | Cache pages of results in memory. |
 | `cache-ttl` | `int` | `300` | Seconds a cached page stays valid. |
 | `cache-size` | `int` | `50` | Most pages kept (least recently used is dropped). |
-| `loading-text`, `no-results-text`, `one-result-text`, `multiple-results-text`, `min-length-text`, `load-error-text`, `selected-announcement-text`, `suggestion-text`, `clear-text`, `instructions-text` | `string` | localized | Overrides for built-in English and French text. `multiple-results-text`, `min-length-text`, `selected-announcement-text` and `suggestion-text` take `{0}`. `suggestion-text` is only used in `InlineWithList` mode. |
+| `loading-text`, `no-results-text`, `one-result-text`, `multiple-results-text`, `min-length-text`, `load-error-text`, `unavailable-text`, `selected-announcement-text`, `suggestion-text`, `clear-text`, `instructions-text` | `string` | localized | Overrides for built-in English and French text. `multiple-results-text`, `min-length-text`, `selected-announcement-text` and `suggestion-text` take `{0}`. `suggestion-text` is only used in `InlineWithList` mode. |
 
 ## Data source contract
 
@@ -124,7 +124,7 @@ Response:
 - `description` is optional. Use it to tell apart items with the same text.
 - A bare array `[{...}]` is also accepted and treated as the only page.
 - Return `take` items unless fewer remain. A shorter page is read as the end of the results, so a source that caps `take` below `page-size` cuts the list short.
-- Items missing `value` or `text`, or with a `value` longer than 500 characters, are shown as disabled rows in their place, so later rows keep their positions. Text and descriptions longer than 500 characters are cut.
+- Items missing `value` or `text`, or with a `value` longer than 500 characters, are shown as disabled rows labelled "Result unavailable" (`unavailable-text`) in their place, so later rows keep their positions. Text and descriptions longer than 500 characters are cut.
 
 `GCFoundation.Components.Models` has matching records, so an endpoint can be this short:
 
@@ -270,7 +270,7 @@ What the component does:
 - Suggestions are inserted with `textContent` only. Markup returned by a data source is displayed as text and never parsed.
 - `src` is checked on the server (relative, `http` or `https` only) and again in the browser before each request.
 - Requests are `GET` with `credentials: 'same-origin'`. A cross-origin source only works if it is listed in `ContentPolicySettings:ConnectSrc`; the component adds no CSP exceptions and uses no inline script or `style` attributes.
-- Responses are validated and coerced to strings; malformed items are dropped.
+- Responses are validated and coerced to strings; malformed items become disabled rows that cannot be chosen.
 - Cached results live in memory only. Nothing is written to `localStorage`, `sessionStorage` or IndexedDB.
 
 What **your endpoint** must do. The component cannot do these for you:
