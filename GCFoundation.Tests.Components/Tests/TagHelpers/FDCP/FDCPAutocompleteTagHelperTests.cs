@@ -58,6 +58,73 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
         }
 
         [Fact]
+        public async Task ProcessAsync_DefaultMode_IsListAndHasNoSuggestionText()
+        {
+            var output = CreateOutput();
+            var tagHelper = new FDCPAutocompleteTagHelper { Name = "employee", Label = "Employee", Src = "/api" };
+
+            await tagHelper.ProcessAsync(_context, output);
+
+            Assert.Equal("list", output.Attributes["data-mode"].Value?.ToString());
+            Assert.False(output.Attributes.ContainsName("data-suggestion-text"));
+            Assert.Contains("aria-autocomplete=\"list\"", output.Content.GetContent());
+        }
+
+        [Theory]
+        [InlineData("en-CA", "{0} suggested. Press Enter to accept.", "may be filled in as a suggestion")]
+        [InlineData("fr-CA", "Suggestion : {0}. Appuyez sur Entrée pour accepter.", "peut être proposé dans le champ")]
+        public async Task ProcessAsync_InlineWithList_RendersBothModeWithLocalizedText(string culture, string suggestion, string instructions)
+        {
+            CultureInfo previous = CultureInfo.CurrentUICulture;
+            CultureInfo.CurrentUICulture = new CultureInfo(culture);
+
+            try
+            {
+                var output = CreateOutput();
+                var tagHelper = new FDCPAutocompleteTagHelper
+                {
+                    Name = "employee",
+                    Label = "Employee",
+                    Src = "/api",
+                    Mode = GCFoundation.Components.Enums.FDCPAutocompleteMode.InlineWithList
+                };
+
+                await tagHelper.ProcessAsync(_context, output);
+
+                string content = output.Content.GetContent();
+
+                Assert.Equal("both", output.Attributes["data-mode"].Value?.ToString());
+                Assert.Equal(suggestion, output.Attributes["data-suggestion-text"].Value?.ToString());
+                Assert.Contains("role=\"combobox\"", content);
+                Assert.Contains("aria-autocomplete=\"both\"", content);
+                Assert.DoesNotContain("aria-autocomplete=\"list\"", content);
+                Assert.Contains(instructions, System.Net.WebUtility.HtmlDecode(content));
+            }
+            finally
+            {
+                CultureInfo.CurrentUICulture = previous;
+            }
+        }
+
+        [Fact]
+        public async Task ProcessAsync_InlineWithList_SuggestionTextCanBeOverridden()
+        {
+            var output = CreateOutput();
+            var tagHelper = new FDCPAutocompleteTagHelper
+            {
+                Name = "employee",
+                Label = "Employee",
+                Src = "/api",
+                Mode = GCFoundation.Components.Enums.FDCPAutocompleteMode.InlineWithList,
+                SuggestionText = "Try {0}"
+            };
+
+            await tagHelper.ProcessAsync(_context, output);
+
+            Assert.Equal("Try {0}", output.Attributes["data-suggestion-text"].Value?.ToString());
+        }
+
+        [Fact]
         public async Task ProcessAsync_Standalone_SubmitsValueThroughHiddenInputOnly()
         {
             var output = CreateOutput();

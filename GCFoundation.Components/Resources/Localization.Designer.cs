@@ -583,6 +583,24 @@ namespace GCFoundation.Components.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} suggested. Press Enter to accept..
+        /// </summary>
+        public static string Autocomplete_Suggestion {
+            get {
+                return ResourceManager.GetString("Autocomplete_Suggestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Type to search. The first result that starts with your text may be filled in as a suggestion....
+        /// </summary>
+        public static string Autocomplete_Instructions_Inline {
+            get {
+                return ResourceManager.GetString("Autocomplete_Instructions_Inline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} selected.
         /// </summary>
         public static string Autocomplete_Selected {

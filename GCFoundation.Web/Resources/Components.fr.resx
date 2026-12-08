@@ -2944,4 +2944,19 @@
   <data name="Autocomplete_Sample_Bound_Hint" xml:space="preserve">
     <value>La personne qui approuve les congés et les heures supplémentaires de cet employé.</value>
   </data>
+  <data name="Autocomplete_Properties_Mode" xml:space="preserve">
+    <value>Mode de présentation des suggestions. &lt;code&gt;List&lt;/code&gt; les affiche dans une liste. &lt;code&gt;InlineWithList&lt;/code&gt; propose aussi, dans le champ, le premier résultat qui commence par le texte saisi, sous forme de texte sélectionné.</value>
+  </data>
+  <data name="Autocomplete_Inline_Anchor" xml:space="preserve">
+    <value>suggestion-dans-le-champ</value>
+  </data>
+  <data name="Autocomplete_Inline_Title" xml:space="preserve">
+    <value>Suggestion dans le champ, avec la liste</value>
+  </data>
+  <data name="Autocomplete_Inline_Text" xml:space="preserve">
+    <value>&lt;gcds-text&gt;Le premier résultat qui commence par le texte saisi est proposé dans le champ sous forme de texte sélectionné. La touche Entrée l’accepte; la saisie, le retour arrière, la touche Tab ou la touche Échap l’écartent. Rien n’est soumis tant qu’un résultat n’est pas accepté. Les résultats qui correspondent ailleurs dans le texte, ou seulement sans tenir compte des accents, apparaissent dans la liste sans suggestion.&lt;/gcds-text&gt;</value>
+  </data>
+  <data name="Autocomplete_Sample_Colleague_Label" xml:space="preserve">
+    <value>Collègue</value>
+  </data>
 </root>

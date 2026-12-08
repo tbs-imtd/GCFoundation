@@ -7097,6 +7097,51 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to How suggestions are shown. &lt;code&gt;List&lt;/code&gt; sho.
+        /// </summary>
+        public static string Autocomplete_Properties_Mode {
+            get {
+                return ResourceManager.GetString("Autocomplete_Properties_Mode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to inline-with-list.
+        /// </summary>
+        public static string Autocomplete_Inline_Anchor {
+            get {
+                return ResourceManager.GetString("Autocomplete_Inline_Anchor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Suggestion in the input, with the list.
+        /// </summary>
+        public static string Autocomplete_Inline_Title {
+            get {
+                return ResourceManager.GetString("Autocomplete_Inline_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &lt;gcds-text&gt;The first result that starts with the typed.
+        /// </summary>
+        public static string Autocomplete_Inline_Text {
+            get {
+                return ResourceManager.GetString("Autocomplete_Inline_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Colleague.
+        /// </summary>
+        public static string Autocomplete_Sample_Colleague_Label {
+            get {
+                return ResourceManager.GetString("Autocomplete_Sample_Colleague_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Required field in a form.
         /// </summary>
         public static string Autocomplete_Required_Title {

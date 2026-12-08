@@ -275,6 +275,8 @@ test.describe('FDCP autocomplete: demo data source (5,000 seeded records)', () =
 
     await ac.input.fill('singh');
     await ac.input.press('ArrowDown');
+    // Under a full parallel run the first page can arrive after the key press: wait for the active option.
+    await expectActiveDescendantResolves(ac);
     await ac.input.press('Enter');
     await expect(ac.error).toBeHidden();
     const selected = await ac.value.inputValue();
@@ -285,6 +287,8 @@ test.describe('FDCP autocomplete: demo data source (5,000 seeded records)', () =
 
     await ac.input.fill('singh');
     await ac.input.press('ArrowDown');
+    // Under a full parallel run the first page can arrive after the key press: wait for the active option.
+    await expectActiveDescendantResolves(ac);
     await ac.input.press('Enter');
     await form.locator('gcds-button[type="submit"]').click();
     await page.waitForURL(url => url.searchParams.get('approver') === selected);
@@ -641,6 +645,227 @@ test.describe('FDCP autocomplete: mocked data source with thousands of random re
   });
 });
 
+test.describe('FDCP autocomplete: suggestion in the input (mode InlineWithList)', () => {
+  // "mar" matches Omar Roy first (inside the text), so the suggestion has to skip to the first prefix match.
+  const PEOPLE = [
+    { value: 'P1', text: 'Omar Roy', description: 'Analyst 10' },
+    { value: 'P2', text: 'Marie Tremblay', description: 'Advisor 11' },
+    { value: 'P3', text: 'Marie Roy', description: 'Director 12' },
+    { value: 'P4', text: 'Zoé Côté', description: 'Officer 13' },
+    { value: 'P5', text: 'Côté Street Office', description: 'Building 14' }
+  ];
+
+  async function openInline(page: Page, options = {}) {
+    await open(page);
+    const mock = await mockDataSource(page, 'colleague', PEOPLE, options);
+    return { mock, ac: autocomplete(page, 'colleague') };
+  }
+
+  const selection = (ac: Autocomplete) =>
+    ac.input.evaluate((input: HTMLInputElement) => [input.selectionStart, input.selectionEnd]);
+
+  test('fills the first prefix match as selected text, announces it, and Enter accepts it @core', async ({ page }) => {
+    const { ac } = await openInline(page);
+
+    await expect(ac.input).toHaveAttribute('aria-autocomplete', 'both');
+    await ac.input.pressSequentially('mar');
+
+    // The typed characters are kept exactly as typed.
+    await expect(ac.input).toHaveValue('marie Tremblay');
+    expect(await selection(ac)).toEqual([3, 14]);
+    await expect(ac.input).toBeFocused();
+
+    const active = await expectActiveDescendantResolves(ac);
+    expect(active.posinset).toBe(2);
+    await expect(ac.status).toHaveText('3 results available. Marie Tremblay, Advisor 11 suggested. Press Enter to accept.');
+
+    // Nothing is submitted until the suggestion is accepted.
+    await expect(ac.value).toHaveValue('');
+
+    await ac.input.press('Enter');
+    await expect(ac.input).toHaveValue('Marie Tremblay');
+    await expect(ac.value).toHaveValue('P2');
+    await expect(ac.listbox).toBeHidden();
+    await expect(ac.status).toHaveText('Marie Tremblay selected');
+  });
+
+  test('typing over the suggestion replaces it and suggests again @core', async ({ page }) => {
+    const { ac } = await openInline(page);
+
+    await ac.input.pressSequentially('mar');
+    await expect(ac.input).toHaveValue('marie Tremblay');
+
+    await ac.input.pressSequentially('ie r');
+    await expect(ac.input).toHaveValue('marie roy');
+    expect(await selection(ac)).toEqual([7, 9]);
+    expect((await expectActiveDescendantResolves(ac)).text).toContain('Marie Roy');
+  });
+
+  test('Tab discards the suggestion and the typed text is an error @core', async ({ page }) => {
+    const { ac } = await openInline(page);
+
+    await ac.input.pressSequentially('mar');
+    await expect(ac.input).toHaveValue('marie Tremblay');
+
+    await tabOut(page, ac);
+    await expect(ac.input).toHaveValue('mar');
+    await expect(ac.value).toHaveValue('');
+    await expect(ac.listbox).toBeHidden();
+    await expect(ac.error).toBeVisible();
+    // The live region no longer offers a suggestion that is gone.
+    await expect(ac.status).toHaveText('');
+  });
+
+  test('Escape discards the suggestion and closes the list @core', async ({ page }) => {
+    const { ac } = await openInline(page);
+
+    await ac.input.pressSequentially('mar');
+    await expect(ac.input).toHaveValue('marie Tremblay');
+
+    await ac.input.press('Escape');
+    await expect(ac.input).toHaveValue('mar');
+    await expect(ac.listbox).toBeHidden();
+    await expect(ac.input).not.toHaveAttribute('aria-activedescendant', /.+/);
+    await expect(ac.value).toHaveValue('');
+  });
+
+  test('Backspace removes the suggestion and it does not come back until the next character @core', async ({ page }) => {
+    const { mock, ac } = await openInline(page);
+
+    await ac.input.pressSequentially('mar');
+    await expect(ac.input).toHaveValue('marie Tremblay');
+
+    const before = mock.requests.length;
+    await ac.input.press('Backspace');
+    await expect(ac.input).toHaveValue('mar');
+    await expect(ac.status).not.toContainText('Press Enter to accept');
+
+    // The list comes back for the same text, with no suggestion and no active option.
+    await expect(ac.options.first()).toBeVisible();
+    await page.waitForTimeout(600);
+    await expect(ac.input).toHaveValue('mar');
+    await expect(ac.input).not.toHaveAttribute('aria-activedescendant', /.+/);
+    expect(mock.requests.length).toBe(before);
+
+    await ac.input.press('Enter');
+    await expect(ac.value).toHaveValue('');
+
+    await ac.input.pressSequentially('i');
+    await expect(ac.input).toHaveValue('marie Tremblay');
+  });
+
+  test('arrow keys return the input to the typed text and move through the list @core', async ({ page }) => {
+    const { ac } = await openInline(page);
+
+    await ac.input.pressSequentially('mar');
+    await expect(ac.input).toHaveValue('marie Tremblay');
+
+    await ac.input.press('ArrowDown');
+    await expect(ac.input).toHaveValue('mar');
+    expect((await expectActiveDescendantResolves(ac)).posinset).toBe(3);
+    await expect(ac.value).toHaveValue('');
+
+    await ac.input.press('Enter');
+    await expect(ac.input).toHaveValue('Marie Roy');
+    await expect(ac.value).toHaveValue('P3');
+  });
+
+  test('never rewrites typed characters: no suggestion for accent-folded or mid-text matches @core', async ({ page }) => {
+    const { ac } = await openInline(page);
+
+    for (const typed of ['cot', 'trem', 'roy']) {
+      await ac.input.fill('');
+      await ac.input.pressSequentially(typed);
+      await expect(ac.options.first()).toBeVisible();
+      await expect(ac.status).toHaveText(/results? available$/);
+      await expect(ac.input).toHaveValue(typed);
+      await expect(ac.input).not.toHaveAttribute('aria-activedescendant', /.+/);
+    }
+
+    // With the accent typed, the item's own text continues it.
+    await ac.input.fill('');
+    await ac.input.pressSequentially('cô');
+    await expect(ac.input).toHaveValue('côté Street Office');
+  });
+
+  test('a result that arrives after the caret moved fills nothing in @core', async ({ page }) => {
+    // Long enough that the caret has moved before the response arrives, even under a loaded parallel run.
+    const { mock, ac } = await openInline(page, { delays: { mar: 3000 } });
+
+    await ac.input.pressSequentially('mar');
+    await expect.poll(() => mock.requests.length).toBe(1);
+    await ac.input.press('ArrowLeft');
+
+    await expect(ac.options.first()).toBeVisible();
+    await expect(ac.input).toHaveValue('mar');
+    await expect(ac.input).not.toHaveAttribute('aria-activedescendant', /.+/);
+  });
+
+  test('Enter right after typing past a suggestion does not pick the old one @core', async ({ page }) => {
+    const { ac } = await openInline(page);
+
+    await ac.input.pressSequentially('mar');
+    await expect(ac.input).toHaveValue('marie Tremblay');
+
+    // Inside the debounce: the list still shows the results for "mar".
+    await page.keyboard.press('x');
+    await page.keyboard.press('Enter');
+
+    await expect(ac.input).toHaveValue('marx');
+    await expect(ac.value).toHaveValue('');
+  });
+
+  test('nothing is filled in while text is being composed @core', async ({ page }) => {
+    const { ac } = await openInline(page);
+
+    await ac.input.evaluate(input => input.dispatchEvent(new CompositionEvent('compositionstart')));
+    await ac.input.pressSequentially('mar');
+    await expect(ac.options.first()).toBeVisible();
+    await expect(ac.input).toHaveValue('mar');
+
+    await ac.input.evaluate(input => input.dispatchEvent(new CompositionEvent('compositionend')));
+    await ac.input.pressSequentially('i');
+    await expect(ac.input).toHaveValue('marie Tremblay');
+  });
+
+  test('a caret key keeps the suggested text as typed text; it is still not a selection @core', async ({ page }) => {
+    const { ac } = await openInline(page);
+
+    await ac.input.pressSequentially('mar');
+    await expect(ac.input).toHaveValue('marie Tremblay');
+
+    await ac.input.press('ArrowRight');
+    await tabOut(page, ac);
+
+    await expect(ac.input).toHaveValue('marie Tremblay');
+    await expect(ac.value).toHaveValue('');
+    await expect(ac.error).toBeVisible();
+  });
+
+  test('list mode fills nothing into the input @core', async ({ page }) => {
+    await open(page);
+    await mockDataSource(page, 'employee', PEOPLE);
+    const ac = autocomplete(page, 'employee');
+
+    await expect(ac.input).toHaveAttribute('aria-autocomplete', 'list');
+    await ac.input.pressSequentially('mar');
+    await expect(ac.options.first()).toBeVisible();
+    await page.waitForTimeout(300);
+    await expect(ac.input).toHaveValue('mar');
+    await expect(ac.input).not.toHaveAttribute('aria-activedescendant', /.+/);
+  });
+
+  test('French page announces the suggestion in French @core @i18n', async ({ page }) => {
+    await open(page, FR);
+    await mockDataSource(page, 'colleague', PEOPLE);
+    const ac = autocomplete(page, 'colleague');
+
+    await ac.input.pressSequentially('mar');
+    await expect(ac.input).toHaveValue('marie Tremblay');
+    await expect(ac.status).toHaveText('3 résultats disponibles. Suggestion : Marie Tremblay, Advisor 11. Appuyez sur Entrée pour accepter.');
+  });
+});
+
 test.describe('FDCP autocomplete: accessibility (WCAG 2.2 A, AA and AAA rules)', () => {
   // axe has to be injected into the page.
   test.use({ bypassCSP: true });
@@ -677,6 +902,48 @@ test.describe('FDCP autocomplete: accessibility (WCAG 2.2 A, AA and AAA rules)',
       await expectNoViolations(page, '#manager', 'with a selection');
     });
   }
+
+  for (const path of [EN, FR]) {
+    test(`axe finds no violations with a suggestion in the input: ${path} @a11y`, async ({ page }) => {
+      test.slow();
+      await open(page, path);
+      // A fixed record, so the typed text is certain to have a result that starts with it.
+      await mockDataSource(page, 'colleague', [{ value: 'P2', text: 'Marie Tremblay', description: 'Advisor 11' }]);
+      const ac = autocomplete(page, 'colleague');
+
+      await expectNoViolations(page, '#colleague', 'closed');
+
+      await ac.input.pressSequentially('mar');
+      await expect(ac.input).toHaveValue(/^mar.+/);
+      await expectActiveDescendantResolves(ac);
+      await expectNoViolations(page, '#colleague', 'suggestion showing');
+
+      await ac.input.press('Enter');
+      await expect(ac.value).not.toHaveValue('');
+      await expectNoViolations(page, '#colleague', 'suggestion accepted');
+    });
+  }
+
+  test('suggested text is selected with at least 7:1 contrast @a11y', async ({ page }) => {
+    await open(page);
+    const ac = autocomplete(page, 'colleague');
+
+    // axe cannot see ::selection, so the pair is read and measured here (WCAG 1.4.6).
+    const ratio = await ac.input.evaluate(input => {
+      const style = getComputedStyle(input, '::selection');
+      const luminance = (colour: string) => {
+        const [r, g, b] = colour.match(/[\d.]+/g)!.slice(0, 3).map(Number).map(channel => {
+          const c = channel / 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const [light, dark] = [luminance(style.color), luminance(style.backgroundColor)].sort((a, b) => b - a);
+      return (light + 0.05) / (dark + 0.05);
+    });
+
+    expect(ratio).toBeGreaterThanOrEqual(7);
+  });
 
   test('targets are at least 44 by 44 CSS pixels @a11y', async ({ page }) => {
     await open(page);

@@ -66,6 +66,13 @@
         outline-style: solid;
         outline-width: 0;
 
+        // Inline suggestions show as selected text, so the selection colours are set here rather than left to the
+        // browser: #fff on #333 is 12.6:1 (WCAG 1.4.6). Forced-colours mode keeps the system Highlight pair.
+        &::selection {
+            background-color: var(--gcds-bg-dark, #333);
+            color: var(--gcds-text-light, #fff);
+        }
+
         &::placeholder {
             color: var(--gcds-text-secondary, #43474e);
             opacity: 1;

@@ -317,4 +317,11 @@
   <data name="Autocomplete_Instructions" xml:space="preserve">
     <value>Type to search. Use the up and down arrow keys to review results and Enter to select.</value>
   </data>
+  <data name="Autocomplete_Suggestion" xml:space="preserve">
+    <value>{0} suggested. Press Enter to accept.</value>
+    <comment>{0} is the text of the suggestion filled into the input.</comment>
+  </data>
+  <data name="Autocomplete_Instructions_Inline" xml:space="preserve">
+    <value>Type to search. The first result that starts with your text may be filled in as a suggestion: press Enter to accept it, or keep typing to ignore it. Use the up and down arrow keys to review results and Enter to select.</value>
+  </data>
 </root>
