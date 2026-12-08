@@ -461,6 +461,39 @@ test.describe('FDCP autocomplete: mocked data source with thousands of random re
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  test('a record without a value or text is a labelled disabled row that cannot be chosen @core', async ({ page }) => {
+    await open(page);
+    const records = generateRecords(30);
+    records[2] = { value: '', text: '', description: '' };
+    await mockDataSource(page, 'directory', records, { matchAll: true });
+    const ac = autocomplete(page, 'directory');
+
+    await ac.input.fill('an');
+    const bad = ac.root.locator('[role="option"][aria-posinset="3"]');
+    await expect(bad).toHaveText('Result unavailable');
+    await expect(bad).toHaveAttribute('aria-disabled', 'true');
+    await expect(bad).toHaveClass(/fdcp-autocomplete__option--disabled/);
+    // The bad record holds its place: the list keeps its size and the next row is the next record.
+    await expect(ac.options.first()).toHaveAttribute('aria-setsize', '30');
+    await expect(ac.root.locator('[role="option"][aria-posinset="4"]')).toContainText(records[3].text);
+
+    // Playwright will not click an aria-disabled element unless forced; a user can still click it.
+    await bad.click({ force: true });
+    await expect(ac.listbox).toBeVisible();
+    await expect(ac.value).toHaveValue('');
+    await expect(ac.input).toHaveValue('an');
+
+    for (let step = 0; step < 3; step++) await ac.input.press('ArrowDown');
+    const active = await expectActiveDescendantResolves(ac);
+    expect(active.posinset).toBe(3);
+    expect(active.text).toBe('Result unavailable');
+
+    await ac.input.press('Enter');
+    await expect(ac.listbox).toBeVisible();
+    await expect(ac.value).toHaveValue('');
+    await expect(ac.input).toHaveValue('an');
+  });
+
   // Each key press is followed by a single in-page check, and the reopen case is its own test, so the number of
   // round trips to the browser stays small: under a full parallel run each one can take a second or more.
   test('keyboard reaches deep rows and aria-activedescendant always resolves @core', async ({ page }) => {
@@ -921,6 +954,25 @@ test.describe('FDCP autocomplete: accessibility (WCAG 2.2 A, AA and AAA rules)',
       await ac.input.press('Enter');
       await expect(ac.value).not.toHaveValue('');
       await expectNoViolations(page, '#colleague', 'suggestion accepted');
+    });
+  }
+
+  for (const [path, label] of [[EN, 'Result unavailable'], [FR, 'Résultat non disponible']]) {
+    test(`axe finds no violations with a disabled row: ${path} @a11y`, async ({ page }) => {
+      test.slow();
+      await open(page, path);
+      const records = generateRecords(10);
+      records[0] = { value: '', text: '', description: '' };
+      await mockDataSource(page, 'directory', records, { matchAll: true });
+      const ac = autocomplete(page, 'directory');
+
+      await ac.input.fill('an');
+      await expect(ac.options.first()).toHaveText(label);
+      await expectNoViolations(page, '#directory', 'disabled row in the list');
+
+      await ac.input.press('ArrowDown');
+      expect((await expectActiveDescendantResolves(ac)).text).toBe(label);
+      await expectNoViolations(page, '#directory', 'disabled row active');
     });
   }
 

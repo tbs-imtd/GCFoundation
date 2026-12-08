@@ -929,7 +929,7 @@ namespace GCFoundation.Web.Controllers
                 new ComponentPropertyViewModel() { Name = "cache", DataType = "bool", DefaultValue = "true", Description = Resources.Components.Autocomplete_Properties_Cache },
                 new ComponentPropertyViewModel() { Name = "cache-ttl", DataType = "int", DefaultValue = "300", Description = Resources.Components.Autocomplete_Properties_CacheTtl },
                 new ComponentPropertyViewModel() { Name = "cache-size", DataType = "int", DefaultValue = "50", Description = Resources.Components.Autocomplete_Properties_CacheSize },
-                new ComponentPropertyViewModel() { Name = "loading-text, no-results-text, one-result-text, multiple-results-text, min-length-text, load-error-text, selected-announcement-text, suggestion-text, clear-text, instructions-text", DataType = "string", Description = Resources.Components.Autocomplete_Properties_Texts }
+                new ComponentPropertyViewModel() { Name = "loading-text, no-results-text, one-result-text, multiple-results-text, min-length-text, load-error-text, unavailable-text, selected-announcement-text, suggestion-text, clear-text, instructions-text", DataType = "string", Description = Resources.Components.Autocomplete_Properties_Texts }
             };
             vm.SampleCodeSections = new List<ComponentSampleCodeSectionViewModel>()
             {

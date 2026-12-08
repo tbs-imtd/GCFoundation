@@ -574,6 +574,15 @@ namespace GCFoundation.Components.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Result unavailable.
+        /// </summary>
+        public static string Autocomplete_Unavailable {
+            get {
+                return ResourceManager.GetString("Autocomplete_Unavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Loading results....
         /// </summary>
         public static string Autocomplete_Loading {

@@ -256,6 +256,7 @@ class FDCPAutocomplete {
             multipleResults: data.multipleResultsText || '{0} results available',
             minLength: data.minLengthText || '',
             loadError: data.loadErrorText || 'Unable to load results. Please try again.',
+            unavailable: data.unavailableText || 'Result unavailable',
             selected: data.selectedAnnouncementText || '{0} selected',
             suggestion: data.suggestionText || '{0} suggested. Press Enter to accept.',
             required: data.requiredMessage || 'This field is required.',
@@ -893,7 +894,8 @@ class FDCPAutocomplete {
         // Data source text is only ever inserted as text, never as HTML.
         const text = document.createElement('span');
         text.className = 'fdcp-autocomplete__option-text';
-        text.textContent = item.text;
+        // A disabled row keeps empty text so it never matches a search, but shows a label so it is not read as blank.
+        text.textContent = item.disabled ? this.text.unavailable : item.text;
 
         option.dataset.loaded = 'true';
         option.classList.remove('fdcp-autocomplete__option--loading');

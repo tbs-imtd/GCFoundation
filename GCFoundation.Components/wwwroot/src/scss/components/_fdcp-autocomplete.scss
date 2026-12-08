@@ -177,7 +177,7 @@
         line-height: 1.5;
         cursor: pointer;
 
-        &:hover {
+        &:hover:not(.fdcp-autocomplete__option--disabled) {
             background: var(--gcds-color-grayscale-100, #d6d9dd);
         }
 
@@ -202,7 +202,9 @@
 
         // A record the data source sent without usable text or value: it holds its place but cannot be chosen.
         &--disabled {
+            color: var(--gcds-text-secondary, #43474e);
             cursor: default;
+            font-style: italic;
         }
     }
 
