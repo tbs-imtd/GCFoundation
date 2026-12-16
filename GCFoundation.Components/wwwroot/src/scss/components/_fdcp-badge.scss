@@ -87,14 +87,20 @@
             cursor: pointer;
             border-radius: 50%;
             line-height: 0;
-            outline: var(--gcds-border-width-md) solid transparent;
-            outline-offset: var(--gcds-border-width-md);
+            transition: all .15s ease-in-out;
 
+            // Mirrors gcds-button focus and active states.
             &:focus {
-                background-color: var(--gcds-focus-background);
-                color: var(--gcds-focus-text);
-                outline-color: var(--gcds-focus-border);
-                box-shadow: 0 0 0 var(--gcds-border-width-md) var(--gcds-color-white);
+                background-color: var(--gcds-button-shared-focus-background);
+                box-shadow: var(--gcds-button-shared-focus-box-shadow);
+                color: var(--gcds-button-shared-focus-text);
+                outline: var(--gcds-button-shared-focus-outline-width) solid var(--gcds-button-shared-focus-background);
+                outline-offset: var(--gcds-button-border-width);
+            }
+
+            &:active {
+                background-color: var(--gcds-button-shared-active-background);
+                color: var(--gcds-button-shared-active-text);
             }
         }
     }

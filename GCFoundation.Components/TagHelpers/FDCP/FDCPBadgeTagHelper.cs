@@ -7,7 +7,7 @@ namespace GCFoundation.Components.TagHelpers.FDCP
 {
     /// <summary>
     /// A tag helper that renders a customizable badge component using the GC Design System.
-    /// Supports styles, dismissible button, inversion, and start/end icons via props or slot elements.
+    /// Supports styles, inversion, and start/end icons via <c>slot="start-icon"</c> and <c>slot="end-icon"</c> elements.
     /// </summary>
     /// <example>
     /// <code>
@@ -34,18 +34,6 @@ namespace GCFoundation.Components.TagHelpers.FDCP
         /// Gets or sets whether the badge should render with inverted colors.
         /// </summary>
         public bool Inverted { get; set; }
-
-        /// <summary>
-        /// Gets or sets optional HTML content to render before the main badge content.
-        /// Used only if no <c>slot="start-icon"</c> is provided.
-        /// </summary>
-        public string? StartIcon { get; set; }
-
-        /// <summary>
-        /// Gets or sets optional HTML content to render after the main badge content.
-        /// Used only if no <c>slot="end-icon"</c> is provided.
-        /// </summary>
-        public string? EndIcon { get; set; }
 
         /// <inheritdoc />
         public override async Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
@@ -78,17 +66,17 @@ namespace GCFoundation.Components.TagHelpers.FDCP
             // Get child content to parse slot elements
             var childContentRaw = (await output.GetChildContentAsync().ConfigureAwait(true)).GetContent();
 
-            var slotStart = ExtractSlotContent(childContentRaw, "start-icon");
-            var slotEnd = ExtractSlotContent(childContentRaw, "end-icon");
+            var slotStart = ExtractSlotContent(childContentRaw, "start-icon", "start-content");
+            var slotEnd = ExtractSlotContent(childContentRaw, "end-icon", "end-content");
             var cleanedContent = RemoveSlotElements(childContentRaw);
 
             var contentBuilder = new StringBuilder();
 
-            if (!string.IsNullOrWhiteSpace(slotStart) || !string.IsNullOrWhiteSpace(StartIcon))
+            if (!string.IsNullOrWhiteSpace(slotStart))
             {
                 contentBuilder
                     .Append("<span class='fdcp-badge-start'>")
-                    .Append(!string.IsNullOrWhiteSpace(slotStart) ? slotStart : StartIcon)
+                    .Append(slotStart)
                     .Append("</span>");
             }
 
@@ -97,11 +85,11 @@ namespace GCFoundation.Components.TagHelpers.FDCP
                 .Append(cleanedContent.Trim())
                 .Append("</span>");
 
-            if (!string.IsNullOrWhiteSpace(slotEnd) || !string.IsNullOrWhiteSpace(EndIcon))
+            if (!string.IsNullOrWhiteSpace(slotEnd))
             {
                 contentBuilder
                     .Append("<span class='fdcp-badge-end'>")
-                    .Append(!string.IsNullOrWhiteSpace(slotEnd) ? slotEnd : EndIcon)
+                    .Append(slotEnd)
                     .Append("</span>");
             }
 
@@ -113,15 +101,16 @@ namespace GCFoundation.Components.TagHelpers.FDCP
         /// </summary>
         /// <param name="html">The full HTML content.</param>
         /// <param name="slotName">The name of the slot to extract (e.g., "start-icon").</param>
+        /// <param name="fallbackSlotName">The legacy slot name used when <paramref name="slotName"/> is not found (e.g., "start-content").</param>
         /// <returns>The inner content of the slot element, or an empty string.</returns>
-        private static string ExtractSlotContent(string html, string slotName)
+        private static string ExtractSlotContent(string html, string slotName, string fallbackSlotName)
         {
             var doc = new HtmlDocument();
             doc.LoadHtml(html);
 
-            var slotNode = doc.DocumentNode
-                .Descendants()
-                .FirstOrDefault(n => n.Attributes["slot"]?.Value == slotName);
+            var nodes = doc.DocumentNode.Descendants().ToList();
+            var slotNode = nodes.FirstOrDefault(n => n.Attributes["slot"]?.Value == slotName)
+                ?? nodes.FirstOrDefault(n => n.Attributes["slot"]?.Value == fallbackSlotName);
 
             return slotNode?.InnerHtml.Trim() ?? string.Empty;
         }

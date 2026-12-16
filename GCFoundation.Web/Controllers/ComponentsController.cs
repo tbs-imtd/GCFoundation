@@ -333,7 +333,6 @@ namespace GCFoundation.Web.Controllers
                 Resources.Components.Badge_Notes_5
             };
             vm.Overview = Resources.Components.Badge_Overview;
-            vm.AlsoCalled = Resources.Components.Badge_AlsoCalled;
             vm.WhenToUse = new List<string>()
             {
                 Resources.Components.Badge_WhenToUse_1,
@@ -341,18 +340,8 @@ namespace GCFoundation.Web.Controllers
                 Resources.Components.Badge_WhenToUse_3,
                 Resources.Components.Badge_WhenToUse_4,
                 Resources.Components.Badge_WhenToUse_5,
-                Resources.Components.Badge_WhenToUse_6
-            };
-            vm.WhenToUseExamples = new List<string>()
-            {
-                Resources.Components.Badge_WhenToUse_Example_1,
-                Resources.Components.Badge_WhenToUse_Example_2,
-                Resources.Components.Badge_WhenToUse_Example_3,
-                Resources.Components.Badge_WhenToUse_Example_4,
-                Resources.Components.Badge_WhenToUse_Example_5,
-                Resources.Components.Badge_WhenToUse_Example_6,
-                Resources.Components.Badge_WhenToUse_Example_7,
-                Resources.Components.Badge_WhenToUse_Example_8
+                Resources.Components.Badge_WhenToUse_6,
+                Resources.Components.Badge_WhenToUse_7
             };
             vm.WhenNotToUse = new List<string>()
             {
@@ -361,23 +350,38 @@ namespace GCFoundation.Web.Controllers
                 Resources.Components.Badge_WhenNotToUse_3,
                 Resources.Components.Badge_WhenNotToUse_4,
                 Resources.Components.Badge_WhenNotToUse_5,
-                Resources.Components.Badge_WhenNotToUse_6
+                Resources.Components.Badge_WhenNotToUse_6,
+                Resources.Components.Badge_WhenNotToUse_7
             };
-            vm.WhenNotToUseNote = Resources.Components.Badge_WhenNotToUse_Note;
-            vm.GuidanceSections = new List<ComponentSampleCodeSectionViewModel>()
+            vm.AccessibilityDo = new List<string>()
             {
-                new ComponentSampleCodeSectionViewModel() { Id = Resources.Components.Guidance_Accessibility_Anchor, PartialViewName = "Badge/_Accessibility", Title = Resources.Components.Guidance_Accessibility }
+                Resources.Components.Badge_Accessibility_Do_1,
+                Resources.Components.Badge_Accessibility_Do_2,
+                Resources.Components.Badge_Accessibility_Do_3,
+                Resources.Components.Badge_Accessibility_Do_4,
+                Resources.Components.Badge_Accessibility_Do_5,
+                Resources.Components.Badge_Accessibility_Do_6,
+                Resources.Components.Badge_Accessibility_Do_7,
+                Resources.Components.Badge_Accessibility_Do_8
+            };
+            vm.AccessibilityDoNot = new List<string>()
+            {
+                Resources.Components.Badge_Accessibility_DoNot_1,
+                Resources.Components.Badge_Accessibility_DoNot_2,
+                Resources.Components.Badge_Accessibility_DoNot_3,
+                Resources.Components.Badge_Accessibility_DoNot_4,
+                Resources.Components.Badge_Accessibility_DoNot_5,
+                Resources.Components.Badge_Accessibility_DoNot_6
             };
             vm.Properties = new List<ComponentPropertyViewModel>()
             {
-                new ComponentPropertyViewModel() { Name = "style", DataType = "FDCPBadgeStyle", Description = Resources.Components.Badge_Properties_Style },
+                new ComponentPropertyViewModel() { Name = "style", DataType = "BadgeStyle", Description = Resources.Components.Badge_Properties_Style },
                 new ComponentPropertyViewModel() { Name = "inverted", DataType = "bool", Description = Resources.Components.Badge_Properties_Inverted },
-                new ComponentPropertyViewModel() { Name = "start-icon", DataType = "string", Description = Resources.Components.Badge_Properties_StartIcon },
-                new ComponentPropertyViewModel() { Name = "end-icon", DataType = "string", Description = Resources.Components.Badge_Properties_EndIcon },
                 new ComponentPropertyViewModel() { Name = "tag-id", DataType = "string", Description = Resources.Components.Badge_Properties_TagId }
             };
             vm.SampleCodeSections = new List<ComponentSampleCodeSectionViewModel>()
             {
+                new ComponentSampleCodeSectionViewModel() { Id = Resources.Components.Badge_ColourMeaning_Anchor, PartialViewName = "Badge/_ColourMeaning", Title = Resources.Components.Badge_ColourMeaning_Title },
                 new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Badge_Solid_Text, Id = Resources.Components.Badge_Solid_Anchor, PartialViewName = "Badge/_Solid", Title = Resources.Components.Badge_Solid_Title },
                 new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Badge_Inverted_Text, Id = Resources.Components.Badge_Inverted_Anchor, PartialViewName = "Badge/_Inverted", Title = Resources.Components.Badge_Inverted_Title },
                 new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Badge_Icon_Text, Id = Resources.Components.Badge_Icon_Anchor, PartialViewName = "Badge/_Icon", Title = Resources.Components.Badge_Icon_Title }
