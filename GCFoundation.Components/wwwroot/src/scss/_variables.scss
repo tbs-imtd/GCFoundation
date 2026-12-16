@@ -89,12 +89,12 @@ $badge-font-size: 1rem;
 
 // Badge colours are compiled from the SCSS palette above. Do not swap them for the same-named
 // var(--gcds-color-*) tokens: GCDS ships different values for those names (e.g. blue-750 is navy, not teal).
-// Warning orange and inverted info text have no equivalent in either palette.
+// Warning orange has no equivalent in either palette; inverted info text reuses the GCDS token that ships #284162.
 $badge-success-color: $gcds-color-green-700;
 $badge-danger-color: $gcds-color-red-700;
 $badge-warning-color: #be5a00;
 $badge-info-color: $gcds-color-blue-750;
-$badge-info-inverted-text-color: #284162;
+$badge-info-inverted-text-color: var(--gcds-topic-menu-topiclist-menuitem-text, #284162);
 $badge-light-color: $gcds-color-grayscale-50;
 $badge-light-border-color: $gcds-color-grayscale-500;
 
