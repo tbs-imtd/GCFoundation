@@ -661,13 +661,22 @@ namespace GCFoundation.Web.Controllers
                 Resources.Components.PageHeading_Notes_5
             };
             vm.Overview = Resources.Components.PageHeading_Overview;
+            vm.Properties = new List<ComponentPropertyViewModel>()
+            {
+                new ComponentPropertyViewModel() { Name = "background-colour", DataType = "BackgroundColour", DefaultValue = "BackgroundColour.primary", Description = Resources.Components.PageHeading_Properties_BackgroundColour },
+                new ComponentPropertyViewModel() { Name = "description", DataType = "string", Description = Resources.Components.PageHeading_Properties_Description },
+                new ComponentPropertyViewModel() { Name = "size", DataType = "PageHeadingSize", DefaultValue = "PageHeadingSize.regular", Description = Resources.Components.PageHeading_Properties_Size },
+                new ComponentPropertyViewModel() { Name = "src", DataType = "string", Description = Resources.Components.PageHeading_Properties_Src },
+                new ComponentPropertyViewModel() { Name = "text-colour", DataType = "TextColour", DefaultValue = "TextColour.light", Description = Resources.Components.PageHeading_Properties_TextColour },
+                new ComponentPropertyViewModel() { Name = "text-emphasis", DataType = "bool", DefaultValue = "false", Description = Resources.Components.PageHeading_Properties_TextEmphasis },
+                new ComponentPropertyViewModel() { Name = "title", DataType = "string", Description = Resources.Components.PageHeading_Properties_Title }
+            };
             vm.SampleCodeSections = new List<ComponentSampleCodeSectionViewModel>()
             {
                 new ComponentSampleCodeSectionViewModel() { Id = Resources.Components.PageHeading_Basic_Anchor, PartialViewName = "PageHeading/_Basic", Title = Resources.Components.PageHeading_Basic_Title },
-                new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.PageHeading_TextEmphasis_Text, Id = Resources.Components.PageHeading_TextEmphasis_Anchor, PartialViewName = "PageHeading/_TextEmphasis", Title = Resources.Components.PageHeading_TextEmphasis_Title },
-                new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.PageHeading_Size_Text, Id = Resources.Components.PageHeading_Size_Anchor, PartialViewName = "PageHeading/_Size", Title = Resources.Components.PageHeading_Size_Title },
-                new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.PageHeading_Colour_Text, Id = Resources.Components.PageHeading_Colour_Anchor, PartialViewName = "PageHeading/_Colour", Title = Resources.Components.PageHeading_Colour_Title },
-                new ComponentSampleCodeSectionViewModel() { Id = Resources.Components.Properties_Anchor, PartialViewName = "PageHeading/_Properties", Title = Resources.Components.Properties }
+                new ComponentSampleCodeSectionViewModel() { Id = Resources.Components.PageHeading_TextEmphasis_Anchor, Description = Resources.Components.PageHeading_TextEmphasis_Text, PartialViewName = "PageHeading/_TextEmphasis", Title = Resources.Components.PageHeading_TextEmphasis_Title },
+                new ComponentSampleCodeSectionViewModel() { Id = Resources.Components.PageHeading_Size_Anchor, Description = Resources.Components.PageHeading_Size_Text, PartialViewName = "PageHeading/_Size", Title = Resources.Components.PageHeading_Size_Title },
+                new ComponentSampleCodeSectionViewModel() { Id = Resources.Components.PageHeading_Colour_Anchor, Description = Resources.Components.PageHeading_Colour_Text, PartialViewName = "PageHeading/_Colour", Title = Resources.Components.PageHeading_Colour_Title }
             };
             vm.Tag = "<fdcp-page-heading>";
 
