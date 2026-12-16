@@ -2212,60 +2212,6 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to basic.
-        /// </summary>
-        public static string FilteredSearch_Basic_Anchor {
-            get {
-                return ResourceManager.GetString("FilteredSearch_Basic_Anchor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Basic Usage.
-        /// </summary>
-        public static string FilteredSearch_Basic_Title {
-            get {
-                return ResourceManager.GetString("FilteredSearch_Basic_Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Filtered Search.
-        /// </summary>
-        public static string FilteredSearch_Name {
-            get {
-                return ResourceManager.GetString("FilteredSearch_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The &lt;code&gt;&amp;lt;fdcp-filters-box&amp;gt;&lt;/code&gt; component provides a way to display a filtering panel to help users narrow down their search results..
-        /// </summary>
-        public static string FilteredSearch_Overview {
-            get {
-                return ResourceManager.GetString("FilteredSearch_Overview", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to A collection of filter categories to render in the filter panel; each category can contain multiple filter options..
-        /// </summary>
-        public static string FilteredSearch_Properties_Filters {
-            get {
-                return ResourceManager.GetString("FilteredSearch_Properties_Filters", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Title displayed at the top of the filter panel.
-        /// </summary>
-        public static string FilteredSearch_Properties_Title {
-            get {
-                return ResourceManager.GetString("FilteredSearch_Properties_Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Enter your age (must be 18 or older)..
         /// </summary>
         public static string Form_Age_Hint {
@@ -2824,60 +2770,6 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Form Builder.
-        /// </summary>
-        public static string FormBuilder_Name {
-            get {
-                return ResourceManager.GetString("FormBuilder_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Gets or sets the form definition used to generate the form UI..
-        /// </summary>
-        public static string FormBuilder_Properties_Form {
-            get {
-                return ResourceManager.GetString("FormBuilder_Properties_Form", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to sample-form.
-        /// </summary>
-        public static string FormBuilder_SampleForm_Anchor {
-            get {
-                return ResourceManager.GetString("FormBuilder_SampleForm_Anchor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This example demonstrates a dynamic form with dependencies using the GC Design System components..
-        /// </summary>
-        public static string FormBuilder_SampleForm_Description {
-            get {
-                return ResourceManager.GetString("FormBuilder_SampleForm_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Form submitted successfully!.
-        /// </summary>
-        public static string FormBuilder_SampleForm_SubmittedSuccessfully {
-            get {
-                return ResourceManager.GetString("FormBuilder_SampleForm_SubmittedSuccessfully", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Sample form.
-        /// </summary>
-        public static string FormBuilder_SampleForm_Title {
-            get {
-                return ResourceManager.GetString("FormBuilder_SampleForm_Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to GC Design System Components.
         /// </summary>
         public static string GcdsHeading {
@@ -3154,24 +3046,6 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to A way to display search with filtered result.
-        /// </summary>
-        public static string Index_FilteredSearch_Description {
-            get {
-                return ResourceManager.GetString("Index_FilteredSearch_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Filtered Search.
-        /// </summary>
-        public static string Index_FilteredSearch_Title {
-            get {
-                return ResourceManager.GetString("Index_FilteredSearch_Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to A way to create forms.
         /// </summary>
         public static string Index_Form_Description {
@@ -3190,25 +3064,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to A way to build form automatically from a structure.
-        /// </summary>
-        public static string Index_FormBuilder_Description {
-            get {
-                return ResourceManager.GetString("Index_FormBuilder_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Form Builder.
-        /// </summary>
-        public static string Index_FormBuilder_Title {
-            get {
-                return ResourceManager.GetString("Index_FormBuilder_Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Let users rate statements on a shared scale using responsive cards.
+        ///   Looks up a localized string similar to Present radio options horizontally in responsive cards.
         /// </summary>
         public static string Index_LikertScale_Description {
             get {
@@ -3415,87 +3271,6 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Provide visible labels for all scale options..
-        /// </summary>
-        public static string LikertScale_Accessibility_Do_1 {
-            get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Do_1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Clearly identify required questions when applicable..
-        /// </summary>
-        public static string LikertScale_Accessibility_Do_2 {
-            get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Do_2", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Keep content usable at 200% zoom..
-        /// </summary>
-        public static string LikertScale_Accessibility_Do_3 {
-            get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Do_3", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Keep labels and helper text visible when text spacing is increased..
-        /// </summary>
-        public static string LikertScale_Accessibility_Do_4 {
-            get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Do_4", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Meet minimum colour contrast requirements for text (4.5:1)..
-        /// </summary>
-        public static string LikertScale_Accessibility_Do_5 {
-            get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Do_5", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Give radio button indicators, borders, and error icons sufficient non-text contrast (3:1)..
-        /// </summary>
-        public static string LikertScale_Accessibility_Do_6 {
-            get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Do_6", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Keep focus indicators clearly visible..
-        /// </summary>
-        public static string LikertScale_Accessibility_Do_7 {
-            get {
-                return ResourceManager.GetString("LikertScale_Accessibility_Do_7", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Rely on colour alone to indicate selected, unselected, error, or required states..
-        /// </summary>
-        public static string LikertScale_Accessibility_DoNot_1 {
-            get {
-                return ResourceManager.GetString("LikertScale_Accessibility_DoNot_1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Let radio buttons and labels overlap or become truncated..
-        /// </summary>
-        public static string LikertScale_Accessibility_DoNot_2 {
-            get {
-                return ResourceManager.GetString("LikertScale_Accessibility_DoNot_2", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Dissatisfied.
         /// </summary>
         public static string LikertScale_Basic_Dissatisfied {
@@ -3568,7 +3343,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Provide the name, legend, and hint directly when the radio group is not bound to a model property..
+        ///   Looks up a localized string similar to Provide the name, legend and hint directly when the radio group is not bound to a model property..
         /// </summary>
         public static string LikertScale_ManualEntry_Description {
             get {
@@ -3595,7 +3370,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use model binding to derive the name, legend, hint, and validation from model metadata..
+        ///   Looks up a localized string similar to Use model binding to derive the name, legend, hint and validation from model metadata..
         /// </summary>
         public static string LikertScale_ModelBinding_Description {
             get {
@@ -3613,7 +3388,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to A &lt;strong&gt;Likert scale&lt;/strong&gt; is a rating scale used in surveys, questionnaires, and assessments to measure a person&apos;s level of agreement, satisfaction, frequency, confidence, or perception regarding a statement..
+        ///   Looks up a localized string similar to Use Likert scale for questionnaires that contain many repeated radio-button questions..
         /// </summary>
         public static string LikertScale_Overview {
             get {
@@ -3631,7 +3406,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Binds the radio group to a model property and derives its name, value, legend, hint, and validation metadata..
+        ///   Looks up a localized string similar to Binds the radio group to a model property and derives its name, value, legend, hint and validation metadata..
         /// </summary>
         public static string LikertScale_Properties_For {
             get {
@@ -3667,7 +3442,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Provides the radio options, including their text, values, selected state, and disabled state..
+        ///   Looks up a localized string similar to Provides the radio options, including their text, values, selected state and disabled state..
         /// </summary>
         public static string LikertScale_Properties_Items {
             get {
@@ -3712,61 +3487,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Display helper text and error messages near the question..
-        /// </summary>
-        public static string LikertScale_UxBestPractices_1 {
-            get {
-                return ResourceManager.GetString("LikertScale_UxBestPractices_1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Let options reflow without horizontal scrolling where possible..
-        /// </summary>
-        public static string LikertScale_UxBestPractices_2 {
-            get {
-                return ResourceManager.GetString("LikertScale_UxBestPractices_2", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Make error states visually distinguishable..
-        /// </summary>
-        public static string LikertScale_UxBestPractices_3 {
-            get {
-                return ResourceManager.GetString("LikertScale_UxBestPractices_3", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The question has a &lt;strong&gt;factual answer&lt;/strong&gt;, such as age, department, or number of completed tasks..
-        /// </summary>
-        public static string LikertScale_WhenNotToUse_FactualAnswer {
-            get {
-                return ResourceManager.GetString("LikertScale_WhenNotToUse_FactualAnswer", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to You want a neutral middle option and a manageable number of choices, use a &lt;strong&gt;5-point scale&lt;/strong&gt;..
-        /// </summary>
-        public static string LikertScale_WhenToUse_FivePoint {
-            get {
-                return ResourceManager.GetString("LikertScale_WhenToUse_FivePoint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Respondents should choose a clear positive or negative response without a neutral option, use a &lt;strong&gt;4-point scale&lt;/strong&gt;..
-        /// </summary>
-        public static string LikertScale_WhenToUse_FourPoint {
-            get {
-                return ResourceManager.GetString("LikertScale_WhenToUse_FourPoint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to All questions can share the &lt;strong&gt;same response options&lt;/strong&gt;, such as &lt;em&gt;Strongly disagree&lt;/em&gt; to &lt;em&gt;Strongly agree&lt;/em&gt;..
+        ///   Looks up a localized string similar to You have multiple related questions that use the same set of answer choices..
         /// </summary>
         public static string LikertScale_WhenToUse_MultipleQuestions {
             get {
@@ -3775,29 +3496,11 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to There are 5 to 10 questions to rate..
+        ///   Looks up a localized string similar to You have between 3 and 5 questions..
         /// </summary>
         public static string LikertScale_WhenToUse_QuestionCount {
             get {
                 return ResourceManager.GetString("LikertScale_WhenToUse_QuestionCount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to There are subjective statements such as: &quot;The application was easy to navigate.&quot;.
-        /// </summary>
-        public static string LikertScale_WhenToUse_SubjectiveStatements {
-            get {
-                return ResourceManager.GetString("LikertScale_WhenToUse_SubjectiveStatements", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to You need a quick, simple response with limited choices, such as &lt;em&gt;Disagree&lt;/em&gt;, &lt;em&gt;Neutral&lt;/em&gt;, or &lt;em&gt;Agree&lt;/em&gt;, use a &lt;strong&gt;3-point scale&lt;/strong&gt;..
-        /// </summary>
-        public static string LikertScale_WhenToUse_ThreePoint {
-            get {
-                return ResourceManager.GetString("LikertScale_WhenToUse_ThreePoint", resourceCulture);
             }
         }
         
@@ -4788,6 +4491,24 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Discover and apply for funding opportunities to support your projects and initiatives..
+        /// </summary>
+        public static string PageHeading_Demo_Description {
+            get {
+                return ResourceManager.GetString("PageHeading_Demo_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Funding opportunities.
+        /// </summary>
+        public static string PageHeading_Demo_Title {
+            get {
+                return ResourceManager.GetString("PageHeading_Demo_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Page Heading.
         /// </summary>
         public static string PageHeading_Name {
@@ -4806,7 +4527,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Component is responsive and accessible.
+        ///   Looks up a localized string similar to Component is responsive and accessible. On mobile screens, the background image and the text container background are removed, and light text switches to the regular text colour.
         /// </summary>
         public static string PageHeading_Notes_2 {
             get {
@@ -4824,11 +4545,38 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The title and description must meet a minimum contrast ratio of 4.5:1 in all views (desktop, tablet and mobile). The matching &lt;code&gt;background-colour&lt;/code&gt; and &lt;code&gt;text-colour&lt;/code&gt; pairs meet this ratio, but the component does not enforce it. When &lt;code&gt;text-emphasis&lt;/code&gt; is off, check the contrast of the text against the background image. A gradient background can be applied through style overrides as long as it meets the same minimum contrast in all views.
+        /// </summary>
+        public static string PageHeading_Notes_4 {
+            get {
+                return ResourceManager.GetString("PageHeading_Notes_4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The title is rendered as the page&apos;s &lt;code&gt;h1&lt;/code&gt;. Use only one page heading per page and place it at the start of the main content, inside the page container. The background extends to the full width of the window while the text stays aligned with the page content.
+        /// </summary>
+        public static string PageHeading_Notes_5 {
+            get {
+                return ResourceManager.GetString("PageHeading_Notes_5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The &lt;code&gt;&amp;lt;fdcp-page-heading&amp;gt;&lt;/code&gt; component displays a prominent page header with a title, description, and optional background image. It is designed for use in Razor Pages projects..
         /// </summary>
         public static string PageHeading_Overview {
             get {
                 return ResourceManager.GetString("PageHeading_Overview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Optional. Sets the background colour of the text container when &lt;code&gt;text-emphasis&lt;/code&gt; is enabled (&lt;code&gt;primary&lt;/code&gt;, &lt;code&gt;dark&lt;/code&gt;, &lt;code&gt;light&lt;/code&gt; or &lt;code&gt;white&lt;/code&gt;). Use &lt;code&gt;primary&lt;/code&gt; or &lt;code&gt;dark&lt;/code&gt; with light text, and &lt;code&gt;light&lt;/code&gt; or &lt;code&gt;white&lt;/code&gt; with primary or secondary text..
+        /// </summary>
+        public static string PageHeading_Properties_BackgroundColour {
+            get {
+                return ResourceManager.GetString("PageHeading_Properties_BackgroundColour", resourceCulture);
             }
         }
         
@@ -4842,7 +4590,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Optional. Sets the size of the height of page header (Default, or Large). A Large page heading will add more padding above and below the text container..
+        ///   Looks up a localized string similar to Optional. Sets the height of the page header (&lt;code&gt;compact&lt;/code&gt;, &lt;code&gt;regular&lt;/code&gt; or &lt;code&gt;large&lt;/code&gt;). A compact page heading uses less padding above and below the text container, and a large page heading uses more..
         /// </summary>
         public static string PageHeading_Properties_Size {
             get {
@@ -4851,7 +4599,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Optional. URL for the background image..
+        ///   Looks up a localized string similar to Optional. URL for the background image. If the image is missing or does not load, light text is shown on the same background as &lt;code&gt;text-emphasis&lt;/code&gt; so it stays readable..
         /// </summary>
         public static string PageHeading_Properties_Src {
             get {
@@ -4860,7 +4608,16 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Optional. Adds a light background and a border around the text container to emphasize the content..
+        ///   Looks up a localized string similar to Optional. Sets the colour of the title and description (&lt;code&gt;light&lt;/code&gt;, &lt;code&gt;primary&lt;/code&gt; or &lt;code&gt;secondary&lt;/code&gt;). On mobile screens, light text switches to the regular text colour..
+        /// </summary>
+        public static string PageHeading_Properties_TextColour {
+            get {
+                return ResourceManager.GetString("PageHeading_Properties_TextColour", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Optional. Adds a higher-contrast background behind the title and description to distinguish the text from the background image. The colour is set with &lt;code&gt;background-colour&lt;/code&gt;..
         /// </summary>
         public static string PageHeading_Properties_TextEmphasis {
             get {
@@ -4874,6 +4631,303 @@ namespace GCFoundation.Web.Resources {
         public static string PageHeading_Properties_Title {
             get {
                 return ResourceManager.GetString("PageHeading_Properties_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to text-colours.
+        /// </summary>
+        public static string PageHeading_Colour_Anchor {
+            get {
+                return ResourceManager.GetString("PageHeading_Colour_Anchor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Page heading text colour examples.
+        /// </summary>
+        public static string PageHeading_Colour_Label {
+            get {
+                return ResourceManager.GetString("PageHeading_Colour_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The default. White text, used with the &lt;code&gt;primary&lt;/code&gt; background colour..
+        /// </summary>
+        public static string PageHeading_Colour_Light_Text {
+            get {
+                return ResourceManager.GetString("PageHeading_Colour_Light_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Light.
+        /// </summary>
+        public static string PageHeading_Colour_Light_Title {
+            get {
+                return ResourceManager.GetString("PageHeading_Colour_Light_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dark grey text, used with the &lt;code&gt;light&lt;/code&gt; background colour..
+        /// </summary>
+        public static string PageHeading_Colour_Primary_Text {
+            get {
+                return ResourceManager.GetString("PageHeading_Colour_Primary_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Primary.
+        /// </summary>
+        public static string PageHeading_Colour_Primary_Title {
+            get {
+                return ResourceManager.GetString("PageHeading_Colour_Primary_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &lt;gcds-text&gt;Use &lt;code&gt;text-colour&lt;/code&gt; to set the colour of the title and description. Always pair each text colour with its matching &lt;code&gt;background-colour&lt;/code&gt; so the text meets a 4.5:1 contrast ratio. On mobile screens, the background image and box are removed and the text uses the regular text colour.&lt;/gcds-text&gt;.
+        /// </summary>
+        public static string PageHeading_Colour_Text {
+            get {
+                return ResourceManager.GetString("PageHeading_Colour_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text colours.
+        /// </summary>
+        public static string PageHeading_Colour_Title {
+            get {
+                return ResourceManager.GetString("PageHeading_Colour_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compact page heading with little photo visible above and below the dark blue text box..
+        /// </summary>
+        public static string PageHeading_Image_Compact_AltText {
+            get {
+                return ResourceManager.GetString("PageHeading_Image_Compact_AltText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Large page heading with more of the photo visible above and below the dark blue text box..
+        /// </summary>
+        public static string PageHeading_Image_Large_AltText {
+            get {
+                return ResourceManager.GetString("PageHeading_Image_Large_AltText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Page heading with a dark grey title and description on a light grey box, over a photo of a mountain lake..
+        /// </summary>
+        public static string PageHeading_Image_Light_AltText {
+            get {
+                return ResourceManager.GetString("PageHeading_Image_Light_AltText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Page heading with a white title and description placed directly on a photo of a mountain lake, without a box behind the text..
+        /// </summary>
+        public static string PageHeading_Image_NoEmphasis_AltText {
+            get {
+                return ResourceManager.GetString("PageHeading_Image_NoEmphasis_AltText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Page heading with a white title and description on a dark blue box, over a photo of a mountain lake..
+        /// </summary>
+        public static string PageHeading_Image_Regular_AltText {
+            get {
+                return ResourceManager.GetString("PageHeading_Image_Regular_AltText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to sizes.
+        /// </summary>
+        public static string PageHeading_Size_Anchor {
+            get {
+                return ResourceManager.GetString("PageHeading_Size_Anchor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Uses less space above and below the text. Suits pages where users need to reach the content quickly..
+        /// </summary>
+        public static string PageHeading_Size_Compact_Text {
+            get {
+                return ResourceManager.GetString("PageHeading_Size_Compact_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compact.
+        /// </summary>
+        public static string PageHeading_Size_Compact_Title {
+            get {
+                return ResourceManager.GetString("PageHeading_Size_Compact_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Page heading size examples.
+        /// </summary>
+        public static string PageHeading_Size_Label {
+            get {
+                return ResourceManager.GetString("PageHeading_Size_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gives the background image more room. Suits landing pages that introduce a program or service..
+        /// </summary>
+        public static string PageHeading_Size_Large_Text {
+            get {
+                return ResourceManager.GetString("PageHeading_Size_Large_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Large.
+        /// </summary>
+        public static string PageHeading_Size_Large_Title {
+            get {
+                return ResourceManager.GetString("PageHeading_Size_Large_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Suits most pages and is applied automatically when no &lt;code&gt;size&lt;/code&gt; property is specified..
+        /// </summary>
+        public static string PageHeading_Size_Regular_Text {
+            get {
+                return ResourceManager.GetString("PageHeading_Size_Regular_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Regular.
+        /// </summary>
+        public static string PageHeading_Size_Regular_Title {
+            get {
+                return ResourceManager.GetString("PageHeading_Size_Regular_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &lt;gcds-text&gt;The page heading supports three sizes — &lt;code&gt;compact&lt;/code&gt;, &lt;code&gt;regular&lt;/code&gt; and &lt;code&gt;large&lt;/code&gt; — set with the &lt;code&gt;size&lt;/code&gt; property. The size changes the space above and below the text, not the size of the text.&lt;/gcds-text&gt;.
+        /// </summary>
+        public static string PageHeading_Size_Text {
+            get {
+                return ResourceManager.GetString("PageHeading_Size_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sizes.
+        /// </summary>
+        public static string PageHeading_Size_Title {
+            get {
+                return ResourceManager.GetString("PageHeading_Size_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to text-emphasis.
+        /// </summary>
+        public static string PageHeading_TextEmphasis_Anchor {
+            get {
+                return ResourceManager.GetString("PageHeading_TextEmphasis_Anchor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Page heading text emphasis examples.
+        /// </summary>
+        public static string PageHeading_TextEmphasis_Label {
+            get {
+                return ResourceManager.GetString("PageHeading_TextEmphasis_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The text is placed directly on the image. Check that the text meets a 4.5:1 contrast ratio against every part of the image it covers. If the image does not load, light text falls back to the text emphasis background..
+        /// </summary>
+        public static string PageHeading_TextEmphasis_Off_Text {
+            get {
+                return ResourceManager.GetString("PageHeading_TextEmphasis_Off_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Without.
+        /// </summary>
+        public static string PageHeading_TextEmphasis_Off_Title {
+            get {
+                return ResourceManager.GetString("PageHeading_TextEmphasis_Off_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The default. A dark blue box (&lt;code&gt;background-colour=&quot;primary&quot;&lt;/code&gt;), used with light text. Recommended when the text sits over a detailed or busy image..
+        /// </summary>
+        public static string PageHeading_TextEmphasis_Primary_Text {
+            get {
+                return ResourceManager.GetString("PageHeading_TextEmphasis_Primary_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Primary.
+        /// </summary>
+        public static string PageHeading_TextEmphasis_Primary_Title {
+            get {
+                return ResourceManager.GetString("PageHeading_TextEmphasis_Primary_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A light grey box (&lt;code&gt;background-colour=&quot;light&quot;&lt;/code&gt;), used with primary text..
+        /// </summary>
+        public static string PageHeading_TextEmphasis_Light_Text {
+            get {
+                return ResourceManager.GetString("PageHeading_TextEmphasis_Light_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Light.
+        /// </summary>
+        public static string PageHeading_TextEmphasis_Light_Title {
+            get {
+                return ResourceManager.GetString("PageHeading_TextEmphasis_Light_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &lt;gcds-text&gt;Use &lt;code&gt;text-emphasis&lt;/code&gt; to place a higher-contrast box behind the title and description, so the text stays readable over any part of the background image. Set the colour of the box with &lt;code&gt;background-colour&lt;/code&gt;.&lt;/gcds-text&gt;.
+        /// </summary>
+        public static string PageHeading_TextEmphasis_Text {
+            get {
+                return ResourceManager.GetString("PageHeading_TextEmphasis_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text emphasis.
+        /// </summary>
+        public static string PageHeading_TextEmphasis_Title {
+            get {
+                return ResourceManager.GetString("PageHeading_TextEmphasis_Title", resourceCulture);
             }
         }
         
@@ -6412,6 +6466,15 @@ namespace GCFoundation.Web.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to HTML heading tag used for the visible caption heading..
+        /// </summary>
+        public static string Table_Properties_FdcpTable_CaptionTag {
+            get {
+                return ResourceManager.GetString("Table_Properties_FdcpTable_CaptionTag", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Additional descriptive text displayed below the caption..
         /// </summary>

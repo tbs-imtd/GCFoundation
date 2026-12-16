@@ -17,6 +17,11 @@ namespace GCFoundation.Components.TagHelpers.GCDS
     public class HeadingTagHelper : BaseTagHelper
     {
         /// <summary>
+        /// The heading colour role (GCDS <c>heading-role</c>). Defaults to <see cref="HeadingRole.primary"/>.
+        /// </summary>
+        public HeadingRole HeadingRole { get; set; } = HeadingRole.primary;
+
+        /// <summary>
         /// The HTML heading tag to be used (e.g., h1, h2, etc.).
         /// Default is <see cref="HeadingTag.h2"/>.
         /// </summary>
@@ -41,6 +46,7 @@ namespace GCFoundation.Components.TagHelpers.GCDS
         public override void Process(TagHelperContext context, TagHelperOutput output)
         {
             AddAttributeIfNotNull(output, "tag", Tag);
+            AddAttributeIfNotNull(output, "heading-role", HeadingRole);
             if (CharacterLimit != null)
                 AddAttributeIfNotNull(output, "character-limit", CharacterLimit);
             AddAttributeIfNotNull(output, "margin-bottom", MarginBottom);
