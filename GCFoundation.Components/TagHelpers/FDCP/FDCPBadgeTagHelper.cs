@@ -132,7 +132,7 @@ namespace GCFoundation.Components.TagHelpers.FDCP
 
             foreach (var node in nodesToRemove)
             {
-                node.ParentNode.RemoveChild(node, keepGrandChildren: false);
+                node.ParentNode?.RemoveChild(node, keepGrandChildren: false);
             }
 
             return doc.DocumentNode.InnerHtml.Trim();
