@@ -28,6 +28,14 @@ namespace GCFoundation.Components.TagHelpers.FDCP
         public int CurrentStep { get; set; } = 1;
 
         /// <summary>
+        /// Gets or sets whether focus moves to the active step when the page loads, so screen readers announce the new step.
+        /// Set it only when the user just moved to a different step (e.g. after a successful Next or Previous),
+        /// not on the first visit or when validation errors need attention.
+        /// Default is <c>false</c>.
+        /// </summary>
+        public bool FocusActiveStep { get; set; }
+
+        /// <summary>
         /// The HTML heading tag to be used (e.g., h1, h2, etc.) in the stepper's heading.
         /// Default is <see cref="HeadingTag.h2"/>.
         /// </summary>
@@ -35,8 +43,9 @@ namespace GCFoundation.Components.TagHelpers.FDCP
 
         /// <summary>
         /// The main heading text to display in the stepper's heading.
+        /// Defaults to the label of the active step, so heading navigation identifies where the user is in the process.
         /// </summary>
-        public string HeadingTitle { get; set; } = Stepper.Title_Default;
+        public string? HeadingTitle { get; set; }
 
         /// <summary>
         /// Gets or sets the collection of steps for the process.
@@ -56,20 +65,35 @@ namespace GCFoundation.Components.TagHelpers.FDCP
             output.TagName = "div";
             var html = new StringBuilder();
 
-            html.AppendLine(CultureInfo.InvariantCulture, $"<gcds-heading tag='{HeadingTag}'>{HeadingTitle}</gcds-heading>");
-            html.AppendLine("<div class='fdcp-stepper'>");
+            // Position and total are counted over visible steps so hidden steps never produce "Step 4 of 3".
+            var visibleSteps = Steps.Where(s => !s.IsHidden && !string.IsNullOrWhiteSpace(s.Label)).ToList();
 
-            foreach (var step in Steps)
+            var activeStep = visibleSteps.FirstOrDefault(s => s.GetStatusByCurrentStep(CurrentStep) == StepperStepStatus.active);
+            var headingTitle = !string.IsNullOrWhiteSpace(HeadingTitle) ? HeadingTitle : activeStep?.Label ?? Stepper.Title_Default;
+
+            html.AppendLine(CultureInfo.InvariantCulture, $"<gcds-heading tag='{HeadingTag}'>{HtmlEncoder.Default.Encode(headingTitle)}</gcds-heading>");
+            var focusAttribute = FocusActiveStep ? " data-fdcp-stepper-focus" : string.Empty;
+            html.AppendLine(CultureInfo.InvariantCulture, $"<nav class='fdcp-stepper' aria-label='{HtmlEncoder.Default.Encode(Stepper.Progress_Label)}'{focusAttribute}>");
+            html.AppendLine("<ol class='fdcp-stepper__list'>");
+
+            for (var index = 0; index < visibleSteps.Count; index++)
             {
-                if (step.IsHidden || string.IsNullOrWhiteSpace(step.Label))
-                    continue;
+                var step = visibleSteps[index];
+                var status = step.GetStatusByCurrentStep(CurrentStep);
+                // The active step can receive focus from script without becoming a Tab stop.
+                var currentAttribute = status == StepperStepStatus.active ? " aria-current='step' tabindex='-1'" : string.Empty;
 
-                html.AppendLine(CultureInfo.InvariantCulture, $"<div class='fdcp-step {step.GetStatusByCurrentStep(CurrentStep)}'>");
+                html.AppendLine(CultureInfo.InvariantCulture, $"<li class='fdcp-step {status}'{currentAttribute}>");
 
-                // Circle.
-                html.AppendLine(CultureInfo.InvariantCulture, $"<div class='fdcp-step-circle'>{step.GetDisplayHtml(CurrentStep)}</div>");
+                // Circle. Decorative: the label conveys the position and status.
+                html.AppendLine(CultureInfo.InvariantCulture, $"<div class='fdcp-step-circle' aria-hidden='true'>{step.GetDisplayHtml(CurrentStep)}</div>");
 
-                // Label.
+                // Label, with the position and status for screen readers (e.g. "Step 1 of 3: Intro, completed").
+                // The active step has no status text because aria-current='step' already announces it.
+                var position = string.Format(CultureInfo.CurrentCulture, Stepper.StepPosition, index + 1, visibleSteps.Count);
+                var statusText = status == StepperStepStatus.completed ? Stepper.Status_Completed : Stepper.Status_Upcoming;
+                var statusHtml = status == StepperStepStatus.active ? string.Empty : $"<span class='visibility-sr-only'>, {statusText}</span>";
+                var labelContent = $"<span class='visibility-sr-only'>{position}</span> {HtmlEncoder.Default.Encode(step.Label)}{statusHtml}";
                 string labelHtml;
                 if (step.IsLink && !string.IsNullOrEmpty(step.LinkUrl))
                 {
@@ -77,11 +101,11 @@ namespace GCFoundation.Components.TagHelpers.FDCP
                         CultureInfo.InvariantCulture,
                         "<gcds-link href='{0}'>{1}</gcds-link>",
                         step.LinkUrl,
-                        step.Label);
+                        labelContent);
                 }
                 else
                 {
-                    labelHtml = step.Label;
+                    labelHtml = labelContent;
                 }
                 html.AppendLine(CultureInfo.InvariantCulture, $"<div class='fdcp-step-label'>{labelHtml}</div>");
 
@@ -93,10 +117,11 @@ namespace GCFoundation.Components.TagHelpers.FDCP
                         html.AppendLine(badgeHtml);
                 }
 
-                html.AppendLine("</div>"); // <div class='fdcp-step'>
+                html.AppendLine("</li>");
             }
 
-            html.AppendLine("</div>");
+            html.AppendLine("</ol>");
+            html.AppendLine("</nav>");
             output.Content.SetHtmlContent(html.ToString());
         }
 

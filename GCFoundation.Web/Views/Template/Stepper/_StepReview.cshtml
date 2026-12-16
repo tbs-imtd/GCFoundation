@@ -1,0 +1,12 @@
+@using GCFoundation.Web.Resources
+@model GCFoundation.Web.Models.Template.TemplateStepperFormViewModel
+
+<gcds-text>@Template.Stepper_Demo_Review_Text</gcds-text>
+
+@* GCDS turns disabled off on required fields, so required is turned off for the read-only copies. *@
+<fdcp-input for="@Model.FirstName" disabled="true" required="false" />
+<fdcp-input for="@Model.LastName" disabled="true" required="false" />
+
+<fdcp-select for="@Model.Province" items="@Model.ProvinceList" default-value="@Template.Stepper_Demo_Province_DefaultValue" disabled="true" />
+
+<fdcp-checkboxes for="@Model.ContactOptions" items="@Model.ContactOptionsList" disabled="true" />
