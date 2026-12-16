@@ -1150,74 +1150,83 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use text or iconography in addition to colour to convey meaning..
+        ///   Looks up a localized string similar to Error, failure or urgent issue.
         /// </summary>
-        public static string Badge_Accessibility_Do_1 {
+        public static string Badge_ColourMeaning_Danger {
             get {
-                return ResourceManager.GetString("Badge_Accessibility_Do_1", resourceCulture);
+                return ResourceManager.GetString("Badge_ColourMeaning_Danger", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Meet WCAG 2.1 AA contrast requirements for text and background..
+        ///   Looks up a localized string similar to Neutral supporting information.
         /// </summary>
-        public static string Badge_Accessibility_Do_2 {
+        public static string Badge_ColourMeaning_Info {
             get {
-                return ResourceManager.GetString("Badge_Accessibility_Do_2", resourceCulture);
+                return ResourceManager.GetString("Badge_ColourMeaning_Info", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use consistent colour semantics aligned to system tokens (e.g., green for success, red for warnings, grey for neutral metadata)..
+        ///   Looks up a localized string similar to Contextual or neutral visual treatments.
         /// </summary>
-        public static string Badge_Accessibility_Do_3 {
+        public static string Badge_ColourMeaning_LightDark {
             get {
-                return ResourceManager.GetString("Badge_Accessibility_Do_3", resourceCulture);
+                return ResourceManager.GetString("Badge_ColourMeaning_LightDark", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Remain readable and operable at 200% zoom and on small screens..
+        ///   Looks up a localized string similar to Intended meaning.
         /// </summary>
-        public static string Badge_Accessibility_Do_4 {
+        public static string Badge_ColourMeaning_Meaning {
             get {
-                return ResourceManager.GetString("Badge_Accessibility_Do_4", resourceCulture);
+                return ResourceManager.GetString("Badge_ColourMeaning_Meaning", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use coloured variants only when colour supports a clear distinction— e.g., green for success, red for warnings, grey for neutral metadata. But ALWAYS pair it with a meaningful icon or shape..
+        ///   Looks up a localized string similar to Non-semantic category or emphasis.
         /// </summary>
-        public static string Badge_Accessibility_Do_5 {
+        public static string Badge_ColourMeaning_PrimarySecondary {
             get {
-                return ResourceManager.GetString("Badge_Accessibility_Do_5", resourceCulture);
+                return ResourceManager.GetString("Badge_ColourMeaning_PrimarySecondary", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use a red badge with the label &quot;Error&quot; and a grey badge with the label &quot;Error&quot; interchangeably if colour is the only difference..
+        ///   Looks up a localized string similar to Completed, confirmed or successful.
         /// </summary>
-        public static string Badge_Accessibility_DoNot_1 {
+        public static string Badge_ColourMeaning_Success {
             get {
-                return ResourceManager.GetString("Badge_Accessibility_DoNot_1", resourceCulture);
+                return ResourceManager.GetString("Badge_ColourMeaning_Success", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use colour alone to communicate categories such as priority levels..
+        ///   Looks up a localized string similar to Colour meaning.
         /// </summary>
-        public static string Badge_Accessibility_DoNot_2 {
+        public static string Badge_ColourMeaning_Title {
             get {
-                return ResourceManager.GetString("Badge_Accessibility_DoNot_2", resourceCulture);
+                return ResourceManager.GetString("Badge_ColourMeaning_Title", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Dismissible Badge.
+        ///   Looks up a localized string similar to Variant.
         /// </summary>
-        public static string Badge_Dismissible_Title {
+        public static string Badge_ColourMeaning_Variant {
             get {
-                return ResourceManager.GetString("Badge_Dismissible_Title", resourceCulture);
+                return ResourceManager.GetString("Badge_ColourMeaning_Variant", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Caution or action may be needed.
+        /// </summary>
+        public static string Badge_ColourMeaning_Warning {
+            get {
+                return ResourceManager.GetString("Badge_ColourMeaning_Warning", resourceCulture);
             }
         }
         
@@ -1231,7 +1240,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use the &lt;code&gt;inverted=&quot;true&quot;&lt;/code&gt; attribute to render badges with transparent backgrounds..
+        ///   Looks up a localized string similar to &lt;gcds-text&gt;Use the &lt;code&gt;inverted="true"&lt;/code&gt; attribute to render badges with white backgrounds.&lt;/gcds-text&gt;.
         /// </summary>
         public static string Badge_Inverted_Text {
             get {
@@ -1258,7 +1267,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use &lt;code&gt;slot=&quot;start-content&quot;&lt;/code&gt; and &lt;code&gt;slot=&quot;end-content&quot;&lt;/code&gt; when embedding HTML..
+        ///   Looks up a localized string similar to Use &lt;code&gt;slot=&quot;start-icon&quot;&lt;/code&gt; and &lt;code&gt;slot=&quot;end-icon&quot;&lt;/code&gt; when embedding HTML..
         /// </summary>
         public static string Badge_Notes_1 {
             get {
@@ -1267,7 +1276,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to For font icons, use libraries like Font Awesome or Bootstrap Icons..
+        ///   Looks up a localized string similar to Use GC Design System icons (&lt;code&gt;&amp;lt;gcds-icon&amp;gt;&lt;/code&gt;) for start and end icons, or other icon types (such as Font Awesome) if necessary. Icons inherit their size from the badge..
         /// </summary>
         public static string Badge_Notes_2 {
             get {
@@ -1285,20 +1294,164 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The &lt;code&gt;&amp;lt;fdcp-badge&amp;gt;&lt;/code&gt; component is used to highlight small pieces of information....
+        ///   Looks up a localized string similar to colour-meaning.
         /// </summary>
-        public static string Badge_Overview {
+        public static string Badge_ColourMeaning_Anchor {
             get {
-                return ResourceManager.GetString("Badge_Overview", resourceCulture);
+                return ResourceManager.GetString("Badge_ColourMeaning_Anchor", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Optional HTML to append after the badge content..
+        ///   Looks up a localized string similar to Use a meaningful text label to communicate the badge’s status, category or priority..
         /// </summary>
-        public static string Badge_Properties_EndContent {
+        public static string Badge_Accessibility_Do_1 {
             get {
-                return ResourceManager.GetString("Badge_Properties_EndContent", resourceCulture);
+                return ResourceManager.GetString("Badge_Accessibility_Do_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use the same semantic colour meaning consistently throughout the product..
+        /// </summary>
+        public static string Badge_Accessibility_Do_2 {
+            get {
+                return ResourceManager.GetString("Badge_Accessibility_Do_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If an icon conveys information that is not already available in the text, ensure the implemented component provides an equivalent accessible name or description..
+        /// </summary>
+        public static string Badge_Accessibility_Do_3 {
+            get {
+                return ResourceManager.GetString("Badge_Accessibility_Do_3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep badges brief and close to the information they describe..
+        /// </summary>
+        public static string Badge_Accessibility_Do_4 {
+            get {
+                return ResourceManager.GetString("Badge_Accessibility_Do_4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use clear labels; avoid generic text such as “Important” or “More.”.
+        /// </summary>
+        public static string Badge_Accessibility_Do_5 {
+            get {
+                return ResourceManager.GetString("Badge_Accessibility_Do_5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ensure the relationship between a badge and its associated content is clear in the visual and programmatic reading order..
+        /// </summary>
+        public static string Badge_Accessibility_Do_6 {
+            get {
+                return ResourceManager.GetString("Badge_Accessibility_Do_6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If a badge is embedded in or associated with an interactive component, ensure that the interactive element—not the badge alone—has the required keyboard behaviour, accessible name and focus indicator..
+        /// </summary>
+        public static string Badge_Accessibility_Do_7 {
+            get {
+                return ResourceManager.GetString("Badge_Accessibility_Do_7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If the badge appears in a dense layout, make sure it does not force unnecessary horizontal scrolling..
+        /// </summary>
+        public static string Badge_Accessibility_Do_8 {
+            get {
+                return ResourceManager.GetString("Badge_Accessibility_Do_8", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rely on colour alone to distinguish badge meaning..
+        /// </summary>
+        public static string Badge_Accessibility_DoNot_1 {
+            get {
+                return ResourceManager.GetString("Badge_Accessibility_DoNot_1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use a badge as the only location for critical instructions, errors or required actions..
+        /// </summary>
+        public static string Badge_Accessibility_DoNot_2 {
+            get {
+                return ResourceManager.GetString("Badge_Accessibility_DoNot_2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stack several badges unless each communicates a distinct and necessary piece of information..
+        /// </summary>
+        public static string Badge_Accessibility_DoNot_3 {
+            get {
+                return ResourceManager.GetString("Badge_Accessibility_DoNot_3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Truncate a badge label if truncation hides its meaning..
+        /// </summary>
+        public static string Badge_Accessibility_DoNot_4 {
+            get {
+                return ResourceManager.GetString("Badge_Accessibility_DoNot_4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Style a badge so it is mistaken for a button, link, filter or other interactive control..
+        /// </summary>
+        public static string Badge_Accessibility_DoNot_5 {
+            get {
+                return ResourceManager.GetString("Badge_Accessibility_DoNot_5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add keyboard focus to a static badge..
+        /// </summary>
+        public static string Badge_Accessibility_DoNot_6 {
+            get {
+                return ResourceManager.GetString("Badge_Accessibility_DoNot_6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; placed in the start or end icon comes with a default focus ring..
+        /// </summary>
+        public static string Badge_Notes_4 {
+            get {
+                return ResourceManager.GetString("Badge_Notes_4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add &lt;code&gt;aria-hidden="true"&lt;/code&gt; to start and end icons that are purely decorative..
+        /// </summary>
+        public static string Badge_Notes_5 {
+            get {
+                return ResourceManager.GetString("Badge_Notes_5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Badges highlight small pieces of information, such as status, priority or metadata. They help users scan content quickly and distinguish key details.&lt;br /&gt;&lt;em&gt;Also called: label, tag, status indicator&lt;/em&gt;.
+        /// </summary>
+        public static string Badge_Overview {
+            get {
+                return ResourceManager.GetString("Badge_Overview", resourceCulture);
             }
         }
         
@@ -1312,11 +1465,38 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Optional HTML to prepend before the badge content..
+        ///   Looks up a localized string similar to Remove info badge.
         /// </summary>
-        public static string Badge_Properties_StartContent {
+        public static string Badge_Button_Close_Label {
             get {
-                return ResourceManager.GetString("Badge_Properties_StartContent", resourceCulture);
+                return ResourceManager.GetString("Badge_Button_Close_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove inverted info badge.
+        /// </summary>
+        public static string Badge_Button_Inverted_Close_Label {
+            get {
+                return ResourceManager.GetString("Badge_Button_Inverted_Close_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &lt;gcds-text&gt;This sample shows the layout and look of a badge that can be removed, with a &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; containing an icon placed in the start or end icon. Give the button an &lt;code&gt;aria-label&lt;/code&gt; that describes the action.&lt;/gcds-text&gt;.
+        /// </summary>
+        public static string Badge_Button_Text {
+            get {
+                return ResourceManager.GetString("Badge_Button_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With button.
+        /// </summary>
+        public static string Badge_Icon_Button_Title {
+            get {
+                return ResourceManager.GetString("Badge_Icon_Button_Title", resourceCulture);
             }
         }
         
@@ -1339,38 +1519,74 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Badges highlight short, categorical pieces of information such as status, priority, or metadata. They help users quickly scan and differentiate key details..
+        ///   Looks up a localized string similar to icon.
         /// </summary>
-        public static string Badge_Purpose {
+        public static string Badge_Icon_Anchor {
             get {
-                return ResourceManager.GetString("Badge_Purpose", resourceCulture);
+                return ResourceManager.GetString("Badge_Icon_Anchor", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to start-end.
+        ///   Looks up a localized string similar to End icon.
         /// </summary>
-        public static string Badge_Slot_Anchor {
+        public static string Badge_Icon_End_Title {
             get {
-                return ResourceManager.GetString("Badge_Slot_Anchor", resourceCulture);
+                return ResourceManager.GetString("Badge_Icon_End_Title", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You can insert an icon or button at the start or end using either the &lt;code&gt;slot&lt;/code&gt; attribute or the &lt;code&gt;StartContent&lt;/code&gt;/&lt;code&gt;EndContent&lt;/code&gt; properties..
+        ///   Looks up a localized string similar to Inverted info badge.
         /// </summary>
-        public static string Badge_Slot_Text {
+        public static string Badge_Icon_Inverted_Label {
             get {
-                return ResourceManager.GetString("Badge_Slot_Text", resourceCulture);
+                return ResourceManager.GetString("Badge_Icon_Inverted_Label", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Start and End.
+        ///   Looks up a localized string similar to Info badge.
         /// </summary>
-        public static string Badge_Slot_Title {
+        public static string Badge_Icon_Label {
             get {
-                return ResourceManager.GetString("Badge_Slot_Title", resourceCulture);
+                return ResourceManager.GetString("Badge_Icon_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start icon.
+        /// </summary>
+        public static string Badge_Icon_Start_Title {
+            get {
+                return ResourceManager.GetString("Badge_Icon_Start_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Icon examples.
+        /// </summary>
+        public static string Badge_Icon_Tabs_Label {
+            get {
+                return ResourceManager.GetString("Badge_Icon_Tabs_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &lt;gcds-text&gt;Place an icon before or after the badge text by wrapping it in an element with the &lt;code&gt;slot=&quot;start-icon&quot;&lt;/code&gt; or &lt;code&gt;slot=&quot;end-icon&quot;&lt;/code&gt; attribute.&lt;/gcds-text&gt;.
+        /// </summary>
+        public static string Badge_Icon_Text {
+            get {
+                return ResourceManager.GetString("Badge_Icon_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Icon.
+        /// </summary>
+        public static string Badge_Icon_Title {
+            get {
+                return ResourceManager.GetString("Badge_Icon_Title", resourceCulture);
             }
         }
         
@@ -1384,7 +1600,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to These badges use a solid background..
+        ///   Looks up a localized string similar to &lt;gcds-text&gt;These badges use a solid background.&lt;/gcds-text&gt;.
         /// </summary>
         public static string Badge_Solid_Text {
             get {
@@ -1402,38 +1618,74 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Keep badges brief (one–two words) and place them close to the element they describe..
+        ///   Looks up a localized string similar to Danger.
         /// </summary>
-        public static string Badge_UxBestPractices_1 {
+        public static string Badge_Variant_Danger {
             get {
-                return ResourceManager.GetString("Badge_UxBestPractices_1", resourceCulture);
+                return ResourceManager.GetString("Badge_Variant_Danger", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use consistently across the product for the same meaning or category..
+        ///   Looks up a localized string similar to Dark.
         /// </summary>
-        public static string Badge_UxBestPractices_2 {
+        public static string Badge_Variant_Dark {
             get {
-                return ResourceManager.GetString("Badge_UxBestPractices_2", resourceCulture);
+                return ResourceManager.GetString("Badge_Variant_Dark", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Avoid stacking multiple badges unless each communicates clearly distinct information..
+        ///   Looks up a localized string similar to Info.
         /// </summary>
-        public static string Badge_UxBestPractices_3 {
+        public static string Badge_Variant_Info {
             get {
-                return ResourceManager.GetString("Badge_UxBestPractices_3", resourceCulture);
+                return ResourceManager.GetString("Badge_Variant_Info", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Follow system spacing, sizing, and colour guidance to maintain visual harmony..
+        ///   Looks up a localized string similar to Light.
         /// </summary>
-        public static string Badge_UxBestPractices_4 {
+        public static string Badge_Variant_Light {
             get {
-                return ResourceManager.GetString("Badge_UxBestPractices_4", resourceCulture);
+                return ResourceManager.GetString("Badge_Variant_Light", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Primary.
+        /// </summary>
+        public static string Badge_Variant_Primary {
+            get {
+                return ResourceManager.GetString("Badge_Variant_Primary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Secondary.
+        /// </summary>
+        public static string Badge_Variant_Secondary {
+            get {
+                return ResourceManager.GetString("Badge_Variant_Secondary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Success.
+        /// </summary>
+        public static string Badge_Variant_Success {
+            get {
+                return ResourceManager.GetString("Badge_Variant_Success", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warning.
+        /// </summary>
+        public static string Badge_Variant_Warning {
+            get {
+                return ResourceManager.GetString("Badge_Variant_Warning", resourceCulture);
             }
         }
         
@@ -1456,7 +1708,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Too many badges together create cognitive overload or visual clutter..
+        ///   Looks up a localized string similar to Users need to compare detailed statuses or categories..
         /// </summary>
         public static string Badge_WhenNotToUse_3 {
             get {
@@ -1465,7 +1717,43 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You need to call out a small piece of status- or category-based information..
+        ///   Looks up a localized string similar to Multiple badges would create visual clutter or cognitive overload..
+        /// </summary>
+        public static string Badge_WhenNotToUse_4 {
+            get {
+                return ResourceManager.GetString("Badge_WhenNotToUse_4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The content is an action, navigation control or filter—use the appropriate GCDS control instead..
+        /// </summary>
+        public static string Badge_WhenNotToUse_5 {
+            get {
+                return ResourceManager.GetString("Badge_WhenNotToUse_5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The same information can be communicated more clearly in plain text..
+        /// </summary>
+        public static string Badge_WhenNotToUse_6 {
+            get {
+                return ResourceManager.GetString("Badge_WhenNotToUse_6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not use badges as buttons, links, filters or navigation controls unless the production component explicitly supports that behaviour..
+        /// </summary>
+        public static string Badge_WhenNotToUse_7 {
+            get {
+                return ResourceManager.GetString("Badge_WhenNotToUse_7", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Users need to identify a short status or category at a glance..
         /// </summary>
         public static string Badge_WhenToUse_1 {
             get {
@@ -1474,7 +1762,7 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You want to add supplemental context to headings, labels, lists, cards, or tables..
+        ///   Looks up a localized string similar to A heading, list item, card, table row or label needs brief supporting information..
         /// </summary>
         public static string Badge_WhenToUse_2 {
             get {
@@ -1483,11 +1771,47 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Users need to distinguish between types or states at a glance..
+        ///   Looks up a localized string similar to Users need to distinguish between types of status, priority or metadata..
         /// </summary>
         public static string Badge_WhenToUse_3 {
             get {
                 return ResourceManager.GetString("Badge_WhenToUse_3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The badge adds useful context without interrupting the main content..
+        /// </summary>
+        public static string Badge_WhenToUse_4 {
+            get {
+                return ResourceManager.GetString("Badge_WhenToUse_4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A badge containing a leading icon can reinforce the badge meaning and improve scannability..
+        /// </summary>
+        public static string Badge_WhenToUse_5 {
+            get {
+                return ResourceManager.GetString("Badge_WhenToUse_5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A badge containing a trailing icon is needed to indicate an available action related to the badge..
+        /// </summary>
+        public static string Badge_WhenToUse_6 {
+            get {
+                return ResourceManager.GetString("Badge_WhenToUse_6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Common examples include: New, Success, Warning, Error, Draft, Priority: high, Archived and Required..
+        /// </summary>
+        public static string Badge_WhenToUse_7 {
+            get {
+                return ResourceManager.GetString("Badge_WhenToUse_7", resourceCulture);
             }
         }
         
