@@ -5,6 +5,7 @@ using GCFoundation.Web.Models.Template;
 using GCFoundation.Web.Models.Template.Crud;
 using GCFoundation.Web.Resources;
 using Microsoft.AspNetCore.Mvc;
+using System.Globalization;
 
 namespace GCFoundation.Web.Controllers
 {
@@ -295,26 +296,85 @@ namespace GCFoundation.Web.Controllers
         [HttpGet("stepper/demo")]
         public IActionResult StepperDemo()
         {
-            SetPageTitle($"{Menu.Menu_Template} : {Resources.Template.Index_Stepper_Title}");
+            var model = new TemplateStepperFormViewModel();
+            SetStepperDemoPageTitle(model);
 
-            return View("stepper/demo", new TemplateStepperFormViewModel());
+            return View("stepper/demo", model);
         }
 
         /// <summary>
         /// Handles postbacks from the Stepper demo form.
         /// </summary>
         /// <param name="model">Bound form model.</param>
-        /// <param name="nav">Navigation intent (prev/next).</param>
-        /// <returns>The demo view.</returns>
+        /// <param name="nav">Navigation intent (prev/next/submit).</param>
+        /// <returns>The demo view, or a fresh demo once the answers are submitted.</returns>
         [HttpPost("stepper/demo")]
         [ValidateAntiForgeryToken]
         public IActionResult StepperDemo(TemplateStepperFormViewModel model, string? nav)
         {
-            SetPageTitle($"{Menu.Menu_Template} : {Resources.Template.Index_Stepper_Title}");
+            ArgumentNullException.ThrowIfNull(model);
 
-            // This demo intentionally posts back to the same view regardless of navigation intent.
-            // Validation errors will be surfaced via the error summary in the view.
+            // The answers only live in the form's hidden fields, so starting over erases them.
+            if (nav == "submit")
+                return RedirectToAction(nameof(StepperDemo));
+
+            model.CurrentStep = Math.Clamp(model.CurrentStep, 1, model.Steps.Count);
+
+            // Previous doesn't validate, so users can go back without fixing the current step first.
+            if (nav == "prev" && model.CurrentStep > 1)
+            {
+                // The current step's errors and posted values don't apply to the previous step.
+                ModelState.Clear();
+                model.CurrentStep--;
+                model.StepChanged = true;
+                SetStepperDemoPageTitle(model);
+
+                return View("stepper/demo", model);
+            }
+
+            // Answers from other steps are carried in hidden fields; only the fields edited on the posted step are validated.
+            var stepFields = TemplateStepperFormViewModel.GetStepFields(model.CurrentStep);
+            foreach (var key in ModelState.Keys.Except(stepFields).ToList())
+                ModelState.Remove(key);
+
+            // Next only moves on when the form is valid; otherwise fdcp-form lists the errors in its error summary, which takes focus.
+            if (!ModelState.IsValid)
+            {
+                foreach (var (field, entry) in ModelState)
+                {
+                    foreach (var error in entry.Errors)
+                        model.AddError(field, error.ErrorMessage);
+                }
+
+                SetStepperDemoPageTitle(model);
+
+                return View("stepper/demo", model);
+            }
+
+            if (nav == "next" && model.CurrentStep < model.Steps.Count)
+            {
+                model.CurrentStep++;
+                model.StepChanged = true;
+            }
+
+            // The posted value would otherwise take precedence over the updated one when rendering the hidden field.
+            ModelState.Remove(nameof(model.CurrentStep));
+
+            SetStepperDemoPageTitle(model);
+
             return View("stepper/demo", model);
+        }
+
+        /// <summary>
+        /// Sets the page title of the Stepper demo so that it announces the current step (e.g. "Step 2 of 5: Info. Page Templates : Stepper Page").
+        /// </summary>
+        /// <param name="model">The Stepper demo model.</param>
+        private void SetStepperDemoPageTitle(TemplateStepperFormViewModel model)
+        {
+            var currentStep = model.Steps.First(s => s.StepNumber == model.CurrentStep);
+            var pageTitle = $"{Menu.Menu_Template} : {Resources.Template.Index_Stepper_Title}";
+
+            SetPageTitle(string.Format(CultureInfo.CurrentCulture, Resources.Template.Stepper_Demo_PageTitle, model.CurrentStep, model.Steps.Count, currentStep.Label, pageTitle));
         }
         #endregion Stepper Page Template (Code, Demo) Controller Actions
 

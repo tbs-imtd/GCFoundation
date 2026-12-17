@@ -714,28 +714,49 @@
     <value>Badge</value>
   </data>
   <data name="Badge_Overview" xml:space="preserve">
-    <value>The &lt;code&gt;&amp;lt;fdcp-badge&amp;gt;&lt;/code&gt; component is used to highlight small pieces of information...</value>
+    <value>Badges highlight small pieces of information, such as status, priority or metadata. They help users scan content quickly and distinguish key details.&lt;br /&gt;&lt;em&gt;Also called: label, tag, status indicator&lt;/em&gt;</value>
   </data>
   <data name="Badge_Solid_Title" xml:space="preserve">
     <value>Solid Variants</value>
   </data>
   <data name="Badge_Solid_Text" xml:space="preserve">
-    <value>These badges use a solid background.</value>
+    <value>&lt;gcds-text&gt;These badges use a solid background.&lt;/gcds-text&gt;</value>
   </data>
   <data name="Badge_Inverted_Title" xml:space="preserve">
     <value>Inverted Variants</value>
   </data>
   <data name="Badge_Inverted_Text" xml:space="preserve">
-    <value>Use the &lt;code&gt;inverted="true"&lt;/code&gt; attribute to render badges with transparent backgrounds.</value>
+    <value>&lt;gcds-text&gt;Use the &lt;code&gt;inverted="true"&lt;/code&gt; attribute to render badges with white backgrounds.&lt;/gcds-text&gt;</value>
   </data>
-  <data name="Badge_Slot_Title" xml:space="preserve">
-    <value>Start and End</value>
+  <data name="Badge_Icon_Title" xml:space="preserve">
+    <value>Icon</value>
   </data>
-  <data name="Badge_Slot_Text" xml:space="preserve">
-    <value>You can insert an icon or button at the start or end using either the &lt;code&gt;slot&lt;/code&gt; attribute or the &lt;code&gt;StartContent&lt;/code&gt;/&lt;code&gt;EndContent&lt;/code&gt; properties.</value>
+  <data name="Badge_Icon_Text" xml:space="preserve">
+    <value>&lt;gcds-text&gt;Place an icon before or after the badge text by wrapping it in an element with the &lt;code&gt;slot="start-icon"&lt;/code&gt; or &lt;code&gt;slot="end-icon"&lt;/code&gt; attribute.&lt;/gcds-text&gt;</value>
   </data>
-  <data name="Badge_Dismissible_Title" xml:space="preserve">
-    <value>Dismissible Badge</value>
+  <data name="Badge_Icon_Tabs_Label" xml:space="preserve">
+    <value>Icon examples</value>
+  </data>
+  <data name="Badge_Icon_Start_Title" xml:space="preserve">
+    <value>Start icon</value>
+  </data>
+  <data name="Badge_Icon_End_Title" xml:space="preserve">
+    <value>End icon</value>
+  </data>
+  <data name="Badge_Icon_Label" xml:space="preserve">
+    <value>Info badge</value>
+  </data>
+  <data name="Badge_Icon_Inverted_Label" xml:space="preserve">
+    <value>Inverted info badge</value>
+  </data>
+  <data name="Badge_Button_Text" xml:space="preserve">
+    <value>&lt;gcds-text&gt;This sample shows the layout and look of a badge that can be removed, with a &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; containing an icon placed in the start or end icon. Give the button an &lt;code&gt;aria-label&lt;/code&gt; that describes the action.&lt;/gcds-text&gt;</value>
+  </data>
+  <data name="Badge_Button_Close_Label" xml:space="preserve">
+    <value>Remove info badge</value>
+  </data>
+  <data name="Badge_Button_Inverted_Close_Label" xml:space="preserve">
+    <value>Remove inverted info badge</value>
   </data>
   <data name="Badge_Properties_Style" xml:space="preserve">
     <value>Badge style (Primary, Success, Danger, Info, etc.)</value>
@@ -743,20 +764,14 @@
   <data name="Badge_Properties_Inverted" xml:space="preserve">
     <value>Applies an inverted, outline-style badge.</value>
   </data>
-  <data name="Badge_Properties_StartContent" xml:space="preserve">
-    <value>Optional HTML to prepend before the badge content.</value>
-  </data>
-  <data name="Badge_Properties_EndContent" xml:space="preserve">
-    <value>Optional HTML to append after the badge content.</value>
-  </data>
   <data name="Badge_Properties_TagId" xml:space="preserve">
     <value>Optional &lt;code&gt;id&lt;/code&gt; attribute for the badge element.</value>
   </data>
   <data name="Badge_Notes_1" xml:space="preserve">
-    <value>Use &lt;code&gt;slot="start-content"&lt;/code&gt; and &lt;code&gt;slot="end-content"&lt;/code&gt; when embedding HTML.</value>
+    <value>Use &lt;code&gt;slot="start-icon"&lt;/code&gt; and &lt;code&gt;slot="end-icon"&lt;/code&gt; when embedding HTML.</value>
   </data>
   <data name="Badge_Notes_2" xml:space="preserve">
-    <value>For font icons, use libraries like Font Awesome or Bootstrap Icons.</value>
+    <value>Use GC Design System icons (&lt;code&gt;&amp;lt;gcds-icon&amp;gt;&lt;/code&gt;) for start and end icons, or other icon types (such as Font Awesome) if necessary. Icons inherit their size from the badge.</value>
   </data>
   <data name="Badge_Notes_3" xml:space="preserve">
     <value>All badges are rendered as &lt;code&gt;&amp;lt;span&amp;gt;&lt;/code&gt; elements with class &lt;code&gt;fdcp-badge&lt;/code&gt;.</value>
@@ -767,8 +782,8 @@
   <data name="Badge_Solid_Anchor" xml:space="preserve">
     <value>solid</value>
   </data>
-  <data name="Badge_Slot_Anchor" xml:space="preserve">
-    <value>start-end</value>
+  <data name="Badge_Icon_Anchor" xml:space="preserve">
+    <value>icon</value>
   </data>
   <data name="Card_Name" xml:space="preserve">
     <value>Card</value>
@@ -1594,6 +1609,12 @@
   <data name="Stepper_Properties_CurrentStep" xml:space="preserve">
     <value>The current active step number (1-based index)</value>
   </data>
+  <data name="Stepper_Properties_HeadingTitle" xml:space="preserve">
+    <value>The text of the heading displayed above the stepper. When not set, the label of the active step is used, so users navigating by headings know which step they are on.</value>
+  </data>
+  <data name="Stepper_Properties_FocusActiveStep" xml:space="preserve">
+    <value>Moves focus to the active step when the page loads, so screen readers announce the new step. Set it to true only when the user just moved to a different step (e.g. after a successful Next or Previous), not on the first visit or when validation errors need attention.</value>
+  </data>
   <data name="Stepper_Properties_Steps" xml:space="preserve">
     <value>Collection of &lt;code&gt;StepperStep&lt;/code&gt; objects defining the stepper configuration</value>
   </data>
@@ -1693,17 +1714,14 @@
   <data name="Guidance_UxBestPractices_Anchor" xml:space="preserve">
     <value>ux-best-practices</value>
   </data>
-  <data name="Badge_Purpose" xml:space="preserve">
-    <value>Badges highlight short, categorical pieces of information such as status, priority, or metadata. They help users quickly scan and differentiate key details.</value>
-  </data>
   <data name="Badge_WhenToUse_1" xml:space="preserve">
-    <value>You need to call out a small piece of status- or category-based information.</value>
+    <value>Users need to identify a short status or category at a glance.</value>
   </data>
   <data name="Badge_WhenToUse_2" xml:space="preserve">
-    <value>You want to add supplemental context to headings, labels, lists, cards, or tables.</value>
+    <value>A heading, list item, card, table row or label needs brief supporting information.</value>
   </data>
   <data name="Badge_WhenToUse_3" xml:space="preserve">
-    <value>Users need to distinguish between types or states at a glance.</value>
+    <value>Users need to distinguish between types of status, priority or metadata.</value>
   </data>
   <data name="Badge_WhenNotToUse_1" xml:space="preserve">
     <value>The information requires explanation or is longer than a short phrase.</value>
@@ -1712,40 +1730,7 @@
     <value>The badge is the only way a user can understand critical information.</value>
   </data>
   <data name="Badge_WhenNotToUse_3" xml:space="preserve">
-    <value>Too many badges together create cognitive overload or visual clutter.</value>
-  </data>
-  <data name="Badge_Accessibility_Do_1" xml:space="preserve">
-    <value>Use text or iconography in addition to colour to convey meaning.</value>
-  </data>
-  <data name="Badge_Accessibility_Do_2" xml:space="preserve">
-    <value>Meet WCAG 2.1 AA contrast requirements for text and background.</value>
-  </data>
-  <data name="Badge_Accessibility_Do_3" xml:space="preserve">
-    <value>Use consistent colour semantics aligned to system tokens (e.g., green for success, red for warnings, grey for neutral metadata).</value>
-  </data>
-  <data name="Badge_Accessibility_Do_4" xml:space="preserve">
-    <value>Remain readable and operable at 200% zoom and on small screens.</value>
-  </data>
-  <data name="Badge_Accessibility_Do_5" xml:space="preserve">
-    <value>Use coloured variants only when colour supports a clear distinction— e.g., green for success, red for warnings, grey for neutral metadata. But ALWAYS pair it with a meaningful icon or shape.</value>
-  </data>
-  <data name="Badge_Accessibility_DoNot_1" xml:space="preserve">
-    <value>Use a red badge with the label "Error" and a grey badge with the label "Error" interchangeably if colour is the only difference.</value>
-  </data>
-  <data name="Badge_Accessibility_DoNot_2" xml:space="preserve">
-    <value>Use colour alone to communicate categories such as priority levels.</value>
-  </data>
-  <data name="Badge_UxBestPractices_1" xml:space="preserve">
-    <value>Keep badges brief (one–two words) and place them close to the element they describe.</value>
-  </data>
-  <data name="Badge_UxBestPractices_2" xml:space="preserve">
-    <value>Use consistently across the product for the same meaning or category.</value>
-  </data>
-  <data name="Badge_UxBestPractices_3" xml:space="preserve">
-    <value>Avoid stacking multiple badges unless each communicates clearly distinct information.</value>
-  </data>
-  <data name="Badge_UxBestPractices_4" xml:space="preserve">
-    <value>Follow system spacing, sizing, and colour guidance to maintain visual harmony.</value>
+    <value>Users need to compare detailed statuses or categories.</value>
   </data>
   <data name="Stepper_WithStatus_Title" xml:space="preserve">
     <value>With Status</value>
@@ -2614,5 +2599,134 @@
   </data>
   <data name="Index_Code_Title" xml:space="preserve">
     <value>Code</value>
+  </data>
+  <data name="Badge_WhenToUse_4" xml:space="preserve">
+    <value>The badge adds useful context without interrupting the main content.</value>
+  </data>
+  <data name="Badge_WhenToUse_5" xml:space="preserve">
+    <value>A badge containing a leading icon can reinforce the badge meaning and improve scannability.</value>
+  </data>
+  <data name="Badge_WhenToUse_6" xml:space="preserve">
+    <value>A badge containing a trailing icon is needed to indicate an available action related to the badge.</value>
+  </data>
+  <data name="Badge_WhenToUse_7" xml:space="preserve">
+    <value>Common examples include: New, Success, Warning, Error, Draft, Priority: high, Archived and Required.</value>
+  </data>
+  <data name="Badge_WhenNotToUse_4" xml:space="preserve">
+    <value>Multiple badges would create visual clutter or cognitive overload.</value>
+  </data>
+  <data name="Badge_WhenNotToUse_5" xml:space="preserve">
+    <value>The content is an action, navigation control or filter—use the appropriate GCDS control instead.</value>
+  </data>
+  <data name="Badge_WhenNotToUse_6" xml:space="preserve">
+    <value>The same information can be communicated more clearly in plain text.</value>
+  </data>
+  <data name="Badge_WhenNotToUse_7" xml:space="preserve">
+    <value>Do not use badges as buttons, links, filters or navigation controls unless the production component explicitly supports that behaviour.</value>
+  </data>
+  <data name="Badge_ColourMeaning_Title" xml:space="preserve">
+    <value>Colour meaning</value>
+  </data>
+  <data name="Badge_ColourMeaning_Variant" xml:space="preserve">
+    <value>Variant</value>
+  </data>
+  <data name="Badge_ColourMeaning_Meaning" xml:space="preserve">
+    <value>Intended meaning</value>
+  </data>
+  <data name="Badge_ColourMeaning_Success" xml:space="preserve">
+    <value>Completed, confirmed or successful</value>
+  </data>
+  <data name="Badge_ColourMeaning_Danger" xml:space="preserve">
+    <value>Error, failure or urgent issue</value>
+  </data>
+  <data name="Badge_ColourMeaning_Warning" xml:space="preserve">
+    <value>Caution or action may be needed</value>
+  </data>
+  <data name="Badge_ColourMeaning_Info" xml:space="preserve">
+    <value>Neutral supporting information</value>
+  </data>
+  <data name="Badge_ColourMeaning_PrimarySecondary" xml:space="preserve">
+    <value>Non-semantic category or emphasis</value>
+  </data>
+  <data name="Badge_ColourMeaning_LightDark" xml:space="preserve">
+    <value>Contextual or neutral visual treatments</value>
+  </data>
+  <data name="Badge_Variant_Primary" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="Badge_Variant_Secondary" xml:space="preserve">
+    <value>Secondary</value>
+  </data>
+  <data name="Badge_Variant_Success" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="Badge_Variant_Danger" xml:space="preserve">
+    <value>Danger</value>
+  </data>
+  <data name="Badge_Variant_Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Badge_Variant_Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Badge_Variant_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Badge_Variant_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Badge_ColourMeaning_Anchor" xml:space="preserve">
+    <value>colour-meaning</value>
+  </data>
+  <data name="Badge_Accessibility_Do_1" xml:space="preserve">
+    <value>Use a meaningful text label to communicate the badge’s status, category or priority.</value>
+  </data>
+  <data name="Badge_Accessibility_Do_2" xml:space="preserve">
+    <value>Use the same semantic colour meaning consistently throughout the product.</value>
+  </data>
+  <data name="Badge_Accessibility_Do_3" xml:space="preserve">
+    <value>If an icon conveys information that is not already available in the text, ensure the implemented component provides an equivalent accessible name or description.</value>
+  </data>
+  <data name="Badge_Accessibility_Do_4" xml:space="preserve">
+    <value>Keep badges brief and close to the information they describe.</value>
+  </data>
+  <data name="Badge_Accessibility_Do_5" xml:space="preserve">
+    <value>Use clear labels; avoid generic text such as “Important” or “More.”</value>
+  </data>
+  <data name="Badge_Accessibility_Do_6" xml:space="preserve">
+    <value>Ensure the relationship between a badge and its associated content is clear in the visual and programmatic reading order.</value>
+  </data>
+  <data name="Badge_Accessibility_Do_7" xml:space="preserve">
+    <value>If a badge is embedded in or associated with an interactive component, ensure that the interactive element—not the badge alone—has the required keyboard behaviour, accessible name and focus indicator.</value>
+  </data>
+  <data name="Badge_Accessibility_Do_8" xml:space="preserve">
+    <value>If the badge appears in a dense layout, make sure it does not force unnecessary horizontal scrolling.</value>
+  </data>
+  <data name="Badge_Accessibility_DoNot_1" xml:space="preserve">
+    <value>Rely on colour alone to distinguish badge meaning.</value>
+  </data>
+  <data name="Badge_Accessibility_DoNot_2" xml:space="preserve">
+    <value>Use a badge as the only location for critical instructions, errors or required actions.</value>
+  </data>
+  <data name="Badge_Accessibility_DoNot_3" xml:space="preserve">
+    <value>Stack several badges unless each communicates a distinct and necessary piece of information.</value>
+  </data>
+  <data name="Badge_Accessibility_DoNot_4" xml:space="preserve">
+    <value>Truncate a badge label if truncation hides its meaning.</value>
+  </data>
+  <data name="Badge_Accessibility_DoNot_5" xml:space="preserve">
+    <value>Style a badge so it is mistaken for a button, link, filter or other interactive control.</value>
+  </data>
+  <data name="Badge_Accessibility_DoNot_6" xml:space="preserve">
+    <value>Add keyboard focus to a static badge.</value>
+  </data>
+  <data name="Badge_Notes_4" xml:space="preserve">
+    <value>A &lt;code&gt;&amp;lt;button&amp;gt;&lt;/code&gt; placed in the start or end icon comes with a default focus ring.</value>
+  </data>
+  <data name="Badge_Icon_Button_Title" xml:space="preserve">
+    <value>With button</value>
+  </data>
+  <data name="Badge_Notes_5" xml:space="preserve">
+    <value>Add &lt;code&gt;aria-hidden="true"&lt;/code&gt; to start and end icons that are purely decorative.</value>
   </data>
 </root>

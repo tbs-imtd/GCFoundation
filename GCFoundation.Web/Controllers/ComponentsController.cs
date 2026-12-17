@@ -328,21 +328,30 @@ namespace GCFoundation.Web.Controllers
             {
                 Resources.Components.Badge_Notes_1,
                 Resources.Components.Badge_Notes_2,
-                Resources.Components.Badge_Notes_3
+                Resources.Components.Badge_Notes_3,
+                Resources.Components.Badge_Notes_4,
+                Resources.Components.Badge_Notes_5
             };
             vm.Overview = Resources.Components.Badge_Overview;
-            vm.Purpose = Resources.Components.Badge_Purpose;
             vm.WhenToUse = new List<string>()
             {
                 Resources.Components.Badge_WhenToUse_1,
                 Resources.Components.Badge_WhenToUse_2,
-                Resources.Components.Badge_WhenToUse_3
+                Resources.Components.Badge_WhenToUse_3,
+                Resources.Components.Badge_WhenToUse_4,
+                Resources.Components.Badge_WhenToUse_5,
+                Resources.Components.Badge_WhenToUse_6,
+                Resources.Components.Badge_WhenToUse_7
             };
             vm.WhenNotToUse = new List<string>()
             {
                 Resources.Components.Badge_WhenNotToUse_1,
                 Resources.Components.Badge_WhenNotToUse_2,
-                Resources.Components.Badge_WhenNotToUse_3
+                Resources.Components.Badge_WhenNotToUse_3,
+                Resources.Components.Badge_WhenNotToUse_4,
+                Resources.Components.Badge_WhenNotToUse_5,
+                Resources.Components.Badge_WhenNotToUse_6,
+                Resources.Components.Badge_WhenNotToUse_7
             };
             vm.AccessibilityDo = new List<string>()
             {
@@ -350,33 +359,32 @@ namespace GCFoundation.Web.Controllers
                 Resources.Components.Badge_Accessibility_Do_2,
                 Resources.Components.Badge_Accessibility_Do_3,
                 Resources.Components.Badge_Accessibility_Do_4,
-                Resources.Components.Badge_Accessibility_Do_5
+                Resources.Components.Badge_Accessibility_Do_5,
+                Resources.Components.Badge_Accessibility_Do_6,
+                Resources.Components.Badge_Accessibility_Do_7,
+                Resources.Components.Badge_Accessibility_Do_8
             };
             vm.AccessibilityDoNot = new List<string>()
             {
                 Resources.Components.Badge_Accessibility_DoNot_1,
-                Resources.Components.Badge_Accessibility_DoNot_2
-            };
-            vm.UxBestPractices = new List<string>()
-            {
-                Resources.Components.Badge_UxBestPractices_1,
-                Resources.Components.Badge_UxBestPractices_2,
-                Resources.Components.Badge_UxBestPractices_3,
-                Resources.Components.Badge_UxBestPractices_4
+                Resources.Components.Badge_Accessibility_DoNot_2,
+                Resources.Components.Badge_Accessibility_DoNot_3,
+                Resources.Components.Badge_Accessibility_DoNot_4,
+                Resources.Components.Badge_Accessibility_DoNot_5,
+                Resources.Components.Badge_Accessibility_DoNot_6
             };
             vm.Properties = new List<ComponentPropertyViewModel>()
             {
-                new ComponentPropertyViewModel() { Name = "style", DataType = "FDCPBadgeStyle", Description = Resources.Components.Badge_Properties_Style },
+                new ComponentPropertyViewModel() { Name = "style", DataType = "BadgeStyle", Description = Resources.Components.Badge_Properties_Style },
                 new ComponentPropertyViewModel() { Name = "inverted", DataType = "bool", Description = Resources.Components.Badge_Properties_Inverted },
-                new ComponentPropertyViewModel() { Name = "start-content", DataType = "string", Description = Resources.Components.Badge_Properties_StartContent },
-                new ComponentPropertyViewModel() { Name = "end-content", DataType = "string", Description = Resources.Components.Badge_Properties_EndContent },
                 new ComponentPropertyViewModel() { Name = "tag-id", DataType = "string", Description = Resources.Components.Badge_Properties_TagId }
             };
             vm.SampleCodeSections = new List<ComponentSampleCodeSectionViewModel>()
             {
+                new ComponentSampleCodeSectionViewModel() { Id = Resources.Components.Badge_ColourMeaning_Anchor, PartialViewName = "Badge/_ColourMeaning", Title = Resources.Components.Badge_ColourMeaning_Title },
                 new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Badge_Solid_Text, Id = Resources.Components.Badge_Solid_Anchor, PartialViewName = "Badge/_Solid", Title = Resources.Components.Badge_Solid_Title },
                 new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Badge_Inverted_Text, Id = Resources.Components.Badge_Inverted_Anchor, PartialViewName = "Badge/_Inverted", Title = Resources.Components.Badge_Inverted_Title },
-                new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Badge_Slot_Text, Id = Resources.Components.Badge_Slot_Anchor, PartialViewName = "Badge/_Slot", Title = Resources.Components.Badge_Slot_Title }
+                new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.Badge_Icon_Text, Id = Resources.Components.Badge_Icon_Anchor, PartialViewName = "Badge/_Icon", Title = Resources.Components.Badge_Icon_Title }
             };
             vm.Tag = "<fdcp-badge>";
 
@@ -690,13 +698,22 @@ namespace GCFoundation.Web.Controllers
                 Resources.Components.PageHeading_Notes_5
             };
             vm.Overview = Resources.Components.PageHeading_Overview;
+            vm.Properties = new List<ComponentPropertyViewModel>()
+            {
+                new ComponentPropertyViewModel() { Name = "background-colour", DataType = "BackgroundColour", DefaultValue = "BackgroundColour.primary", Description = Resources.Components.PageHeading_Properties_BackgroundColour },
+                new ComponentPropertyViewModel() { Name = "description", DataType = "string", Description = Resources.Components.PageHeading_Properties_Description },
+                new ComponentPropertyViewModel() { Name = "size", DataType = "PageHeadingSize", DefaultValue = "PageHeadingSize.regular", Description = Resources.Components.PageHeading_Properties_Size },
+                new ComponentPropertyViewModel() { Name = "src", DataType = "string", Description = Resources.Components.PageHeading_Properties_Src },
+                new ComponentPropertyViewModel() { Name = "text-colour", DataType = "TextColour", DefaultValue = "TextColour.light", Description = Resources.Components.PageHeading_Properties_TextColour },
+                new ComponentPropertyViewModel() { Name = "text-emphasis", DataType = "bool", DefaultValue = "false", Description = Resources.Components.PageHeading_Properties_TextEmphasis },
+                new ComponentPropertyViewModel() { Name = "title", DataType = "string", Description = Resources.Components.PageHeading_Properties_Title }
+            };
             vm.SampleCodeSections = new List<ComponentSampleCodeSectionViewModel>()
             {
                 new ComponentSampleCodeSectionViewModel() { Id = Resources.Components.PageHeading_Basic_Anchor, PartialViewName = "PageHeading/_Basic", Title = Resources.Components.PageHeading_Basic_Title },
-                new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.PageHeading_TextEmphasis_Text, Id = Resources.Components.PageHeading_TextEmphasis_Anchor, PartialViewName = "PageHeading/_TextEmphasis", Title = Resources.Components.PageHeading_TextEmphasis_Title },
-                new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.PageHeading_Size_Text, Id = Resources.Components.PageHeading_Size_Anchor, PartialViewName = "PageHeading/_Size", Title = Resources.Components.PageHeading_Size_Title },
-                new ComponentSampleCodeSectionViewModel() { Description = Resources.Components.PageHeading_Colour_Text, Id = Resources.Components.PageHeading_Colour_Anchor, PartialViewName = "PageHeading/_Colour", Title = Resources.Components.PageHeading_Colour_Title },
-                new ComponentSampleCodeSectionViewModel() { Id = Resources.Components.Properties_Anchor, PartialViewName = "PageHeading/_Properties", Title = Resources.Components.Properties }
+                new ComponentSampleCodeSectionViewModel() { Id = Resources.Components.PageHeading_TextEmphasis_Anchor, Description = Resources.Components.PageHeading_TextEmphasis_Text, PartialViewName = "PageHeading/_TextEmphasis", Title = Resources.Components.PageHeading_TextEmphasis_Title },
+                new ComponentSampleCodeSectionViewModel() { Id = Resources.Components.PageHeading_Size_Anchor, Description = Resources.Components.PageHeading_Size_Text, PartialViewName = "PageHeading/_Size", Title = Resources.Components.PageHeading_Size_Title },
+                new ComponentSampleCodeSectionViewModel() { Id = Resources.Components.PageHeading_Colour_Anchor, Description = Resources.Components.PageHeading_Colour_Text, PartialViewName = "PageHeading/_Colour", Title = Resources.Components.PageHeading_Colour_Title }
             };
             vm.Tag = "<fdcp-page-heading>";
 
@@ -754,6 +771,8 @@ namespace GCFoundation.Web.Controllers
             vm.Properties = new List<ComponentPropertyViewModel>()
             {
                 new ComponentPropertyViewModel() { Name = "current-step", DataType = "int", DefaultValue = "1", Description = Resources.Components.Stepper_Properties_CurrentStep },
+                new ComponentPropertyViewModel() { Name = "focus-active-step", DataType = "bool", DefaultValue = "false", Description = Resources.Components.Stepper_Properties_FocusActiveStep },
+                new ComponentPropertyViewModel() { Name = "heading-title", DataType = "string", Description = Resources.Components.Stepper_Properties_HeadingTitle },
                 new ComponentPropertyViewModel() { Name = "steps", DataType = "IEnumerable<StepperStep>", Description = Resources.Components.Stepper_Properties_Steps },
                 new ComponentPropertyViewModel() { Name = "StepperStep.StepNumber", DataType = "int", Description = Resources.Components.Stepper_Properties_StepperStep_StepNumber },
                 new ComponentPropertyViewModel() { Name = "StepperStep.Label", DataType = "string", Description = Resources.Components.Stepper_Properties_StepperStep_Label },

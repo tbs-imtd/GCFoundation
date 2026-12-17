@@ -61,6 +61,42 @@ namespace GCFoundation.Components.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Progress.
+        /// </summary>
+        internal static string Progress_Label {
+            get {
+                return ResourceManager.GetString("Progress_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Step {0} of {1}:.
+        /// </summary>
+        internal static string StepPosition {
+            get {
+                return ResourceManager.GetString("StepPosition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to completed.
+        /// </summary>
+        internal static string Status_Completed {
+            get {
+                return ResourceManager.GetString("Status_Completed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to upcoming.
+        /// </summary>
+        internal static string Status_Upcoming {
+            get {
+                return ResourceManager.GetString("Status_Upcoming", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Current step.
         /// </summary>
         internal static string Title_Default {

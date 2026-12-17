@@ -37,47 +37,12 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
         }
 
         [Fact]
-        public async Task ProcessAsync_WithStartAndEndContent_RendersAllSections()
+        public async Task ProcessAsync_WithIconSlots_RendersAllSections()
         {
             // Arrange
             var helper = new FDCPBadgeTagHelper
             {
-                Style = BadgeStyle.info,
-                StartContent = "Start",
-                EndContent = "End"
-            };
-
-            var context = new TagHelperContext(
-                new TagHelperAttributeList(),
-                new Dictionary<object, object>(),
-                "test-unique-id");
-
-            var output = new TagHelperOutput("fdcp-badge",
-                new TagHelperAttributeList(),
-                (_, __) =>
-                {
-                    return Task.FromResult(new DefaultTagHelperContent().SetContent("Middle"));
-                });
-
-            // Act
-            await helper.ProcessAsync(context, output);
-
-            // Assert
-            var content = output.Content.GetContent();
-            Assert.Contains("<span class='fdcp-badge-start'>Start</span>", content);
-            Assert.Contains("<span class='fdcp-badge-content'>Middle</span>", content);
-            Assert.Contains("<span class='fdcp-badge-end'>End</span>", content);
-        }
-
-        [Fact]
-        public async Task ProcessAsync_WithSlots_PrefersSlotsOverProps()
-        {
-            // Arrange
-            var helper = new FDCPBadgeTagHelper
-            {
-                Style = BadgeStyle.warning,
-                StartContent = "PropStart",
-                EndContent = "PropEnd"
+                Style = BadgeStyle.warning
             };
 
             var context = new TagHelperContext(
@@ -91,9 +56,9 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
                 {
                     return Task.FromResult(
                         new DefaultTagHelperContent().SetHtmlContent(
-                            "<div slot='start-content'>SlotStart</div>" +
+                            "<div slot='start-icon'>SlotStart</div>" +
                             "Middle" +
-                            "<div slot='end-content'>SlotEnd</div>"
+                            "<div slot='end-icon'>SlotEnd</div>"
                         ));
                 });
 
@@ -105,6 +70,66 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
             Assert.Contains("<span class='fdcp-badge-start'>SlotStart</span>", content);
             Assert.Contains("<span class='fdcp-badge-content'>Middle</span>", content);
             Assert.Contains("<span class='fdcp-badge-end'>SlotEnd</span>", content);
+        }
+
+        [Fact]
+        public async Task ProcessAsync_WithLegacyContentSlots_RendersThemAsIcons()
+        {
+            // Arrange
+            var helper = new FDCPBadgeTagHelper { Style = BadgeStyle.info };
+
+            var context = new TagHelperContext(
+                new TagHelperAttributeList(),
+                new Dictionary<object, object>(),
+                "test-unique-id");
+
+            var output = new TagHelperOutput("fdcp-badge",
+                new TagHelperAttributeList(),
+                (_, __) => Task.FromResult(
+                    new DefaultTagHelperContent().SetHtmlContent(
+                        "<div slot='start-content'>LegacyStart</div>" +
+                        "Middle" +
+                        "<div slot='end-content'>LegacyEnd</div>")));
+
+            // Act
+            await helper.ProcessAsync(context, output);
+
+            // Assert
+            var content = output.Content.GetContent();
+            Assert.Contains("<span class='fdcp-badge-start'>LegacyStart</span>", content);
+            Assert.Contains("<span class='fdcp-badge-content'>Middle</span>", content);
+            Assert.Contains("<span class='fdcp-badge-end'>LegacyEnd</span>", content);
+        }
+
+        [Fact]
+        public async Task ProcessAsync_WithIconAndLegacyContentSlots_PrefersIconSlots()
+        {
+            // Arrange
+            var helper = new FDCPBadgeTagHelper { Style = BadgeStyle.info };
+
+            var context = new TagHelperContext(
+                new TagHelperAttributeList(),
+                new Dictionary<object, object>(),
+                "test-unique-id");
+
+            var output = new TagHelperOutput("fdcp-badge",
+                new TagHelperAttributeList(),
+                (_, __) => Task.FromResult(
+                    new DefaultTagHelperContent().SetHtmlContent(
+                        "<div slot='start-content'>LegacyStart</div>" +
+                        "<div slot='start-icon'>IconStart</div>" +
+                        "Middle" +
+                        "<div slot='end-content'>LegacyEnd</div>" +
+                        "<div slot='end-icon'>IconEnd</div>")));
+
+            // Act
+            await helper.ProcessAsync(context, output);
+
+            // Assert
+            var content = output.Content.GetContent();
+            Assert.Contains("<span class='fdcp-badge-start'>IconStart</span>", content);
+            Assert.Contains("<span class='fdcp-badge-end'>IconEnd</span>", content);
+            Assert.DoesNotContain("Legacy", content);
         }
 
         [Fact]
@@ -186,6 +211,28 @@ namespace GCFoundation.Tests.Components.Tests.TagHelpers.FDCP
 
             // Assert
             Assert.Equal("test-id", output.Attributes["id"].Value);
+        }
+
+        [Fact]
+        public async Task ProcessAsync_WithCustomClass_PreservesCustomClass()
+        {
+            // Arrange
+            var helper = new FDCPBadgeTagHelper { Style = BadgeStyle.info };
+
+            var context = new TagHelperContext(
+                new TagHelperAttributeList(),
+                new Dictionary<object, object>(),
+                "test-unique-id");
+
+            var output = new TagHelperOutput("fdcp-badge",
+                new TagHelperAttributeList { { "class", "d-none my-badge" } },
+                (_, __) => Task.FromResult(new DefaultTagHelperContent().SetContent("Test")));
+
+            // Act
+            await helper.ProcessAsync(context, output);
+
+            // Assert
+            Assert.Equal("fdcp-badge fdcp-badge-info d-none my-badge", output.Attributes["class"].Value.ToString());
         }
     }
 }
