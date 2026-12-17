@@ -512,7 +512,36 @@ namespace GCFoundation.Web.Controllers
                 WhenToUse =
                 [
                     Resources.Components.LikertScale_WhenToUse_MultipleQuestions,
-                    Resources.Components.LikertScale_WhenToUse_QuestionCount
+                    Resources.Components.LikertScale_WhenToUse_QuestionCount,
+                    Resources.Components.LikertScale_WhenToUse_SubjectiveStatements,
+                    Resources.Components.LikertScale_WhenToUse_FivePoint,
+                    Resources.Components.LikertScale_WhenToUse_FourPoint,
+                    Resources.Components.LikertScale_WhenToUse_ThreePoint
+                ],
+                WhenNotToUse =
+                [
+                    Resources.Components.LikertScale_WhenNotToUse_FactualAnswer
+                ],
+                AccessibilityDo =
+                [
+                    Resources.Components.LikertScale_Accessibility_Do_1,
+                    Resources.Components.LikertScale_Accessibility_Do_2,
+                    Resources.Components.LikertScale_Accessibility_Do_3,
+                    Resources.Components.LikertScale_Accessibility_Do_4,
+                    Resources.Components.LikertScale_Accessibility_Do_5,
+                    Resources.Components.LikertScale_Accessibility_Do_6,
+                    Resources.Components.LikertScale_Accessibility_Do_7
+                ],
+                AccessibilityDoNot =
+                [
+                    Resources.Components.LikertScale_Accessibility_DoNot_1,
+                    Resources.Components.LikertScale_Accessibility_DoNot_2
+                ],
+                UxBestPractices =
+                [
+                    Resources.Components.LikertScale_UxBestPractices_1,
+                    Resources.Components.LikertScale_UxBestPractices_2,
+                    Resources.Components.LikertScale_UxBestPractices_3
                 ],
                 Properties =
                 [

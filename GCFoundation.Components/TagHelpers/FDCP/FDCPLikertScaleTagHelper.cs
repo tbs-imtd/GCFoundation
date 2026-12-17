@@ -83,7 +83,7 @@ namespace GCFoundation.Components.TagHelpers.FDCP
 
             output.PreElement.SetHtmlContent($"""
                 <gcds-container class="{Encode(outerClasses)}"
-                                padding="300">
+                                padding="350">
                 """);
             output.PostElement.SetHtmlContent("</gcds-container>");
 
