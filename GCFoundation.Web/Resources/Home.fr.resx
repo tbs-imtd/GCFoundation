@@ -152,6 +152,12 @@
   <data name="Index_Releases_Description" xml:space="preserve">
     <value>Consultez les dernières versions préliminaires, leurs principaux changements et les détails d'installation.</value>
   </data>
+  <data name="Index_Releases_Preview10_Date" xml:space="preserve">
+    <value>17 décembre 2026</value>
+  </data>
+  <data name="Index_Releases_Preview10_Description" xml:space="preserve">
+    <value>Ajoute un composant d'échelle de Likert, remanie le badge et le titre de page, et corrige l'accessibilité de l'indicateur d'étapes et de la démo CRUD.</value>
+  </data>
   <data name="Index_Releases_Preview9_Date" xml:space="preserve">
     <value>6 novembre 2026</value>
   </data>

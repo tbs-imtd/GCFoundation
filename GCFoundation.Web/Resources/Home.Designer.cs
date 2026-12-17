@@ -337,6 +337,24 @@ namespace GCFoundation.Web.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to December 17, 2026.
+        /// </summary>
+        public static string Index_Releases_Preview10_Date {
+            get {
+                return ResourceManager.GetString("Index_Releases_Preview10_Date", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adds a Likert scale component, reworks the badge and page heading, and fixes accessibility in the stepper and CRUD demo..
+        /// </summary>
+        public static string Index_Releases_Preview10_Description {
+            get {
+                return ResourceManager.GetString("Index_Releases_Preview10_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to June 1, 2026.
         /// </summary>
         public static string Index_Releases_Preview2_Date {
